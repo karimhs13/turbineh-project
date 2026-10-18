@@ -17,10 +17,10 @@ Una **web interna**, independiente de Brain, para registrar clientes, emitir fac
 
 | ID | Qué debe hacer | Origen de la información
 | --- | --- | --- |
-| RF-02 | Dar de alta y editar empresas cliente, datos fiscales y contactos. |
+| RF-02 | Dar de alta y editar empresas cliente, datos fiscales y contactos. | P038 ... |
 | RF-04 | Buscar clientes por ubicación o sector y facturas por fecha, tipo o estado. |
-| RF-05 | Crear facturas puntuales y suscripciones con una **factura nueva cada mes**. |
-| RF-07 | Ajustar importes y actualizar el precio tras la revisión anual del tramo del cliente. |
+| RF-05 | Crear facturas puntuales y suscripciones con una **factura nueva cada mes**. | P035 y P038 (explícito) |
+| RF-07 | Ajustar importes y actualizar el precio tras la revisión anual del tramo del cliente. | P035 ... |
 | RF-08 | Generar y guardar el PDF con datos fiscales, IVA, numeración e imagen de Turbine. |
 | RF-12 | Corregir manualmente un estado de cobro y registrar el cambio. |
 | RF-13 | Registrar la solicitud de baja y parar nuevas mensualidades; completar la baja cuando no queden facturas pendientes, manteniendo entretanto su seguimiento. |
@@ -44,8 +44,8 @@ Una **web interna**, independiente de Brain, para registrar clientes, emitir fac
 | --- | --- | --- | --- | 
 | RF-06 | Calendario de la aplicación | Generar la primera mensualidad proporcional y las siguientes el día 1 y que en el calendario se muestre solo las empresas asociadas a cada uno, todas en caso de administrador y super. |
 | RF-09 | Servicio de correo | Enviar la factura y registrar el resultado para tener resguardo de que se ha enviado la factura. |
-| RF-10 | Proveedor de cobros simulado | Informar si la factura está pagada, pendiente o vencida. |
-| RF-11 | Consulta al calendario y servicio de correo | Enviar recordatorios, detenerlos tras el cobro y avisar al responsable. |
+| RF-10 | Proveedor de cobros simulado | Informar si la factura está pagada, pendiente o vencida. | P039-P040 (explícito)|
+| RF-11 | Consulta al calendario y servicio de correo | Enviar recordatorios, detenerlos tras el cobro y avisar al responsable. | P040 (parcial) |
 
 **Ojo:** el servicio de correo **no inicia sesión ni valida el dominio**. Puede enviar correos de recuperación de contraseña si esa función se añade, pero la entrevista no la confirmó para esta entrega.
 
@@ -53,8 +53,8 @@ Una **web interna**, independiente de Brain, para registrar clientes, emitir fac
 
 | ID | Cómo debe ser | Origen de la información
 | --- | --- | ---| 
-| RNF-01 | **Rápida y sencilla:** operaciones habituales en pocos clics; objetivo orientativo de menos de un minuto. |
-| RNF-02 | **Responsive:** usable desde móvil, tableta y ordenador. |
+| RNF-01 | **Rápida y sencilla:** operaciones habituales en pocos clics; objetivo orientativo de menos de un minuto. | P042-P043 (explícito) |
+| RNF-02 | **Responsive:** usable desde móvil, tableta y ordenador. | P045-P046 (explícito) |
 | RNF-03 | **Segura:** proteger datos personales y fiscales y respetar los permisos por cliente. |
 | RNF-04 | **Fiable:** evitar facturas o avisos duplicados y conservar un historial de cambios. |
 | RNF-05 | **Escalable:** pasar de pocos clientes a miles sin rehacer el sistema. |
