@@ -5,12 +5,13 @@
 | Nombre y apellidos | Rol | 
 |---|---| 
 | Nombre Apellido | Scrum Master | 
-| Joaquín Morillo Zamorano| Miembro | 
+| Joaquín Morillo Zamorano | Miembro | 
 | Marcos Fernández Marrero | Miembro | 
 | Jose Melero Carmona | Miembro | 
 | Pablo Julián Campoy Fernández | Miembro |
 | Carolina Andújar Pacheco | Miembro | 
 | Karim Hamdouchi | Miembro | 
+| Damon Leonardo Keane | Miembro |
  
 ## 2. Organización del trabajo 
  
@@ -20,21 +21,27 @@ Descripción de cómo se ha organizado el equipo durante la entrega.
  
 ### Sprint 1 
  
-- Fecha de inicio: 01/10/2026
-- Fecha de finalización: 07/10/2026
-- Objetivo del Sprint: Comienzo del proyecto. 
+- **Fecha de inicio:** 01/10/2026
+- **Fecha de finalización:** 07/10/2026
+- **Objetivo del Sprint:** Comienzo del proyecto. 
 El equipo establece un primer contacto, facilitando el conocimiento mutuo y procediendo a poner en común toda la información relevante disponible sobre el cliente y sus necesidades acerca del producto.
-- Tareas planificadas:
-|Redacción de información individual| Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández|Los miembros del grupo ponen en común y redactan toda la información recopilada en la reunión con el ciente para facilitar al resto de miembros la continuación de su tarea|
-|Identificación y documentación de requisitos|Carolina Andújar Pacheco, Karim Hamdouchi|Los miembros del grupo revisan la información que está siendo redactada por el resto de compañeros para encontrar requisitos del cliente y documentarla en el proyecto git conjunto|
-- Tareas completadas:
-|Redacción de información individual|Los miembros consiguieron poner en común toda la información recopilada en un documento conjunto|
-- Reuniones realizadas:
-|01/10/2026|8:45 am|1h 45min| 
-- Problemas encontrados:
+- **Tareas planificadas:**
+| Tarea | Responsables | Descripción |
+|-------|--------------|-------------|
+| Redacción de información individual | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández | Los responsables de la tarea ponen en común y redactan toda la información recopilada en la reunión con el ciente para facilitar al resto de miembros la continuación de su tarea |
+| Identificación y documentación de requisitos | Carolina Andújar Pacheco, Karim Hamdouchi | Los responsables de la tarea revisan la información que está siendo redactada por el resto de compañeros para encontrar requisitos del cliente y documentarla en el proyecto git conjunto |
+- **Tareas completadas:**
+| Tarea | Resultado |
+|-------|-----------|
+| Redacción de información individual | Los miembros consiguieron poner en común toda la información recopilada en un documento conjunto |
+- **Reuniones realizadas:**
+| Fecha | Hora | Duración | Miembros | Temas abordados |
+|-------|------|----------|----------|-----------------|
+| 01/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | Toma de contacto inicial del grupo y puesta en común, así como organización de la información recibida por parte del cliente |
+- **Problemas encontrados:**
 Ambigüedad en algunos requisitos pedidos por el cliente.
-- Soluciones aplicadas: 
- 
+- **Soluciones aplicadas:** 
+Esperar a tener más indicaciones por parte de los responsables de la asignatura así como la transcripción de la reunión.
 #### Estado del tablero en el Sprint Planning 
  
 [Insertar captura del tablero] 
@@ -45,14 +52,27 @@ Ambigüedad en algunos requisitos pedidos por el cliente.
  
 ### Sprint 2 
  
-- Fecha de inicio: 
-- Fecha de finalización: 
-- Objetivo del Sprint: 
-- Tareas planificadas: 
-- Tareas completadas: 
-- Reuniones realizadas: 
-- Problemas encontrados: 
-- Soluciones aplicadas: 
+- **Fecha de inicio:** 08/10/2026
+- **Fecha de finalización:** 22/10/2026
+- **Objetivo del Sprint:** 
+- **Tareas planificadas:**
+| Tarea | Responsables | Descripción |
+|-------|--------------|-------------|
+| Identificación y documentación de requisitos | | |
+| Elaboración del diagrama UML de casos de uso | | |
+| Especificación de los casos de uso | | |
+| Realización del informe Scrum | Joaquín Morillo Zamorano | El responsable de la tarea se encarga de documentar todo lo realizado en los sprint en un solo informe scrum, así como de realizar el product Backlog |
+- **Tareas completadas:**
+| Tarea | Resultado |
+|-------|-----------|
+- **Reuniones realizadas:**
+| Fecha | Hora | Duración | Miembros | Temas abordados |
+|-------|------|----------|----------|-----------------|
+| 08/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | Reorganización del trabajo. El grupo se pone de acuerdo sobre como abrodar cada tarea y de sobre el personal necesario para cada una. División en minigrupos para cada parte |
+| 22/10/2026 | 8:45 am | 1h 45min | | |
+- **Problemas encontrados:**
+
+- **Soluciones aplicadas:**
  
 #### Estado del tablero en el Sprint Planning 
  
