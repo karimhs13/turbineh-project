@@ -65,7 +65,7 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
  
 - **Fecha de inicio:** 08/10/2026
 
-- **Fecha de finalización:** 22/10/2026
+- **Fecha de finalización:** 23/10/2026
 
 - **Objetivo del Sprint:**
 
