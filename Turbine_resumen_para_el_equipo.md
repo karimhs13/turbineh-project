@@ -18,12 +18,14 @@ Una **web interna**, independiente de Brain, para registrar clientes, emitir fac
 | ID | Qué debe hacer | Origen de la información
 | --- | --- | --- |
 | RF-02 | Dar de alta y editar empresas cliente, datos fiscales y contactos asignados. | P038, P107, P159 |
-| RF-04 | Buscar clientes por ubicación o sector y facturas por fecha, tipo o estado. | P141 |
+| RF-04 | Buscar clientes por ubicación, sector, favoritos o recientes. | P141, A11 |
+| RF-18 | Buscar facturas por fecha, tipo o estado. |
 | RF-05 | Crear facturas puntuales y suscripciones con una **factura nueva cada mes**. | P035, P038 (explícito), P159, P162 |
 | RF-07 | Ajustar importes y actualizar el precio tras la revisión anual del tramo del cliente. | P035, P113, P114, P144, P146 |
 | RF-08 | Generar y guardar el PDF con datos fiscales, IVA, numeración e imagen de Turbine. | P110, P111, P150, P218 |
 | RF-12 | Corregir manualmente un estado de cobro y registrar el cambio. | P081, P149 |
 | RF-13 | Registrar la solicitud de baja y parar nuevas mensualidades; completar la baja cuando no queden facturas pendientes, manteniendo entretanto su seguimiento. | P098, P154 |
+| RF-17 | Acceder al historial de un cliente | A11 |
 
 **Administrador**
 
@@ -31,6 +33,7 @@ Una **web interna**, independiente de Brain, para registrar clientes, emitir fac
 | --- | --- | --- | 
 | RF-03 | Crear usuarios y asignarles clientes. | P147 |
 | RF-14 | Ver un panel global de facturado, cobrado y pendiente filtrado por semana, mes y año. | P103, P104 |
+| RF-19 | Desactivar usuarios. | A11 |
 
 **Responsable de configuración** (Superadministrador con permiso adicional)
 
@@ -47,6 +50,9 @@ Una **web interna**, independiente de Brain, para registrar clientes, emitir fac
 | RF-09 | Servicio de correo | Enviar la factura y registrar el resultado para tener resguardo de que se ha enviado la factura. | P088, P110, P111 |
 | RF-10 | Proveedor de cobros simulado | Informar si la factura está pagada, pendiente o vencida. | P039, P040 (explícito)|
 | RF-11 | Consulta al calendario y servicio de correo | Enviar recordatorios, detenerlos tras el cobro y avisar al responsable. | P040 (parcial) |
+| RF-20 | --- | Invalidar sesiones inactivas tras un periodo de tiempo. | A11 |
+| RF-21 | --- | Gestionar intentos de login fallidos. | A11 |
+| RF-22 | --- | Gestionar reglas económicas mediante pruebas: prorrateo, generación mensual idempontente, vencimientos, cálculo de impuestos, permisos, conciliación, cambios de estado. | A11 |
 
 **Ojo:** el servicio de correo **no inicia sesión ni valida el dominio**. Puede enviar correos de recuperación de contraseña si esa función se añade, pero la entrevista no la confirmó para esta entrega.
 
