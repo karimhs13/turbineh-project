@@ -39,7 +39,7 @@ adecuados a partir de la información del caso.
 | Administrador | Personal con responsabilidad directiva sobre los procesos de cobro y supervisión global | Gestión de usuarios, configuración de alertas, aprobación de operaciones y cierre de periodos |
 | Superadministrador | Rol técnico con acceso total al sistema y a su infraestructura | Parametrización de datos del emisor, asignación de permisos, gestión de copias de seguridad y reapertura excepcional de periodos |
 | Cliente de TurbineH | Entidad receptora de las facturas y comunicaciones | Recepción de facturas en PDF, desglose correcto de los importes y notificaciones oportunas |
-| Gestoría | Asesoría contable y fiscal externa a Turbineh | Recepción periódica de paquetes con facturas emitidas, rectificativas y resúmenes de cobro |
+| Gestoría | Asesoría contable y fiscal externa a TurbineH | Recepción periódica de paquetes con facturas emitidas, rectificativas y resúmenes de cobro |
 
 
 ## 2. Requisitos de negocio
