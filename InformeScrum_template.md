@@ -88,7 +88,7 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
 | 08/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | Reorganización del trabajo. El grupo se pone de acuerdo sobre como abrodar cada tarea y de sobre el personal necesario para cada una. División en minigrupos para cada parte |
-| 22/10/2026 | 8:45 am | 1h 45min | | |
+| 22/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | |
 
 - **Problemas encontrados:**
 
