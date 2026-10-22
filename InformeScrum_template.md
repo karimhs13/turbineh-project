@@ -90,7 +90,7 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 | 08/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | Reorganización del trabajo. El grupo se pone de acuerdo sobre como abrodar cada tarea y de sobre el personal necesario para cada una. División en minigrupos para cada parte |
 | 22/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | El grupo ha encontrado que la división de las tareas ha sido poco eficaz. Se ha decicido centrarse en revisar tanto los requisitos como los casos de uso para su correcta finalización. |
 
-- **Problemas encontrados:** División de las tareas poco eficaz. Se opina que la división realizada puede no haber sido la más correcta puesto que ha habido miembros del grupo que han soportado una mayor carga del trabajo puesto que su parte ha sido más densa.
+- **Problemas encontrados:** División de las tareas poco eficaz. Se opina que la división realizada puede no haber sido la más correcta puesto que ha habido miembros del grupo que han soportado una mayor carga del trabajo ya que su parte ha sido más densa.
 
 - **Soluciones aplicadas:** Compromiso por parte del equipo para realizar una mejor división.
  
