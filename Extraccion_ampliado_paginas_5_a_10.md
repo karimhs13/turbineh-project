@@ -1,0 +1,60 @@
+# Resumen de requisitos del PDF ampliado: páginas 5 a 10
+
+**Fecha:** 22 de octubre de 2026.
+
+**Fuente:** [transcripción ampliada](</Users/karimhamdouchi/Documents/uni/uni tercero/ada/recursos/caso_turbine_facturacion_ampliado.pdf>).
+
+Este resumen recoge únicamente las páginas **5 a 10, ambas incluidas**, del PDF de 15 páginas. Las referencias **[5] a [10] indican la página de origen**.
+
+Agrupamos las funciones relacionadas para evitar un requisito distinto por cada detalle. Quedan **25 funcionales y 12 no funcionales**, con IDs propios de este resumen. Las mejoras opcionales siguen señaladas; no se consideran obligatorias por aparecer aquí.
+
+## 1. Requisitos funcionales
+
+| ID | Qué debe hacer | Origen |
+| --- | --- | --- |
+| RF-01 | **Acceder y recuperar la contraseña.** Iniciar sesión con email del dominio corporativo autorizado y contraseña, sin autorregistro. Recuperar la contraseña mediante enlaces que caduquen. | [6] |
+| RF-02 | **Gestionar usuarios y permisos.** Crear, invitar y desactivar cuentas sin borrar su historial. Distinguir superadministrador, administrador y operativo; este último trabajará sobre sus clientes y permisos, sin poder asignarse otros clientes, cambiar tarifas globales, crear series o ver el dashboard global. | [6][7] |
+| RF-03 | **Asignar y delegar clientes.** Permitir al administrador asignar, desasignar y delegar temporalmente clientes. Conservar la asignación principal y la autoría histórica, trasladar tareas pendientes al nuevo responsable y hacer caducar las delegaciones. | [7] |
+| RF-04 | **Buscar y organizar clientes y facturas.** Buscar por nombre comercial, razón social, NIF, contacto o factura, contemplando también el email, y filtrar por ubicación y sector. Guardar vistas y usar etiquetas son mejoras opcionales; las etiquetas no sustituyen estados como el impago. | [6][9] |
+| RF-05 | **Importar clientes y, como ampliación, facturas históricas.** Para CSV de clientes, mapear columnas, previsualizar, validar errores y duplicados y registrar creados, actualizados, rechazados y motivos. Corregir el fichero o importar filas válidas según política. La migración futura de facturas conservará número y documento disponible, marcará como migradas y no enviará correos ni consumirá numeración nueva. | [6] |
+| RF-06 | **Posible ampliación: gestionar presupuestos.** Crear, enviar y registrar aceptación o rechazo con evidencia adjunta, sin exigir firma interna. Convertir los aceptados en factura reutilizando sus líneas y conservando la identidad e histórico de ambos documentos. | [9][10] |
+| RF-07 | **Consultar y recibir pagos simulados.** Utilizar Stripe simulado para consultar pagos y recibir eventos, sin necesitar acceso a la cuenta real. | [5] |
+| RF-08 | **Conciliar y revisar cobros.** Asociar movimientos a facturas mediante importe, fecha, moneda, concepto y referencia; conciliar o proponer coincidencias claras y revisar las dudosas. Detectar importes incorrectos sin dar por saldada la factura. Revertir asociaciones conservando quién o qué regla las hizo, quién las revirtió y por qué. No borrar eventos ni ofrecer fraccionamiento comercial. | [5] |
+| RF-09 | **Gestionar recordatorios e impagos.** Enviar avisos previos, al vencimiento y posteriores hasta el pago o una intervención. Configurar tiempos y respetar los acuerdos del cliente. Permitir pausas por disputa con motivo y fecha de revisión, manteniendo visible la deuda. Los días tres y cinco y la cadencia de dos o tres días son ejemplos de la pauta habitual. | [5] |
+| RF-10 | **Resolver fallos de entrega.** Detectar rebotes, registrar la incidencia y avisar al responsable sin marcar la factura como correctamente notificada. Corregir contactos y reenviar o probar otro según configuración, distinguiendo el envío original y los reintentos. | [5] |
+| RF-11 | **Gestionar notificaciones internas.** Avisar al responsable de pagos, vencimientos, rebotes, disputas, revisiones y aprobaciones. Ofrecer bandeja global al administrador y personal al usuario, prioridades, estados leído/atendido y elección de canal; el resumen diario es opcional. | [5][6] |
+| RF-12 | **Mostrar el trabajo diario.** Reunir vencimientos, impagos, conciliaciones, problemas de entrega, aprobaciones, revisiones y tareas asignadas, con acceso directo al elemento que haya que resolver. | [6] |
+| RF-13 | **Consultar el dashboard financiero.** Mostrar facturado por semana, mes, trimestre y año, cobrado, pendiente, vencido, evolución, tiempo medio de cobro y clientes con más deuda. Distinguir ingresos recurrentes y puntuales, prever según suscripciones activas y abrir el detalle que justifica cada cifra. | [6][10] |
+| RF-14 | **Generar y exportar informes.** Filtrar por periodo, cliente, responsable, país, sector, estado, tipo y moneda cuando corresponda; exportar a CSV y PDF. Como opción, programar resúmenes para destinatarios autorizados o avisarlos mediante un enlace autenticado. | [6][8] |
+| RF-15 | **Gestionar plantillas e idiomas.** Editar plantillas de factura, avisos y disputa resuelta; revisión de datos es otra opción. Usar variables de empresa, factura, importe, vencimiento, responsable y soporte, avisar de variables ausentes e identificar la plantilla enviada o su versión. Elegir idioma por cliente o contacto, con español e inglés en las plantillas principales. | [8][9] |
+| RF-16 | **Configurar y probar automatizaciones.** Gestionar vencimiento, recordatorios, dominio, datos del emisor, logo, plantillas, series, monedas, impuestos, umbrales, canales y políticas. Validar y auditar los cambios y permitir correos de prueba y previsualización de calendarios antes de activarlos. | [8] |
+| RF-17 | **Facilitar los formularios.** Proponer país, moneda, vencimiento y tarifa según rango y mostrar el resultado antes de confirmar. Contemplar borradores en formularios largos cuando tenga sentido. | [9] |
+| RF-18 | **Ejecutar acciones masivas con control.** Reasignar clientes, exportar selecciones, cambiar sectores o generar informes, mostrando cantidad afectada, confirmación cuando sea sensible o destructivo y resultado con éxitos y errores. No marcar facturas como pagadas en masa sin controles. | [9] |
+| RF-19 | **Gestionar incidencias y colaboración interna.** Registrar incidencias por cliente y opcionalmente factura, con responsable, estado, prioridad y resolución, pudiendo pausar avisos. Añadir comentarios, menciones con notificación y adjuntos con tipo y descripción. No crear un chat general ni enviar comentarios automáticamente al cliente. | [9] |
+| RF-20 | **Atender solicitudes sobre datos personales.** Localizar los datos de un contacto y eliminarlos o anonimizarlos cuando corresponda, considerando activos, históricos y copias de seguridad. | [7] |
+| RF-21 | **Registrar y consultar la auditoría.** Identificar quién realiza cambios relevantes en clientes, datos fiscales, facturas, vencimientos, descuentos, asignaciones, disputas, conciliaciones y configuración. El superadministrador podrá consultar y filtrar el registro. | [7] |
+| RF-22 | **Supervisar los procesos automáticos.** Registrar ejecuciones, cantidades procesadas, resultados, fallos y causas. Mostrar última generación recurrente, cola de correos, errores de integración y último backup correcto. Distinguir un fallo al crear una factura de un fallo al enviarla. | [8][10] |
+| RF-23 | **Gestionar rectificaciones e incobrables.** Crear documentos rectificativos vinculados a la factura original y considerar su efecto en el saldo, con permiso administrativo y aprobación según importe. Cancelar o declarar incobrable una deuda exigirá motivo y aprobación, sin registrarla como pagada. | [5][10] |
+| RF-24 | **Revisar anualmente los rangos.** Listar clientes pendientes, recoger facturación simulada o manual con fuente y fecha y proponer el rango para aprobación humana. Mantener pendiente lo que no tenga dato y aplicar precios con fecha de efecto sin cambiar meses anteriores. Corregir revisiones con trazabilidad; las regularizaciones serán explícitas y aprobadas. Calcular su impacto es opcional. | [10] |
+| RF-25 | **Consultar obligaciones por API.** Devolver por cliente si hay obligaciones pendientes y el detalle autorizado, con contrato documentado. Para el futuro se contemplan consultas de clientes y facturas y recibir solicitudes de baja que creen una tarea, sin eliminar directamente la recurrencia. La práctica puede implementar un subconjunto representativo. | [10] |
+
+## 2. Requisitos no funcionales
+
+| ID | Cómo debe ser | Origen |
+| --- | --- | --- |
+| RNF-01 | **Integridad de la información.** Reflejar correctamente pagos, saldos y rectificativas, sin alterar históricos por cambios de precio, configuración o idioma. Evitar cobros duplicados por eventos repetidos y sobrescrituras silenciosas por ediciones simultáneas, manteniendo consistencia en numeración y conciliación. | [5][7][8][9][10] |
+| RNF-02 | **Acceso autorizado.** Aplicar permisos a consultas, exportaciones, descargas y API. Evitar URLs públicas adivinables y caducar enlaces temporales si se utilizan. La API tendrá autenticación separada, límites y registro de llamadas, sin eludir las reglas de la interfaz. | [6][7][10] |
+| RNF-03 | **Comunicaciones y credenciales protegidas.** Cifrar las comunicaciones, no guardar contraseñas en texto plano y mantener los secretos fuera del repositorio, incluso en integraciones simuladas. | [7] |
+| RNF-04 | **Conservación y trazabilidad.** Aplicar minimización y conservación sin borrar por una baja comercial documentos que deban conservarse. Proteger la auditoría frente a cambios, también del superadministrador, y compatibilizar la anonimización necesaria con la trazabilidad. | [7] |
+| RNF-05 | **Recuperación mediante backups.** Disponer de copias automáticas de datos y documentos, con política definida y restauración demostrada. | [7] |
+| RNF-06 | **Automatización fiable.** Recuperar y reintentar emisiones pendientes tras caídas o recargas sin perderlas ni duplicarlas. Un fallo individual no debe detener el resto y debe quedar identificado. | [8] |
+| RNF-07 | **Usabilidad y errores claros.** Resolver tareas habituales con pocos clics y con el objetivo de menos de un minuto. Conservar los datos del formulario ante errores y mostrar mensajes de negocio sin detalles sensibles. Separar logs técnicos y auditoría, con un código de incidencia cuando haga falta. | [8][9][10] |
+| RNF-08 | **Rendimiento y crecimiento.** Mantener búsquedas fluidas con conexión normal, miles de clientes, cientos de miles de facturas y decenas o centenares de usuarios internos, sin rehacer el modelo ni cargar todo el histórico. Generar informes pesados en segundo plano con aviso al terminar. No se fija un tiempo numérico de respuesta. | [8] |
+| RNF-09 | **Facilidad de evolución.** Encapsular integraciones para añadir o sustituir proveedores sin reescribir el modelo de factura. Priorizar CSV y Stripe simulado, admitiendo servicios de prueba. Permitir añadir doble factor en el futuro sin exigirlo en el mínimo. | [5][6][10] |
+| RNF-10 | **Internacionalización y fechas.** Preparar comunicaciones para español e inglés y otros idiomas futuros; la interfaz puede empezar en español. Guardar instantes consistentemente, mostrarlos en su zona y usar la fecha de negocio para las fechas legales de factura. | [8][9] |
+| RNF-11 | **Movilidad y accesibilidad.** Permitir uso en ordenador, tableta y móvil para consultas, aprobaciones urgentes, incidencias y revisión de cobros, sin exigir toda la configuración compleja en el teléfono. Incluir etiquetas, contraste, teclado, zoom y controles que no dependan de pasar el ratón. | [9] |
+| RNF-12 | **Adjuntos seguros.** Limitar formatos y tamaños, evitar ejecutar archivos peligrosos y aplicar los permisos del cliente o factura asociados. | [9] |
+
+## 3. Lo que sigue pendiente
+
+Falta acordar tiempos y umbrales concretos, reglas de conciliación, duración de enlaces, políticas de conservación y restauración, límites de adjuntos y objetivos medibles de rendimiento. También hay que decidir qué ampliaciones opcionales entran en la entrega y qué parte de la API se implementa.
