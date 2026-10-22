@@ -67,15 +67,15 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 
 - **Fecha de finalización:** 23/10/2026
 
-- **Objetivo del Sprint:**
+- **Objetivo del Sprint:** Finalización de la identificación de los requisitos del cliente, así como los posibles casos de uso de la aplicación a desarrollar.
 
 - **Tareas planificadas:**
 
 | Tarea | Responsables | Descripción |
 |-------|--------------|-------------|
-| Identificación y documentación de requisitos | | |
-| Elaboración del diagrama UML de casos de uso | | |
-| Especificación de los casos de uso | | |
+| Identificación y documentación de requisitos | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Karim Hamdouchi |  |
+| Elaboración del diagrama UML de casos de uso | Karim Hamdouchi |  |
+| Especificación de los casos de uso | Marcos Fernández Marrero, Jose Melero Carmona |  |
 | Realización del informe Scrum | Joaquín Morillo Zamorano | El responsable de la tarea se encarga de documentar todo lo realizado en los sprint en un solo informe scrum, así como de realizar el product Backlog |
 
 - **Tareas completadas:**
@@ -88,11 +88,11 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
 | 08/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | Reorganización del trabajo. El grupo se pone de acuerdo sobre como abrodar cada tarea y de sobre el personal necesario para cada una. División en minigrupos para cada parte |
-| 22/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | |
+| 22/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | El grupo ha encontrado que la división de las tareas ha sido poco eficaz. Se ha decicido centrarse en revisar tanto los requisitos como los casos de uso para su correcta finalización. |
 
-- **Problemas encontrados:**
+- **Problemas encontrados:** División de las tareas poco eficaz. Se opina que la división realizada puede no haber sido la más correcta puesto que ha habido miembros del grupo que han soportado una mayor carga del trabajo puesto que su parte ha sido más densa.
 
-- **Soluciones aplicadas:**
+- **Soluciones aplicadas:** Compromiso por parte del equipo para realizar una mejor división.
  
 #### Estado del tablero en el Sprint Planning 
  
