@@ -4,13 +4,12 @@
  
 | Nombre y apellidos | Rol | 
 |---|---| 
-| Nombre Apellido | Scrum Master | 
+| Karim Hamdouchi | Scrum Master | 
 | Joaquín Morillo Zamorano | Miembro | 
 | Marcos Fernández Marrero | Miembro | 
 | Jose Melero Carmona | Miembro | 
 | Pablo Julián Campoy Fernández | Miembro |
 | Carolina Andújar Pacheco | Miembro | 
-| Karim Hamdouchi | Miembro | 
 | Damon Leonardo Keane | Miembro |
  
 ## 2. Organización del trabajo 
@@ -122,10 +121,13 @@ Reflexión sobre el trabajo realizado y propuestas de mejora.
 
 • Qué se ha conseguido.
 - Se ha conseguido realizar todas las tareas propuestas de forma exitosa.
+
 • Qué problemas se han encontrado.
 - Repartición de las tareas ineficiente.
+
 • Qué aspectos han funcionado bien.
 - Una documentación clara y concisa. Un repositorio bien organizado.
+
 • Qué aspectos deberían mejorarse.
 - Se debería aplicar la metodología Scrum en mayor medida, es decir, se deberían realizar un mayor número de reuniones entre los miembros durante la entrega. Sobre todo
 • Qué acciones se aplicarán en el siguiente Sprint o entrega.
