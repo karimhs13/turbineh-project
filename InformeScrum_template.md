@@ -14,8 +14,14 @@
 | Damon Leonardo Keane | Miembro |
  
 ## 2. Organización del trabajo 
- 
-Descripción de cómo se ha organizado el equipo durante la entrega. 
+
+| Tareas | Desarrollo |
+|--------|------------|
+| Redacción de información individual | Los responsables de esta tarea unificaron y redactaron de forma concisa y exitosa toda su información |
+| Identificación y documentación de requisitos | |
+| Elaboración del diagrama UML de casos de uso | |
+| Especificación de los casos de uso | |
+| Realización del informe Scrum | |
  
 ## 3. Sprints realizados 
  
@@ -73,24 +79,28 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 
 | Tarea | Responsables | Descripción |
 |-------|--------------|-------------|
-| Identificación y documentación de requisitos | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Karim Hamdouchi |  |
-| Elaboración del diagrama UML de casos de uso | Karim Hamdouchi |  |
-| Especificación de los casos de uso | Marcos Fernández Marrero, Jose Melero Carmona |  |
+| Identificación y documentación de requisitos | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Karim Hamdouchi | Extraccion de informacion esencial de la reunion con el cliente para especificar los casos de uso siguiendo la plantilla dada para la tarea. |
+| Elaboración del diagrama UML de casos de uso | Marcos Fernández Marrero, Jose Melero Carmona | Los responsables se encanrgan de idear y clasificar unos casos de uso provisionales para posterior contraste con los requisitos y modelación en diagramas ilustrativos |
+| Especificación de los casos de uso | Marcos Fernández Marrero, Jose Melero Carmona | Los responsables se encargan de expandir y documentar debidamente el funcionamiento interno de cada caso de uso, definiendo actores, objetivo del caso de uso y precondiciones |
 | Realización del informe Scrum | Joaquín Morillo Zamorano | El responsable de la tarea se encarga de documentar todo lo realizado en los sprint en un solo informe scrum, así como de realizar el product Backlog |
 
 - **Tareas completadas:**
 
 | Tarea | Resultado |
 |-------|-----------|
+| Identificación y documentación de requisitos | |
+| Elaboración del diagrama UML de casos de uso | |
+| Especificación de los casos de uso | |
+| Realización del informe Scrum | |
 
 - **Reuniones realizadas:**
 
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
 | 08/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | Reorganización del trabajo. El grupo se pone de acuerdo sobre como abrodar cada tarea y de sobre el personal necesario para cada una. División en minigrupos para cada parte |
-| 22/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | El grupo ha encontrado que la división de las tareas ha sido poco eficaz. Se ha decicido centrarse en revisar tanto los requisitos como los casos de uso para su correcta finalización. |
+| 22/10/2026 | 8:45 am | 1h 45min | Joaquín Morillo Zamorano, Marcos Fernández Marrero, Jose Melero Carmona, Pablo Julián Campoy Fernández, Carolina Andújar Pacheco, Karim Hamdouchi | El grupo ha encontrado que la división de las tareas ha sido poco eficiente. Se ha decicido centrarse en revisar tanto los requisitos como los casos de uso para su correcta finalización. |
 
-- **Problemas encontrados:** División de las tareas poco eficaz. Se opina que la división realizada puede no haber sido la más correcta puesto que ha habido miembros del grupo que han soportado una mayor carga del trabajo ya que su parte ha sido más densa.
+- **Problemas encontrados:** División de las tareas poco eficiente. Se opina que la división realizada puede no haber sido la más correcta puesto que ha habido miembros del grupo que han soportado una mayor carga del trabajo ya que su parte ha sido más densa.
 
 - **Soluciones aplicadas:** Compromiso por parte del equipo para realizar una mejor división.
  
@@ -109,3 +119,14 @@ Descripción de los problemas y riesgos encontrados durante la entrega.
 ## 5. Valoración final 
  
 Reflexión sobre el trabajo realizado y propuestas de mejora. 
+
+• Qué se ha conseguido.
+- Se ha conseguido realizar todas las tareas propuestas de forma exitosa.
+• Qué problemas se han encontrado.
+- Repartición de las tareas ineficiente.
+• Qué aspectos han funcionado bien.
+- Una documentación clara y concisa. Un repositorio bien organizado.
+• Qué aspectos deberían mejorarse.
+- Se debería aplicar la metodología Scrum en mayor medida, es decir, se deberían realizar un mayor número de reuniones entre los miembros durante la entrega. Sobre todo
+• Qué acciones se aplicarán en el siguiente Sprint o entrega.
+- Realizar una reunión semanal para revisar el progreso de los miembros. Un reparto más equitativo y eficiente de las tareas.
