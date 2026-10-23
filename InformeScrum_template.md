@@ -109,7 +109,7 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
  
 #### Estado del tablero en la Sprint Retrospective 
  
-![Tablero de la Sprint Retrospective](Tableros_Sprint_1/Product%20Backlog%20Retrospective%202.png) 
+![Tablero de la Sprint Retrospective](Tableros_Sprint_1/Product%20Backlog%20Restrospective%202.png) 
  
 ## 4. Problemas y riesgos 
  
@@ -120,18 +120,18 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
  
 ## 5. Valoración final 
 
-• Qué se ha conseguido.
+• Qué se ha conseguido.\
 -> Se ha conseguido realizar todas las tareas propuestas de forma exitosa.
 
-• Qué problemas se han encontrado.
+• Qué problemas se han encontrado.\
 -> Repartición de las tareas ineficiente. Se ha encontrado que el equipo no ha sabido dividir bien el trabajo y ha habido integrantes que han tenido que soportar una carga de trabajo más densa, el equipo se ha comprometido a no dejar que eso vuelva a suceder.
 
-• Qué aspectos han funcionado bien.
+• Qué aspectos han funcionado bien.\
 -> Una documentación clara y concisa, así como un repositorio bien organizado y unos compañeros trabajadores.
 
-• Qué aspectos deberían mejorarse.
+• Qué aspectos deberían mejorarse.\
 -> Se debería aplicar la metodología Scrum en mayor medida, es decir, se deberían realizar un mayor número de reuniones entre los miembros durante la entrega. Sobre todo
 
-• Qué acciones se aplicarán en el siguiente Sprint o entrega.
--> Realizar una reunión semanal para revisar el progreso de los miembros.
-->Un reparto más equitativo y eficiente de las tareas.
+• Qué acciones se aplicarán en el siguiente Sprint o entrega.\
+-> Realizar una reunión semanal para revisar el progreso de los miembros.\
+-> Un reparto más equitativo y eficiente de las tareas.
