@@ -14,13 +14,13 @@
  
 ## 2. Organización del trabajo 
 
-| Tareas | Desarrollo |
-|--------|------------|
-| Redacción de información individual | Los responsables de esta tarea unificaron y redactaron de forma concisa y exitosa toda su información |
-| Identificación y documentación de requisitos | |
-| Elaboración del diagrama UML de casos de uso | |
-| Especificación de los casos de uso | |
-| Realización del informe Scrum | |
+| Tareas | Sprint | Desarrollo |
+|--------|--------|------------|
+| Redacción de información individual | 1 | Los responsables de esta tarea unificaron y redactaron de forma concisa y exitosa toda su información |
+| Identificación y documentación de requisitos | 1 y 2 | Esta tarea quedó dividida entre los 2 sprints ya que el equipo no contaba con toda la información necesaria para realizarlo en el primer sprint. Durante el primer sprint los encargados fueron Carolina Andújar Pacheco y Karim Hamdouchi. Durante el segundo sprint los encargados fueron Carolina Andújar Pacheco, Pablo Julián Campoy Fernández y Karim Hamdouchi, aunque al final del segundo sprint se decidió reubicar a Karim en otra tarea. Se consiguió crear un informe con 7 requisitos de negocio, 5 de usuario, 91 funcionales, 50 no funcionales y 34 reglas de negocio. |
+| Elaboración del diagrama UML de casos de uso | 2 | Los responsables de esta tarea fueron Jose Melero Carmona y Marcos Fernández Marrero, aunque al final del sprint se añadió como responsable a Karim Hamdouchi para que ayudase a relacionar los casos de uso con los requisitos al ya haber estado trabajando en la otra tarea. Se consiguieron crear 11 diagramas de casos UML. |
+| Especificación de los casos de uso | 2 | Los responsables de esta tarea fueron Jose Melero Carmona y Marcos Fernández Marrero. Se consiguieron especificar 54 casos de uso para la aplicación. |
+| Realización del informe Scrum | El responsable de esta tarea fue Joaquín Morillo Zamorano. Se consiguió documentar todo el proceso de trabajo del equipo, así como sus virtudes y errores. También se creó el tablero Kanban. |
  
 ## 3. Sprints realizados 
  
@@ -60,11 +60,11 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 
 #### Estado del tablero en el Sprint Planning 
  
-[Insertar captura del tablero] 
+![Tablero del Sprint Planning](Tableros_Sprint_1/Product%20Backlog%20Planning.png)
  
 #### Estado del tablero en la Sprint Retrospective 
  
-[Insertar captura del tablero] 
+![Tablero de la Sprint Retrospective](Tableros_Sprint_1/Product%20Backlog%20Retrospective.png)
  
 ### Sprint 2 
  
@@ -87,10 +87,10 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
 
 | Tarea | Resultado |
 |-------|-----------|
-| Identificación y documentación de requisitos | |
-| Elaboración del diagrama UML de casos de uso | |
-| Especificación de los casos de uso | |
-| Realización del informe Scrum | |
+| Identificación y documentación de requisitos | Los responsables consiguieron crear un informe con 7 requisitos de negocio, 5 de usuario, 91 funcionales, 50 no funcionales y 34 reglas de negocio. |
+| Elaboración del diagrama UML de casos de uso | Los responsbles consiguieron crear 11 diagramas de casos UML. |
+| Especificación de los casos de uso | Los responsables consiguieron especificar 54 casos de uso para la aplicación. |
+| Realización del informe Scrum | El responsable consiguió documentar todo el proceso creativo del equipo. |
 
 - **Reuniones realizadas:**
 
@@ -105,30 +105,33 @@ Esperar a tener más indicaciones por parte de los responsables de la asignatura
  
 #### Estado del tablero en el Sprint Planning 
  
-[Insertar captura del tablero] 
+![Tablero del Sprint Planning](Tableros_Sprint_1/Product%20Backlog%20Planning%202.png)
  
 #### Estado del tablero en la Sprint Retrospective 
  
-[Insertar captura del tablero] 
+![Tablero de la Sprint Retrospective](Tableros_Sprint_1/Product%20Backlog%20Retrospective%202.png) 
  
 ## 4. Problemas y riesgos 
  
-Descripción de los problemas y riesgos encontrados durante la entrega. 
+| Sprint | Problema o riesgo | Estado |
+|--------|-------------------|--------|
+| 1 | Ambigüedad por falta del cliente y falta de datos sobre el producto | Resuelta: Al equipo le fue otorgada la transcripción de la reunión con el cliente así como una ampliación de los requisitos. El resto de ambigüedades fueron resueltas por el equipo con lógica o suposiciones plausibles. |
+| 2 | División de las tareas poco eficiente | Pendiente: El equipo se ha comprometido a realizar una división más equitativa de ahora en adelante, sin embargo, hasta el siguiente sprint no podemos afirmar haber resuelto esta cuestión ya que accidentalmente se puede volver a producir, aunque el equipo estará más preocupado de que no haya réplicas del suceso. |
  
 ## 5. Valoración final 
- 
-Reflexión sobre el trabajo realizado y propuestas de mejora. 
 
 • Qué se ha conseguido.
-- Se ha conseguido realizar todas las tareas propuestas de forma exitosa.
+-> Se ha conseguido realizar todas las tareas propuestas de forma exitosa.
 
 • Qué problemas se han encontrado.
-- Repartición de las tareas ineficiente.
+-> Repartición de las tareas ineficiente. Se ha encontrado que el equipo no ha sabido dividir bien el trabajo y ha habido integrantes que han tenido que soportar una carga de trabajo más densa, el equipo se ha comprometido a no dejar que eso vuelva a suceder.
 
 • Qué aspectos han funcionado bien.
-- Una documentación clara y concisa. Un repositorio bien organizado.
+-> Una documentación clara y concisa, así como un repositorio bien organizado y unos compañeros trabajadores.
 
 • Qué aspectos deberían mejorarse.
-- Se debería aplicar la metodología Scrum en mayor medida, es decir, se deberían realizar un mayor número de reuniones entre los miembros durante la entrega. Sobre todo
+-> Se debería aplicar la metodología Scrum en mayor medida, es decir, se deberían realizar un mayor número de reuniones entre los miembros durante la entrega. Sobre todo
+
 • Qué acciones se aplicarán en el siguiente Sprint o entrega.
-- Realizar una reunión semanal para revisar el progreso de los miembros. Un reparto más equitativo y eficiente de las tareas.
+-> Realizar una reunión semanal para revisar el progreso de los miembros.
+->Un reparto más equitativo y eficiente de las tareas.
