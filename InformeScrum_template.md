@@ -20,7 +20,7 @@
 | Identificación y documentación de requisitos | 1 y 2 | Esta tarea quedó dividida entre los 2 sprints ya que el equipo no contaba con toda la información necesaria para realizarlo en el primer sprint. Durante el primer sprint los encargados fueron Carolina Andújar Pacheco y Karim Hamdouchi. Durante el segundo sprint los encargados fueron Carolina Andújar Pacheco, Pablo Julián Campoy Fernández y Karim Hamdouchi, aunque al final del segundo sprint se decidió reubicar a Karim en otra tarea. Se consiguió crear un informe con 7 requisitos de negocio, 5 de usuario, 91 funcionales, 50 no funcionales y 34 reglas de negocio. |
 | Elaboración del diagrama UML de casos de uso | 2 | Los responsables de esta tarea fueron Jose Melero Carmona y Marcos Fernández Marrero, aunque al final del sprint se añadió como responsable a Karim Hamdouchi para que ayudase a relacionar los casos de uso con los requisitos al ya haber estado trabajando en la otra tarea. Se consiguieron crear 11 diagramas de casos UML. |
 | Especificación de los casos de uso | 2 | Los responsables de esta tarea fueron Jose Melero Carmona y Marcos Fernández Marrero. Se consiguieron especificar 54 casos de uso para la aplicación. |
-| Realización del informe Scrum | El responsable de esta tarea fue Joaquín Morillo Zamorano. Se consiguió documentar todo el proceso de trabajo del equipo, así como sus virtudes y errores. También se creó el tablero Kanban. |
+| Realización del informe Scrum | 2 | El responsable de esta tarea fue Joaquín Morillo Zamorano. Se consiguió documentar todo el proceso de trabajo del equipo, así como sus virtudes y errores. También se creó el tablero Kanban. |
  
 ## 3. Sprints realizados 
  
