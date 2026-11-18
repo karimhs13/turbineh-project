@@ -1,0 +1,74 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "Módulo 1: Seguridad, Roles y Auditoría" {
+
+    class Usuario {
+        Representa cada empleado que opera 
+        dentro de la plataforma. 
+        Modela su identidad, credenciales, 
+        estado de cuenta y control de historial 
+        al abandonar la empresa.
+    }
+
+    abstract class Rol {
+        Representa el perfil funcional
+        y el nivel de autoridad de un
+        usuario. Modela la jerarquía
+        inclusiva de permisos donde
+        cada nivel superior hereda
+        todas las capacidades de los
+        niveles inferiores.
+    }
+
+    class RolLector
+    class RolAdministrador
+    class RolSuperadministrador
+
+    class Permiso {
+        Representa cada privilegio concreto
+        que puede ejecutarse en el sistema.
+        Permite centralizar y verificar de
+        forma unificada qué operaciones tiene
+        autorizadas cada rol.
+    }
+
+    class Sesion {
+        Representa el periodo de conexioon
+        activa y autenticada de un usuario desde
+        que inicia sesión o se invalida 
+        automáticamente.
+    }
+
+    class DelegacionTemporal {
+        Representa la cesión temporal y trazable
+        de los clientes asignados desde un
+        usuario hacia otro compañero durante
+        un rango de fechas concreto, revirtiéndose
+        al finalizar el plazo.
+    }
+
+    class RegistroAuditoria {
+        Representa el asiento histórico,
+        cronológico e inmutable de cada
+        operación sensible ejecutada.
+        Almacena quién y cuándo se realizó
+        la acción, qué entidad fue afectada,
+        los valores antes y después y el
+        motivo.
+    }
+
+    ' Herencia inclusiva de Roles (RB-01)
+    Rol <|-- RolLector
+    RolLector <|-- RolAdministrador
+    RolAdministrador <|-- RolSuperadministrador
+
+    ' Asociaciones internas
+    Usuario "1..*" -- "1..*" Rol : tiene asignado >
+    Rol "1..*" -- "1..*" Permiso : contiene >
+    Usuario "1" -- "0..*" Sesion : mantiene >
+    Usuario "1" -- "0..*" DelegacionTemporal : cede temporalmente >
+    Usuario "1" -- "0..*" DelegacionTemporal : recibe cobertura en >
+    Usuario "1" -- "0..*" RegistroAuditoria : registra acción en >
+}
+@enduml

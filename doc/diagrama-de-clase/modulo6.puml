@@ -1,0 +1,71 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "Módulo 6: Operativa Diaria, Aprobaciones y Reporting" {
+
+    class SolicitudAprobacion {
+        Representa cualquier petición formal
+        que requiere autorización explícita
+        de un rol administrativo antes de
+        ejecutarse. Modela el solicitante,
+        el aprobador asignado, el posible
+        suplente designado por ausencia, el
+        estado de la petición, los comentarios
+        de resolución y prohíbe la autoaprobación
+    }
+
+    class ReglaAlertaCorporativa {
+        Representa cada regla parametrizable
+        configurada exclusivamente por
+        Administradores o Superadministradores
+        sobre un conjunto cerrado de condiciones
+        predefinidas. Incluye las alertas por
+        desviación porcentual respecto a la media
+        histórica del cliente, vencimientos
+        próximos o fallos operativos.
+    }
+
+    class NotificacionInterna {
+        Representa cada aviso operativo o
+        informativo generado por los responsables
+        de cliente y consolidado en la pantalla de
+        trabajo diario. Diferencia el tratamiento
+        de avisos informativos frente a alertas
+        operativas o incidencias, permitiendo
+        configurar canal en tiempo real o resumen
+        diario.
+    }
+
+    class ComentarioInterno {
+        Representa las notas colaborativas redactadas
+        por los empleados dentro de fichas de clientes,
+        facturas o incidencias. Distingue estrictamente
+        entre comentarios operativos y notas internas
+        restringidas, soportando menciones a otros
+        usuarios para disparar notificaciones y
+        garantizando que jamás se incluyan en 
+        comunicaciones externas al cliente.
+    }
+
+    class ObjetivoFinanciero {
+        Representa las metas mensuales o anuales de
+        facturación y cobro configuradas por los roles
+        administrativos como herramienta puramente
+        informativa para medir el progreso en el
+        dashboard sin afectar a la emisión de facturas.
+        Conserva el historial de modificaciones para
+        evitar comparaciones engañosas.
+    }
+
+    class VistaGuardadaInforme {
+        Representa tanto los filtros o vistas personalizadas
+        guardadas por un usuario en el buscador global como
+        el registro de configuración de informes filtrables
+        exportados a CSV/PDF.
+    }
+
+    ' Relaciones internas del Módulo 6
+    ReglaAlertaCorporativa "0..1" -- "0..*" NotificacionInterna : dispara >
+    ComentarioInterno "1" ..> "0..*" NotificacionInterna : genera aviso por mención en >
+}
+@enduml
