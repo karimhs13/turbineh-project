@@ -1,0 +1,139 @@
+
+@startuml
+
+title Módulo 6 - Operativa Diaria, Aprobaciones y Reporting
+
+class SolicitudAprobacion {
+  - id: int
+  - fechaSolicitud: DateTime
+  - motivo: String
+  - estado: EstadoSolicitud
+  - comentariosResolucion: String
+  - fechaResolucion: DateTime
+
+  + solicitarAprobacion(): void
+  + aprobarSolicitud(): void
+  + rechazarSolicitud(): void
+  + comprobarAutoaprobacion(): boolean
+}
+
+class ReglaAlertaCorporativa {
+  - id: int
+  - nombre: String
+  - descripcion: String
+  - tipoCondicion: TipoCondicionAlerta
+  - umbral: decimal
+  - activa: boolean
+
+  + evaluarCondicion(): boolean
+  + activarRegla(): void
+  + desactivarRegla(): void
+}
+
+class NotificacionInterna {
+  - id: int
+  - titulo: String
+  - mensaje: String
+  - fechaCreacion: DateTime
+  - tipo: TipoNotificacion
+  - canal: CanalNotificacion
+  - leida: boolean
+
+  + enviarNotificacion(): void
+  + marcarComoLeida(): void
+}
+
+class ComentarioInterno {
+  - id: int
+  - contenido: String
+  - fechaCreacion: DateTime
+  - tipo: TipoComentario
+  - restringido: boolean
+
+  + publicarComentario(): void
+  + mencionarUsuario(): void
+  + editarComentario(): void
+}
+
+class ObjetivoFinanciero {
+  - id: int
+  - nombre: String
+  - tipo: TipoObjetivo
+  - periodo: String
+  - importeObjetivo: decimal
+  - fechaInicio: Date
+  - fechaFin: Date
+
+  + calcularProgreso(): decimal
+  + actualizarObjetivo(): void
+  + consultarHistorial(): void
+}
+
+class VistaGuardadaInforme {
+  - id: int
+  - nombre: String
+  - filtros: String
+  - fechaCreacion: DateTime
+  - formatoExportacion: FormatoInforme
+
+  + guardarVista(): void
+  + aplicarFiltros(): void
+  + exportarInforme(): void
+}
+
+' Atributo de estados de solicitud
+enum EstadoSolicitud {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+  CANCELADA
+}
+
+' Atributo de condiciones de alerta
+enum TipoCondicionAlerta {
+  DESVIACION_PORCENTUAL
+  VENCIMIENTO_PROXIMO
+  FALLO_OPERATIVO
+}
+
+' Atributo de tipos de notificacion
+enum TipoNotificacion {
+  INFORMATIVA
+  ALERTA
+  INCIDENCIA
+}
+
+' Atributo de canales de notificacion
+enum CanalNotificacion {
+  TIEMPO_REAL
+  RESUMEN_DIARIO
+}
+
+' Atributo de tipos de comentario
+enum TipoComentario {
+  OPERATIVO
+  RESTRINGIDO
+}
+
+' Atributo de tipos de objetivo
+enum TipoObjetivo {
+  FACTURACION
+  COBRO
+}
+
+' Atributo de formatos de informe
+enum FormatoInforme {
+  CSV
+  PDF
+}
+
+' Relaciones internas del Módulo 6
+ReglaAlertaCorporativa "0..1" -- "0..*" NotificacionInterna : dispara
+ComentarioInterno "1" ..> "0..*" NotificacionInterna : genera aviso por mencion en
+
+note bottom of SolicitudAprobacion
+  El solicitante y el aprobador
+  deben ser usuarios diferentes.
+end note
+
+@enduml

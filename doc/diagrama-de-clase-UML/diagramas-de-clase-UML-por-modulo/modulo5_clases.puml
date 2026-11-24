@@ -1,0 +1,120 @@
+
+@startuml
+
+title Módulo 5 - Pagos, Conciliación e Incidencias
+
+class EventoCobro {
+  - id: int
+  - referenciaTransaccion: String
+  - fechaCobro: Date
+  - importe: decimal
+  - divisa: String
+  - origenPago: String
+  - estado: EstadoCobro
+
+  + registrarCobro(): void
+  + procesarCobro(): void
+  + comprobarEstado(): EstadoCobro
+}
+
+class ConciliacionPago {
+  - id: int
+  - fechaConciliacion: DateTime
+  - importeImputado: decimal
+  - tipoConciliacion: TipoConciliacion
+  - estado: EstadoConciliacion
+  - motivoReversion: String
+
+  + conciliarPago(): boolean
+  + revertirConciliacion(): void
+  + consultarHistorial(): void
+}
+
+class DiscrepanciaCobro {
+  - id: int
+  - tipo: TipoDiscrepancia
+  - importeDiferencia: decimal
+  - descripcion: String
+  - fechaDeteccion: DateTime
+  - resuelta: boolean
+
+  + detectarDiscrepancia(): boolean
+  + resolverDiscrepancia(): void
+}
+
+class IncidenciaFacturacion {
+  - id: int
+  - descripcion: String
+  - motivo: String
+  - fechaApertura: Date
+  - fechaRevision: Date
+  - estado: EstadoIncidencia
+  - recordatoriosPausados: boolean
+
+  + pausarRecordatorios(): void
+  + reanudarRecordatorios(): void
+  + resolverIncidencia(): void
+}
+
+class ExpedienteIncobrable {
+  - id: int
+  - fechaSolicitud: Date
+  - fechaDeclaracion: Date
+  - justificacion: String
+  - estado: EstadoExpediente
+  - documentacion: String
+
+  + solicitarDeclaracion(): void
+  + aprobarDeclaracion(): void
+  + rechazarDeclaracion(): void
+}
+
+' Atributo de estados del cobro
+enum EstadoCobro {
+  PENDIENTE
+  PROCESADO
+  CONCILIADO
+  CON_DISCREPANCIA
+}
+
+' Atributo de tipos de conciliacion
+enum TipoConciliacion {
+  AUTOMATICA
+  MANUAL
+}
+
+' Atributo de estados de conciliacion
+enum EstadoConciliacion {
+  ACTIVA
+  REVERTIDA
+  DESVINCULADA
+}
+
+' Atributo de tipos de discrepancia
+enum TipoDiscrepancia {
+  REFERENCIA_AMBIGUA
+  PAGO_INFERIOR
+  PAGO_SUPERIOR
+}
+
+' Atributo de estados de incidencia
+enum EstadoIncidencia {
+  ABIERTA
+  EN_REVISION
+  RESUELTA
+  CERRADA
+}
+
+' Atributo de estados del expediente
+enum EstadoExpediente {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+' Relaciones internas del Módulo 5
+EventoCobro "1" -- "0..*" ConciliacionPago : se imputa mediante
+EventoCobro "1" -- "0..1" DiscrepanciaCobro : genera descuadre en
+DiscrepanciaCobro "0..1" ..> "0..1" IncidenciaFacturacion : abre seguimiento en
+
+@enduml
