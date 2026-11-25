@@ -1,0 +1,127 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="8EFE2AF6-766F-9C97-D8FA-A113836CF7B8" name="REGISTRO_AUDITORIA">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>E4111472-EB50-2D18-EAD5-903B4025FDF2</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_auditoria" id="666BAA77-6ACA-DF4D-09E3-F39DD4040AED">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>AF82AD24-F9EE-E37D-5FAE-4275312DFB87</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>A30BB755-5E72-60B0-2E4A-DEE37A563B72</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_usuario" id="69494F1F-68D6-C7A2-79C0-B8651B5879FC">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>4E7858DD-EE57-CF7D-BC67-36DAC2814D16</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="80F67BAA-B9DA-3090-D903-255B43DA48BB" referredColumn="088B1836-4CF3-8BC6-E2B3-F17FC07BC8DC"/>
+</associations>
+</Column>
+<Column name="entidad_afectada" id="2FF67F03-68E3-35EA-E65B-4BCAB602845E">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>194E8C0D-A9CB-14D2-3F40-D9F7A6D34F3A</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>C92E53F3-4274-F38E-DF23-01B7C59E5305</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_entidad" id="B361E4C6-7DB4-C6A4-081A-59E244AA2EE8">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>D071F141-8C5A-EB49-A178-001B068B6039</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>5D87F157-F3C4-622F-AC5D-2ED07443F303</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="accion" id="F8818208-CE80-A605-CCDC-3349085EADA9">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>B6B52FD1-4D1E-3BB2-085A-519E4B7F1501</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>4BAC7C99-9BD4-1D29-46C7-341BA3756D40</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_hora" id="F0592DCA-8195-13BD-FD69-0CF16A0070AA">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>248B56CB-5CF0-52C7-FF56-77C83E4B8EE6</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<domain>A64891FB-49B3-2FDA-644E-1BC51ADD5D7B</domain>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="detalle_json" id="80A3411A-059E-C6E3-4B6C-E79D8AF36087">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>1CD669BB-3B98-0FC8-CCF5-5B70C234D96B</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT028</logicalDatatype>
+<domain>CC7BF555-C3B8-53B0-A66C-686E99D35C0E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="68E56F2F-1253-826B-271E-8FD1BC42E539" name="pk_registro_auditoria">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>6D14DA5B-C154-CF3E-A8B5-398940552A72</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="666BAA77-6ACA-DF4D-09E3-F39DD4040AED"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="056FB376-B9C6-0E27-D3CD-586C1D1D5B24" name="fk_auditoria_usuario">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="69494F1F-68D6-C7A2-79C0-B8651B5879FC"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

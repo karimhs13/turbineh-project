@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_linea_factura" directorySegmentName="seg_0" id="280D4CC7-D23A-0529-A630-A486A7CB8BC8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>EED82B0B-7C3F-3981-1CE3-2D44601DCD7E</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>E35985EC-669A-3134-DB0E-FAC68B7E8701</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>53FAB16A-8BB9-2A3A-943C-C408BB0AAF66</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>201D7A95-3605-9433-1851-8645FB477E28</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

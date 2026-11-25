@@ -1,0 +1,81 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="SOLICITUD_APROBACION" directorySegmentName="seg_0" id="A19D6E2F-14EF-7C29-9E6C-6615C127DD08">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="id_solicitud" id="0A50FDAC-77C1-7A28-3120-2B0D82416AAC">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_aprobador" id="30A22CB0-F8D0-9CEF-CB98-DA42064E3D0D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="estado" id="3C50CFD6-CA3D-0AA2-CBB9-11049C5539F9">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="justificacion" id="7AB7EDFE-3572-7CBE-0FCB-25AA114264CA">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tipo_operacion" id="87B067EE-AC5A-A5FE-BB4F-5EC02A021103">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_factura" id="9B94B7B8-AF2B-DFA3-B903-3D16C107A2C2">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_solicitante" id="D4F08C41-527A-996E-9159-38CD1C5ABF54">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_aprob_aprobador" id="12519937-B9C4-7896-AB7A-90887BDE12A0">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_aprob_factura" id="28EA3007-EF2C-468C-0F6A-C83D41904FCB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_aprob_solicitante" id="57178279-27B3-CC03-B8BD-6F1FBBC77926">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="pk_solicitud_aprobacion" id="78D65409-D398-C13F-2310-30998301C9A8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="ck_aprob_estado" id="9E9A2BE7-C90C-12F2-CD18-D5EEE105FFEC">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+</tableCheckConstraints>
+</TableProxyOraclev20c>

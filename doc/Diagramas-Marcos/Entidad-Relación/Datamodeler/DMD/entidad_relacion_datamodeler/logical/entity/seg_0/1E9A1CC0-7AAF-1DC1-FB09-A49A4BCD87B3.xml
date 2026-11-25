@@ -1,0 +1,140 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="1E9A1CC0-7AAF-1DC1-FB09-A49A4BCD87B3" name="PRESUPUESTO">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>01B393F8-05E2-8EAD-6420-E28A563F8677</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id presupuesto" id="E3EA13FE-C85B-51EB-1B0A-7AAC61BA6906">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>EE31126A-0BD9-4E6A-D451-95B4678CA2DE</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id cliente" id="F218E625-5E5D-797B-A1DB-D788F0723E64">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>544E9491-80ED-41B0-72D0-6D428C11958C</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<referedAttribute>B2FE52BD-9D7B-75CB-E764-B8FA26F85491</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="numero presupuesto" id="5C3084DA-DD28-2240-4901-2D2D418B7A81">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>6159B438-6584-115F-61AA-70F9ADC6D519</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>15C6CC62-5ADA-70C8-F2D6-59A186C4687D</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha emision" id="F918C234-8280-A376-5C43-1A3288F5AA2D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>415B9539-E23B-2A21-A800-9B11090344FD</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>A0FF1E63-1157-2244-2948-A579AC476A9E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha validez" id="284B9087-2678-3E4B-BE7B-AC9F406FDE03">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>0892D50C-FB99-71B6-E3F5-4473488AA805</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>A0FF1E63-1157-2244-2948-A579AC476A9E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="4514128A-E3DB-F3FE-C136-6B26A43F20BC">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>46CE6099-CBB4-4856-6EDA-C826EE086D3D</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6489B641-F34B-8C01-D69D-E954A6FA2DA9</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="importe total" id="73C78D3A-5EDC-7396-0156-CAD3EAE428CC">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>CB1354CB-43F7-E8AD-E2C1-02786A075552</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>98A1D9B3-6A3C-74D5-8611-318B768A9F92</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="27B46B7F-40AE-BACB-21BA-4F71F170C325" name="pk presupuesto">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>DB233AF6-4B82-F212-17E9-EC992D41744B</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>E3EA13FE-C85B-51EB-1B0A-7AAC61BA6906</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="BBF1EB99-5647-6DCF-8D93-9BE9FB023D8C" name="uk presupuesto numero">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>434A5A99-57A7-EBA1-E6C6-0D00C9FB0981</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>5C3084DA-DD28-2240-4901-2D2D418B7A81</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

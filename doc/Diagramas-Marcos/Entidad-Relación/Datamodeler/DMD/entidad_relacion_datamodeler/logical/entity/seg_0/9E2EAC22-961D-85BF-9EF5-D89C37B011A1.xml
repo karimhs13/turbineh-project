@@ -1,0 +1,104 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="9E2EAC22-961D-85BF-9EF5-D89C37B011A1" name="CONCILIACION PAGO">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>8D11669D-ED56-585F-9E56-BF7B8182564F</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id cobro" id="2ABDC832-42CA-900D-7C79-A923151E7BF6">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>298CA31B-3307-498C-87BC-5E410E90A704</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<referedAttribute>588BB34F-9D91-8B3B-4B24-934F6DEE771A</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id factura" id="7FDEC59F-9A80-0D5F-1D5E-422D96F649B8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>E7F711DF-6A6E-5CE7-F36A-D71C7434A139</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<referedAttribute>9B975A68-28F9-E39D-FAC2-08B8FFDBEFB3</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="importe conciliado" id="C19378E0-F682-404A-97B4-6167BE73D17A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>6CF4E25C-3EC2-95E7-2A65-55BBD625B56F</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>98A1D9B3-6A3C-74D5-8611-318B768A9F92</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha conciliacion" id="39DAACDC-9756-711B-C8EE-AAE0947EE294">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>159D34B0-D890-5FB5-AD53-E9C8C010FB0A</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<domain>A64891FB-49B3-2FDA-644E-1BC51ADD5D7B</domain>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo conciliacion" id="0CC10D40-5049-4150-5B68-4B27E61FEBBB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>7A8BA838-32FB-4C66-B372-845262BA2AF7</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6489B641-F34B-8C01-D69D-E954A6FA2DA9</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="40C1F3D7-8BED-D400-D9A5-893C6BCBE9C5" name="pk conciliacion pago">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>11D928C8-20C6-BB87-1465-E06134C13181</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>2ABDC832-42CA-900D-7C79-A923151E7BF6</attributeRef>
+<attributeRef>7FDEC59F-9A80-0D5F-1D5E-422D96F649B8</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

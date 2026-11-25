@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="707FD763-E6C9-0C34-BC14-3DDBDCD47E03" containerWithKeyObject="E1FDF505-5132-D9BA-7511-A2E9BFEB18CB" localFKIndex="1604129C-2DA7-578B-5389-B05D693BDF87" name="fk_rolperm_permiso">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>C2EDFF39-730E-AFEF-F74A-7AA8FFDCA4B0</importedID>
+<referredTableLongName>PERMISO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>4B03270C-04A5-66F7-D275-51907AF75379</referredTableID>
+<keyObject>D7AB3528-7235-AD40-1215-DFC413861A7E</keyObject>
+<referredKeyID>D7AB3528-7235-AD40-1215-DFC413861A7E</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_permiso</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

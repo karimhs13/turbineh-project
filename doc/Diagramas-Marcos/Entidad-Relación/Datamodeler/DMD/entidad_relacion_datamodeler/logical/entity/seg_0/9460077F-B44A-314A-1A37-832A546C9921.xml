@@ -1,0 +1,87 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="9460077F-B44A-314A-1A37-832A546C9921" name="CATEGORIA FACTURA">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>D36A7A72-EC89-1829-62A6-FCC3DAAA6AEE</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id categoria" id="BE1B2875-7BA4-9BCD-E0EA-FE4F99E1282A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>7027C944-3A28-F865-4DE7-15EE5E731106</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="7CC02C90-5DC5-5294-3415-494F4DB722F4">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>10F8B5A7-A68D-86D7-307F-F242DC832E1D</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>C92E53F3-4274-F38E-DF23-01B7C59E5305</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="activa" id="4BC1D852-18EA-6824-977D-8C9428852711">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>60DBCB0C-0AC6-D477-768D-97CF6D84A4BC</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>3E12BA71-DA9F-6FD4-FC72-0C2C4F4DAC52</domain>
+<defaultValue>1</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="795CCA51-7FF5-D878-5876-BBC70A49F263" name="pk categoria factura">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>8A07D9B2-74D8-411D-F067-0870A86EDDB7</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>BE1B2875-7BA4-9BCD-E0EA-FE4F99E1282A</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="D9A965EF-AC3C-4A1F-561E-214723C249FF" name="uk cat factura nombre">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>07D34DEB-F67E-B500-3332-73DEA6129F99</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>7CC02C90-5DC5-5294-3415-494F4DB722F4</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

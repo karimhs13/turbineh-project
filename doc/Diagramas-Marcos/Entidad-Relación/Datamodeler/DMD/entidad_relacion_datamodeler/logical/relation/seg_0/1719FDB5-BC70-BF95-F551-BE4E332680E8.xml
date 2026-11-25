@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_cliseg_segmento" directorySegmentName="seg_0" id="1719FDB5-BC70-BF95-F551-BE4E332680E8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>964D9812-EC69-BD8B-7227-B863BA27B154</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>991CDD66-457D-8392-E60A-AB11D8AF556D</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>571D0931-00FB-3BC1-403D-904B6C0DF6FA</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>A3862735-F036-4367-987D-16BC7676D60D</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

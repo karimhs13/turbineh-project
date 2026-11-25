@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_docpdf_factura" directorySegmentName="seg_0" id="32C5311C-7D4C-3F05-D199-1CB60C726764">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>A46B5D9A-2C85-B3B6-A231-4D7CF1F3768A</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>E35985EC-669A-3134-DB0E-FAC68B7E8701</sourcePk>
+<dominantRole>53FAB16A-8BB9-2A3A-943C-C408BB0AAF66</dominantRole>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>53FAB16A-8BB9-2A3A-943C-C408BB0AAF66</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>9CBACD80-70FF-7835-734A-1903E1BD43EB</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

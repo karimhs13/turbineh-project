@@ -1,0 +1,89 @@
+
+@startuml
+
+title Módulo 3 - Suscripciones, Planes y Tarifas
+
+class PlanTarifario {
+  - id: int
+  - nombre: String
+  - periodicidadBase: String
+  - tarifaEstandar: decimal
+  - vigente: boolean
+
+  + actualizarTarifa(): void
+  + descatalogarPlan(): void
+}
+
+class TramoAnual {
+  - id: int
+  - umbralMinimo: decimal
+  - umbralMaximo: decimal
+  - tarifaAplicable: decimal
+
+  + comprobarTramo(volumen: decimal): boolean
+  + actualizarTarifa(): void
+}
+
+class Suscripcion {
+  - id: int
+  - fechaInicio: Date
+  - fechaFin: Date
+  - estado: EstadoSuscripcion
+  - condicionesPago: String
+  - prorrateoInicial: decimal
+  - enlaceContrato: String
+
+  + activarSuscripcion(): void
+  + suspenderSuscripcion(): void
+  + cancelarSuscripcion(): void
+  + calcularProrrateo(): decimal
+}
+
+class HistoricoTarifa {
+  - id: int
+  - fechaInicioVigencia: Date
+  - fechaFinVigencia: Date
+  - importeTarifa: decimal
+  - motivoCambio: String
+
+  + consultarTarifa(): decimal
+}
+
+class PropuestaAjuste {
+  - id: int
+  - fechaSolicitud: Date
+  - importeAnterior: decimal
+  - importePropuesto: decimal
+  - fuenteFacturacion: String
+  - motivo: String
+  - estado: EstadoPropuesta
+
+  + aprobarPropuesta(): void
+  + rechazarPropuesta(): void
+  + calcularDiferencia(): decimal
+}
+
+' Atributo de estados de la suscripción
+enum EstadoSuscripcion {
+  PENDIENTE
+  ACTIVA
+  SUSPENDIDA
+  CANCELADA
+  FINALIZADA
+}
+
+' Atributo de estados de la propuesta
+enum EstadoPropuesta {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+}
+
+' Relaciones internas del Módulo 3
+PlanTarifario "1" -- "0..*" Suscripcion : define modalidad de
+PlanTarifario "1" *-- "0..*" TramoAnual : estructura escalados en
+TramoAnual "0..1" -- "0..*" Suscripcion : determina tarifa de
+Suscripcion "1" *-- "1..*" HistoricoTarifa : conserva evolucion en
+Suscripcion "1" *-- "0..*" PropuestaAjuste : recibe propuestas en
+
+@enduml

@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="6711ACFC-F829-8AA0-8C21-D4BCD2BF83F5" containerWithKeyObject="5AF8619C-D4AF-181E-5360-13261384AEF6" localFKIndex="9619B245-B809-109B-E84A-139CD1223DE8" name="fk_plantar_plan">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>08F752DD-126E-2BFE-6EE9-7839E5BFBF52</importedID>
+<referredTableLongName>PLAN</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>97221537-441F-2C76-63A1-26F6862BE561</referredTableID>
+<keyObject>37145A77-8DAA-51D3-C7CC-CBDF49F362A9</keyObject>
+<referredKeyID>37145A77-8DAA-51D3-C7CC-CBDF49F362A9</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_plan</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

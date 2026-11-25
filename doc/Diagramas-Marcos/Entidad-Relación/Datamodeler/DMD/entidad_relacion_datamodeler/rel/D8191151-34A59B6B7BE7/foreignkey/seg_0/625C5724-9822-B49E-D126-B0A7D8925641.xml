@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="625C5724-9822-B49E-D126-B0A7D8925641" containerWithKeyObject="5C3C4EA8-E5B1-7464-08E4-BCBC31AEEBBA" localFKIndex="CE39F1DD-C513-801C-5C18-210620E2465F" name="fk_linea_concepto">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>B59A9FF0-B134-F24D-7151-B894694AA9F0</importedID>
+<referredTableLongName>CONCEPTO_CATALOGO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>5C0E157E-3F2F-4BA5-6D86-7E5C8E87883B</referredTableID>
+<keyObject>0BC68932-2D62-37C8-BFD0-9D467FA8A808</keyObject>
+<referredKeyID>0BC68932-2D62-37C8-BFD0-9D467FA8A808</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>id_concepto</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

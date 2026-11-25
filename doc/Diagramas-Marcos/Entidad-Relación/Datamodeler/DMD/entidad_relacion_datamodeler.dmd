@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="entidad_relacion_datamodeler" id="494DA3BE-C22E-F3FE-345B-243C35A68E1B" version="3.5">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:53:45 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>494DA3BE-C22E-F3FE-345B-243C35A68E1B</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="8A8D5CAD-E963-5D97-3655-243F353CC083">
+<designStoragePath>C:\01_modelo_fisico_datamodeler</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

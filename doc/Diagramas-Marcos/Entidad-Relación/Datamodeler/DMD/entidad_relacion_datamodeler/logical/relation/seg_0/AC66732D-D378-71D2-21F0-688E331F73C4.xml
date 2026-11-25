@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_rolperm_rol" directorySegmentName="seg_0" id="AC66732D-D378-71D2-21F0-688E331F73C4">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>4EC79197-4172-8572-9021-86A5C56A19C5</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>85719C1D-DA26-AE41-DEDF-2E33AE7ED867</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>96F35011-5C70-0448-54EC-B1DE1F1A9E77</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>6615E87E-7C6A-860A-C73B-A9657F5F0341</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

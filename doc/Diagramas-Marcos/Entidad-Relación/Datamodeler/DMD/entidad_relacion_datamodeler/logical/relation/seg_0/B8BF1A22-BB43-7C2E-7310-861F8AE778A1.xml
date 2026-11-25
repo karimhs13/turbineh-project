@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_incidencia_cobro" directorySegmentName="seg_0" id="B8BF1A22-BB43-7C2E-7310-861F8AE778A1">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>3936AA82-04AF-A8D0-54A0-F145AC62D9B8</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>9CB2AD37-505C-DE70-6856-A4E65602B53A</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>8EC717B8-AAB9-A6FD-DA1E-45FDA616B831</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>49EFDD3C-ADE3-C31E-B19A-48D46B86F2A2</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

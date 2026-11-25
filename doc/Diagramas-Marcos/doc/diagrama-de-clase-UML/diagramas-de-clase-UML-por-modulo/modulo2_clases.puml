@@ -1,0 +1,82 @@
+@startuml
+
+title Módulo 2 - Clientes y Estructura Comercial
+
+class Cliente {
+  - id: int
+  - nombre: String
+  - sector: String
+  - estado: EstadoCliente
+  - favorito: boolean
+
+  + actualizarDatos(): void
+  + marcarFavorito(): void
+}
+
+class DatosFiscales {
+  - idFiscal: String
+  - razonSocial: String
+  - direccionFiscal: String
+  - pais: String
+  - divisa: String
+
+  + validarDatos(): boolean
+  + actualizarDatos(): void
+}
+
+class PersonaContacto {
+  - id: int
+  - nombre: String
+  - email: String
+  - telefono: String
+  - rol: String
+  - activo: boolean
+  - consentimiento: boolean
+
+  + actualizarContacto(): void
+  + registrarConsentimiento(): void
+}
+
+class EtiquetaOperativa {
+  - id: int
+  - nombre: String
+  - descripcion: String
+
+  + actualizarEtiqueta(): void
+}
+
+class CentroCoste {
+  - id: int
+  - nombre: String
+  - descripcion: String
+
+  + actualizarCentroCoste(): void
+}
+
+class DocumentoAdjunto {
+  - id: int
+  - nombre: String
+  - tipoArchivo: String
+  - rutaArchivo: String
+  - fechaSubida: Date
+
+  + descargarDocumento(): void
+  + eliminarDocumento(): void
+}
+
+' Atributo de estados del cliente
+enum EstadoCliente {
+  ACTIVO
+  INACTIVO
+  BLOQUEADO
+}
+
+' Relaciones internas del Módulo 2
+Cliente "1" *-- "1" DatosFiscales : posee
+Cliente "1..*" -- "0..*" PersonaContacto : se comunica mediante
+Cliente "0..*" -- "0..*" EtiquetaOperativa : clasificado con
+Cliente "1" *-- "0..*" CentroCoste : estructura proyectos en
+Cliente "1" *-- "0..*" DocumentoAdjunto : adjunta
+
+@enduml
+

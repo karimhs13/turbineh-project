@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_notif_factura" directorySegmentName="seg_0" id="21542074-4100-5090-1A73-45D58BB7C64D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>A51DD99D-D2E0-D6F1-075D-518962E19127</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>E35985EC-669A-3134-DB0E-FAC68B7E8701</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>53FAB16A-8BB9-2A3A-943C-C408BB0AAF66</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>6D8A0356-A6F1-1856-9656-BE5184D5D7FF</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

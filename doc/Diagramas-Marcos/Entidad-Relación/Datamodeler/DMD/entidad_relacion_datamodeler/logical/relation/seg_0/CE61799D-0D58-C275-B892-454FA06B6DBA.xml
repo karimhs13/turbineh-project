@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_usurol_usuario" directorySegmentName="seg_0" id="CE61799D-0D58-C275-B892-454FA06B6DBA">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>BAF13457-D3A1-2D92-BA4B-1BFD55DDB851</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>D7A57CFF-69A3-56D2-5A98-4472BB24E809</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>48E2940B-C4AB-AAED-E3F8-20D5E762089E</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>474786D6-4832-F17B-D510-744A06D21C52</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

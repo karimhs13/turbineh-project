@@ -1,0 +1,259 @@
+@startuml
+scale max 4096 width
+left to right direction
+hide empty members
+skinparam packageStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 45
+skinparam defaultFontSize 12
+
+title Diagrama de Dominio Unificado - InvoiceH (TurbineH)
+
+' MÓDULO 1: SEGURIDAD, ROLES Y AUDITORÍA
+package "Módulo 1: Seguridad, Roles y Auditoría" #F4F6F9 {
+
+    class Usuario {
+    }
+
+    abstract class Rol {
+    }
+
+    class RolLector
+    class RolAdministrador
+    class RolSuperadministrador
+
+    class Permiso {
+    }
+
+    class Sesion {
+    }
+
+    class DelegacionTemporal {
+    }
+
+    class RegistroAuditoria {
+    }
+
+    ' Herencia inclusiva (RB-01)
+    Rol <|-- RolLector
+    RolLector <|-- RolAdministrador
+    RolAdministrador <|-- RolSuperadministrador
+
+    ' Asociaciones internas
+    Usuario "1..*" -- "1..*" Rol : tiene asignado >
+    Rol "1..*" -- "1..*" Permiso : contiene >
+    Usuario "1" -- "0..*" Sesion : mantiene >
+    Usuario "1" -- "0..*" DelegacionTemporal : cede cartera en >
+    Usuario "1" -- "0..*" DelegacionTemporal : cubre ausencia en >
+    Usuario "1" -- "0..*" RegistroAuditoria : registra acción en >
+}
+
+' MÓDULO 2: CLIENTES Y ESTRUCTURA COMERCIAL
+package "Módulo 2: Clientes y Estructura Comercial" #F0F8F5 {
+
+    class Cliente {
+    }
+
+    class DatosFiscales {
+    }
+
+    class PersonaContacto {
+    }
+
+    class EtiquetaOperativa {
+    }
+
+    class CentroCoste {
+    }
+
+    class DocumentoAdjunto {
+    }
+
+    Cliente "1" *-- "1" DatosFiscales : posee identidad legal >
+    Cliente "1..*" -- "1..*" PersonaContacto : se comunica mediante >
+    Cliente "0..*" -- "0..*" EtiquetaOperativa : clasificado con >
+    Cliente "1" *-- "0..*" CentroCoste : estructura proyectos en >
+    Cliente "1" *-- "0..*" DocumentoAdjunto : adjunta >
+}
+
+' MÓDULO 3: SUSCRIPCIONES, PLANES Y TARIFAS
+package "Módulo 3: Suscripciones, Planes y Tarifas" #FDF8F0 {
+
+    class Suscripcion {
+    }
+
+    class PlanTarifario {
+    }
+
+    class TramoAnual {
+    }
+
+    class HistoricoTarifa {
+    }
+
+    class PropuestaAjuste {
+    }
+
+    PlanTarifario "1" -- "0..*" Suscripcion : define modalidad de >
+    PlanTarifario "1" *-- "0..*" TramoAnual : estructura escalados en >
+    TramoAnual "0..1" -- "0..*" Suscripcion : determina tarifa de >
+    Suscripcion "1" *-- "1..*" HistoricoTarifa : conserva evolución en >
+    Suscripcion "1" *-- "0..*" PropuestaAjuste : recibe propuestas en >
+}
+
+' MÓDULO 4: FACTURACIÓN Y DOCUMENTOS CONTABLES
+package "Módulo 4: Facturación y Documentos Contables" #F4F0F9 {
+
+    class Factura {
+    }
+
+    class LineaFactura {
+    }
+
+    class SerieNumeracion {
+    }
+
+    class FacturaRectificativa {
+    }
+
+    class Presupuesto {
+    }
+
+    class ConceptoCatalogo {
+    }
+
+    class TasaCambioHistorica {
+    }
+
+    Factura "1" *-- "1..*" LineaFactura : desglosa >
+    Presupuesto "1" *-- "1..*" LineaFactura : detalla >
+    SerieNumeracion "0..1" -- "0..*" Factura : numera >
+    Factura "1" -- "0..*" FacturaRectificativa : es rectificada por >
+    Presupuesto "0..1" -- "0..1" Factura : se convierte en >
+    ConceptoCatalogo "0..1" -- "0..*" LineaFactura : sirve de base a >
+    TasaCambioHistorica "1" -- "0..*" Factura : fija conversión de >
+}
+
+' ==============================================================================
+' MÓDULO 5: PAGOS, CONCILIACIÓN E INCIDENCIAS
+' ==============================================================================
+package "Módulo 5: Pagos, Conciliación e Incidencias" #FBF0F2 {
+
+    class EventoCobro {
+    }
+
+    class ConciliacionPago {
+    }
+
+    class DiscrepanciaCobro {
+    }
+
+    class IncidenciaFacturacion {
+    }
+
+    class ExpedienteIncobrable {
+    }
+
+    EventoCobro "1" -- "0..*" ConciliacionPago : se imputa mediante >
+    EventoCobro "1" -- "0..1" DiscrepanciaCobro : genera descuadre en >
+    DiscrepanciaCobro "0..1" ..> "0..1" IncidenciaFacturacion : abre seguimiento en >
+}
+
+' MÓDULO 6: OPERATIVA DIARIA, APROBACIONES Y REPORTING
+package "Módulo 6: Operativa Diaria, Aprobaciones y Reporting" #F0F6FA {
+
+    class SolicitudAprobacion {
+    }
+
+    class ReglaAlertaCorporativa {
+    }
+
+    class NotificacionInterna {
+    }
+
+    class ComentarioInterno {
+    }
+
+    class ObjetivoFinanciero {
+    }
+
+    class VistaGuardadaInforme {
+    }
+
+    ReglaAlertaCorporativa "0..1" -- "0..*" NotificacionInterna : dispara >
+    ComentarioInterno "1" ..> "0..*" NotificacionInterna : genera aviso por mención en >
+}
+
+
+' MÓDULO 7: AUTOMATIZACIÓN, COMUNICACIONES Y CONFIGURACIÓN GLOBAL
+package "Módulo 7: Automatización, Comunicaciones y Config." #F6F6F6 {
+
+    class ConfiguracionEmisor {
+    }
+
+    class PeriodoContable {
+    }
+
+    class TareaBatch {
+    }
+
+    class PlantillaNotificacion {
+    }
+
+    class RegistroEnvio {
+    }
+
+    class PaqueteExportacionGestoria {
+    }
+
+    class CalendarioLaboral {
+    }
+
+    class CopiaSeguridad {
+    }
+
+    PlantillaNotificacion "1" -- "0..*" RegistroEnvio : genera >
+    TareaBatch "1" -- "0..*" RegistroEnvio : ejecuta masivamente >
+    TareaBatch "1" -- "0..*" CopiaSeguridad : respalda en >
+    PeriodoContable "1" -- "0..*" PaqueteExportacionGestoria : empaqueta datos de >
+    CalendarioLaboral "1" ..> "0..*" RegistroEnvio : pospone según festivos >
+}
+
+' CONEXIONES ENTRE BLOQUES
+
+' --- Desde Módulo 1 (Usuarios) ---
+Usuario "1" -- "0..*" Cliente : gestiona cartera >
+DelegacionTemporal "0..*" -- "1..*" Cliente : cubre temporalmente >
+Usuario "1" -- "0..*" Suscripcion : responsable de >
+Usuario "1" -- "0..*" ConciliacionPago : concilia/revierte >
+Usuario "1" -- "0..*" SolicitudAprobacion : solicita >
+Usuario "1" -- "0..*" SolicitudAprobacion : evalúa >
+Usuario "0..1" -- "0..*" SolicitudAprobacion : suple en >
+Usuario "1" -- "0..*" NotificacionInterna : recibe >
+Usuario "1" -- "0..*" ComentarioInterno : redacta >
+Usuario "1" -- "0..*" VistaGuardadaInforme : guarda >
+
+' --- Desde Módulo 2 (Clientes) ---
+Cliente "1" -- "0..*" Suscripcion : contrata >
+Cliente "1" -- "0..*" Factura : recibe >
+CentroCoste "0..1" -- "0..*" Factura : imputa >
+Cliente "1" -- "0..*" IncidenciaFacturacion : presenta >
+PersonaContacto "1" -- "0..*" RegistroEnvio : recibe correo >
+
+' --- Desde Módulo 3 (Suscripciones) ---
+Suscripcion "0..1" -- "0..*" Factura : genera recurrente >
+PropuestaAjuste "0..1" -- "0..1" SolicitudAprobacion : requiere validación >
+
+' --- Desde Módulo 4 (Facturación) ---
+Factura "1" -- "0..*" ConciliacionPago : salda con >
+Factura "1" -- "0..*" IncidenciaFacturacion : tiene disputa >
+Factura "1" -- "0..1" ExpedienteIncobrable : tramita impago >
+FacturaRectificativa "0..1" -- "0..1" SolicitudAprobacion : requiere autorización >
+Factura "1" -- "0..*" RegistroEnvio : notifica >
+PeriodoContable "1" -- "0..*" Factura : enmarca ejercicio >
+TareaBatch "0..1" -- "0..*" Factura : emite lote día 1 >
+
+' --- Desde Módulo 5 (Pagos) ---
+ExpedienteIncobrable "0..1" -- "0..1" SolicitudAprobacion : requiere aprobación >
+
+@enduml

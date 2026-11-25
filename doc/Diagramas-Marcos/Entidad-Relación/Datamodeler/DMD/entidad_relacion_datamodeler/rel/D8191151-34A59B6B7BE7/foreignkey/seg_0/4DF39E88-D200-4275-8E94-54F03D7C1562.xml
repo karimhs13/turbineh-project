@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="4DF39E88-D200-4275-8E94-54F03D7C1562" containerWithKeyObject="005F8D48-B396-E6CA-A4D2-0368B91EDA29" localFKIndex="828FEF86-BACC-B1FF-89A3-6FBF44C4751C" name="fk_factura_presupuesto">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>77E3A23D-7E88-FA35-2796-E45F8E96C7CB</importedID>
+<referredTableLongName>PRESUPUESTO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>01B393F8-05E2-8EAD-6420-E28A563F8677</referredTableID>
+<keyObject>DB233AF6-4B82-F212-17E9-EC992D41744B</keyObject>
+<referredKeyID>DB233AF6-4B82-F212-17E9-EC992D41744B</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>id_presupuesto</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_plantar_plan" directorySegmentName="seg_0" id="AC2FC98B-8406-E3C1-1AA6-274987A4A4E5">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 11:12:33 UTC</createdTime>
+<generatorID>6711ACFC-F829-8AA0-8C21-D4BCD2BF83F5</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="D8191151-FD7D-DD59-B54E-34A59B6B7BE7" value="true"/>
+</engineerTo>
+<sourcePk>D2E927AC-77E5-1395-EFD8-3E998192DBA9</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>3682ECE1-29CF-E107-3846-176E8A4E471D</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>83132243-F352-CC69-131B-89823EA2FFA3</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

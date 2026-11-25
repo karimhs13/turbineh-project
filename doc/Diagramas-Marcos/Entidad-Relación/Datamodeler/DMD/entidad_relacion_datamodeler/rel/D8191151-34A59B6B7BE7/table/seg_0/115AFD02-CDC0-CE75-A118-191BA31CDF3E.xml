@@ -1,0 +1,92 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="115AFD02-CDC0-CE75-A118-191BA31CDF3E" name="USUARIO_ROL">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>D26D7B5C-60D1-78C2-F46A-D15FADD83EA9</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_usuario" id="18357B25-0A7B-B300-ADA9-B137E721E2FA">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>4E710B94-F985-016B-7350-7C3D3135385C</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="BAF13457-D3A1-2D92-BA4B-1BFD55DDB851" referredColumn="088B1836-4CF3-8BC6-E2B3-F17FC07BC8DC"/>
+</associations>
+</Column>
+<Column name="id_rol" id="4865FEE7-1867-7825-42DB-7C7A34C2432B">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>03DBBDD0-CBE8-92BC-6913-EF7E962978A1</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FAE350F5-F336-673D-1F10-3CD4D52B8D4B" referredColumn="3056C81A-B555-33B6-B184-2B4CABFAA108"/>
+</associations>
+</Column>
+<Column name="fecha_asignacion" id="9FD8E6D7-AB44-4B2B-9C2B-DA55691493F6">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>E0954366-4B9E-0EBE-04E8-A4F5B3521993</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>A0FF1E63-1157-2244-2948-A579AC476A9E</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="99B7581E-AC91-371E-1A13-80CD8C365CD4" name="pk_usuario_rol">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>AD46ED2C-8691-8587-730F-841E90411DF2</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="18357B25-0A7B-B300-ADA9-B137E721E2FA"/>
+<colUsage columnID="4865FEE7-1867-7825-42DB-7C7A34C2432B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E2D01463-D6E2-2F62-DCCD-507FE6773884" name="fk_usurol_rol">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4865FEE7-1867-7825-42DB-7C7A34C2432B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="99F99B35-51CD-2E79-0A36-C7FC0E02F1A9" name="fk_usurol_usuario">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="18357B25-0A7B-B300-ADA9-B137E721E2FA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
