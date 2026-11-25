@@ -192,3 +192,12 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 • Qué acciones se aplicarán en el siguiente Sprint o entrega.\
 
+
+
+## Imágenes de guía para los tableros
+
+Adjunto imágenes con significados de las etiquetas de prioridad y de los círculos con iniciales para saber a qué alumno pertenecen
+
+![Guía etiquetas prioridad](Tableros_Entrega2/GuiaPrioridadesTrello.png)
+
+![Guía identificadores miembros](Tableros_Entrega2/GuiaPersonasTrello.png)
