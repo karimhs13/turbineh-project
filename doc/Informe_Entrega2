@@ -1,0 +1,191 @@
+# Informe Scrum: Entrega 1 
+ 
+## 1. Identificación del equipo 
+#Falta elegir srum master
+| Nombre y apellidos | Rol | 
+|---|---| 
+| | Scrum Master | 
+| Carolina Andújar Pacheco | Miembro | 
+| Pablo Julián Campoy Fernández | Miembro | 
+| Marcos Fernández Marrero | Miembro | 
+| Karim Hamdouchi | Miembro |
+| Damon Leonardo Keane | Miembro | 
+| Jose Melero Carmona | Miembro |
+| Joaquín Morillo Zamorano | Miembro |
+ 
+## 2. Organización del trabajo 
+
+| Tareas | Sprint | Desarrollo |
+|--------|--------|------------|
+| Revisión entrega 1 | 1 y 3 |  |
+| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. |
+| Diagrama de clases refinado | 2 |  |
+| Diagrama de arquitectura/componentes | 3 |  |
+| Diagrama de secuencia | 3 |  |
+| Diagrama de entidad/relación | 3 |  |
+| Realización del informe Scrum | 1 y 3 | El responsable de esta tarea fue Joaquín Morillo Zamorano. Se consiguió documentar todo el proceso de trabajo del equipo, así como sus virtudes y errores. También se creó el tablero Kanban. |
+ 
+## 3. Sprints realizados 
+ 
+### Sprint 1 
+ 
+- **Fecha de inicio:** 29/10/2026
+
+- **Fecha de finalización:** 11/11/2026
+
+- **Objetivo del Sprint:**  Organización del trabajo de la entrega y revisión de la entrega anterior.
+El equipo se centró en primera instancia en organizar cómo se desarrollaría el trabajo durante la entrega, así como revisar los contenidos de la entrega anterior con el feedback recibido.
+También comenzaron con el con los contenidos a entregar.
+
+- **Tareas planificadas:**
+
+| Tarea | Responsables | Descripción |
+|-------|--------------|-------------|
+| Revisión entrega 1 | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo revisó el contenido entregado en la entrega anterior para realizar los cambios necesarios y pertinentes. |
+| Diagrama de dominio | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo dividió los requisitos y casos de uso en 7 bloques, de los cuales cada uno realizaría un diagrama abstracto de dominio para posteriormente unificarlos y completarlos en lo que sería el diagrama de clases. |
+| Realización del informe Scrum | Joaquín Morillo Zamorano | El responsable se encargó de documentar todo lo sucedido durante el sprint. |
+
+- **Tareas completadas:**
+#Terminar apartado revisión entrega 1
+
+| Tarea | Resultado |
+|-------|-----------|
+| Revisión entrega 1 | El equipo decidió que......... |
+
+- **Reuniones realizadas:**
+#Revisar miembros que asistieron a cada reunión
+
+| Fecha | Hora | Duración | Miembros | Temas abordados |
+|-------|------|----------|----------|-----------------|
+| 29/10/2026 | 8:45 am | 1h 45min | Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo habló sobre la entrega anterior y los aspectos a mejorar, así como sobre las evaluaciones al resto de grupos. También empezaron a plantear cómo se podrían distribuir las tareas en esta entrega. |
+| 05/11/2026 | 8:45 am | 1h 45min | Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo continuó haciendo sus diagramas de dominio y se creó el tablero kanban en trello para que el trabajo estuviese más organizado. |
+
+- **Problemas encontrados:**
+
+
+- **Soluciones aplicadas:** 
+
+
+#### Estado del tablero en el Sprint Planning 
+
+
+
+#### Estado del tablero en la Sprint Retrospective 
+
+
+
+### Sprint 2 
+ 
+- **Fecha de inicio:** 12/11/2026
+
+- **Fecha de finalización:** 20/11/2026
+
+- **Objetivo del Sprint:** Realización del diagrama de clases.
+Debido a falta de disponibilidad de parte del equipo, se decidió que durante este sprint se centraran en trabajar aquellos que tuvieran mayor disponibilidad en unificar las partes del diagrama de dominio ya realizadas, y que a partir del diagrama completo, crearan el diagrama de clases para que durante el siguiente sprint, el resto del equipo trabajase los otros 3 diagramas a realizar. 
+
+- **Tareas planificadas:**
+
+| Tarea | Responsables | Descripción |
+|-------|--------------|-------------|
+| Diagrama de dominio | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández | Los responsables de esta tarea durante este sprint unificaron los fragmentos ya realizados en el sprint anterior, creando así el diagrama de dominio unificado. |
+| Diagrama de clases refinado | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández | Los responsables de esta tarea usaron la base ya construida con el diagrama de dominio para crear el diagrama de clases sobre el que se basarían el resto de diagramas de la entrega. |
+
+- **Tareas completadas:**
+
+| Tarea | Resultado |
+|-------|-----------|
+| Diagrama de dominio |  El equipo consiguió completar los 7 bloques del diagrama durante el anterior sprint y unificarlos en este en algo coherente para poder convertirlo en el diagrama de clases. |
+| Diagrama de clases refinado | Los responsables de esta tarea consiguieron usar el diagrama de dominio unificado para poder crear un diagrama de clases refinado que representa todos los requisitos y casos de uso. |
+
+- **Reuniones realizadas:**
+#El grupo me tiene que explicar que pasó en esta reunión
+| Fecha | Hora | Duración | Miembros | Temas abordados |
+|-------|------|----------|----------|-----------------|
+| 12/11/2026 | 8:45 am | 1h 45min |  |  |
+
+- **Problemas encontrados:** 
+
+- **Soluciones aplicadas:** 
+ 
+#### Estado del tablero en el Sprint Planning 
+
+
+
+#### Estado del tablero en la Sprint Retrospective 
+
+
+
+### Sprint 3
+ 
+- **Fecha de inicio:** 20/11/2026
+
+- **Fecha de finalización:** 27/11/2026
+
+- **Objetivo del Sprint:**  Finalizar la entrega
+Terminar todos los diagramas restantes, así como volver a revisar la entrega anterior y finalizar el Informe Scrum.
+Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint anterior se ocuparon de finalizar las tareas restantes.
+
+- **Tareas planificadas:**
+
+| Tarea | Responsables | Descripción |
+|-------|--------------|-------------|
+| Diagrama de arquitectura/componentes | Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | Los responsables de esta tarea debían realizar el diagrama de arquitectura o componentes basándose en el diagrama de clases ya realizado. |
+| Diagrama de secuencia | Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | Los responsables de esta tarea debían realizar el diagrama de secuencia basándose en el diagrama de clases ya realizado. |
+| Diagrama de entidad/relación | Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | Los responsables de esta tarea debían realizar el diagrama de entidad-relación basándose en el diagrama de clases ya realizado. |
+| Realización del informe Scrum | Joaquín Morillo Zamorano |  El responsable se encargó de documentar todo lo sucedido durante el sprint, así como completar lo sucedido durante el anterior. |
+| Revisión entrega 1 | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo decidió rehacer la revisión ya hecha para asegurar que la entrega anterior era correcta. |
+
+- **Tareas completadas:**
+
+| Tarea | Resultado |
+|-------|-----------|
+| Diagrama de arquitectura/componentes |  |
+| Diagrama de secuencia |  |
+| Diagrama de entidad/relación |  |
+| Realización del informe Scrum |  |
+| Revisión entrega 1 |  |
+
+- **Reuniones realizadas:**
+#Todavía no está hecha
+| Fecha | Hora | Duración | Miembros | Temas abordados |
+|-------|------|----------|----------|-----------------|
+| 27/11/2026 | 8:45 am | 1h 45min |  |  |
+
+- **Problemas encontrados:**
+
+
+- **Soluciones aplicadas:** 
+
+
+#### Estado del tablero en el Sprint Planning 
+ 
+
+ 
+#### Estado del tablero en la Sprint Retrospective 
+ 
+
+ 
+## 4. Problemas y riesgos 
+ 
+| Sprint | Problema o riesgo | Estado |
+|--------|-------------------|--------|
+| 1 |  |  |
+| 2 |  |  |
+| 3 |  |  |
+ 
+## 5. Valoración final 
+
+• Qué se ha conseguido.\
+
+
+• Qué problemas se han encontrado.\
+
+
+• Qué aspectos han funcionado bien.\
+
+
+• Qué aspectos deberían mejorarse.\
+
+
+• Qué acciones se aplicarán en el siguiente Sprint o entrega.\
+
