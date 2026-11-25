@@ -69,11 +69,11 @@ También comenzaron con el con los contenidos a entregar.
 
 #### Estado del tablero en el Sprint Planning 
 
-
+![Tablero Sprint 1 Planning](Tableros_Entrega2/SprintPlanningE2S1.png)
 
 #### Estado del tablero en la Sprint Retrospective 
 
-
+![Tablero Sprint 1 Retrospective](Tableros_Entrega2/SprintRetrospectiveE2S1.png)
 
 ### Sprint 2 
  
@@ -111,11 +111,11 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
  
 #### Estado del tablero en el Sprint Planning 
 
-
+![Tablero Sprint 2 Planning](Tableros_Entrega2/SprintPlanningE2S2.png)
 
 #### Estado del tablero en la Sprint Retrospective 
 
-
+![Tablero Sprint 2 Retrospective](Tableros_Entrega2/SprintRetrospectiveE2S2.png)
 
 ### Sprint 3
  
@@ -162,7 +162,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 #### Estado del tablero en el Sprint Planning 
  
-
+![Tablero Sprint 3 Planning](Tableros_Entrega2/SprintPlanningE2S3.png)
  
 #### Estado del tablero en la Sprint Retrospective 
  
