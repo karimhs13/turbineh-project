@@ -100,6 +100,7 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
 
 - **Reuniones realizadas:**
 ####El grupo me tiene que explicar que pasó en esta reunión
+
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
 | 12/11/2026 | 8:45 am | 1h 45min |  |  |
@@ -147,7 +148,8 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 | Revisión entrega 1 |  |
 
 - **Reuniones realizadas:**
-#Todavía no está hecha
+####Todavía no está hecha
+
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
 | 27/11/2026 | 8:45 am | 1h 45min |  |  |
