@@ -1,0 +1,897 @@
+@startuml diagrama-er
+
+title Sistema Interno de Facturación y Seguimiento de Cobros — TurbineH (Diagrama Físico Entidad-Relación · PostgreSQL)
+
+left to right direction
+scale max 4000*4000
+
+hide circle
+hide methods
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam nodesep 20
+skinparam ranksep 30
+skinparam roundcorner 4
+skinparam padding 2
+
+' ==============================================================================
+' 1. ACCESO, USUARIOS Y AUTORIZACIÓN
+' ==============================================================================
+package "1. Acceso, Usuarios y Autorización" {
+  entity "roles" as roles {
+    * id : UUID <<PK>>
+    --
+    * codigo : VARCHAR(30) <<UK>>
+    rol_padre_id : UUID <<FK>>
+    * descripcion : VARCHAR(255)
+  }
+
+  entity "permisos" as permisos {
+    * id : UUID <<PK>>
+    --
+    * codigo : VARCHAR(60) <<UK>>
+    * modulo : VARCHAR(50)
+    * descripcion : VARCHAR(255)
+  }
+
+  entity "roles_permisos" as roles_permisos {
+    * rol_id : UUID <<PK, FK>>
+    * permiso_id : UUID <<PK, FK>>
+    --
+  }
+
+  entity "usuarios" as usuarios {
+    * id : UUID <<PK>>
+    --
+    * rol_id : UUID <<FK>>
+    * nombre_completo : VARCHAR(150)
+    * email_corporativo : VARCHAR(150) <<UK>>
+    * password_hash : VARCHAR(255)
+    * estado : VARCHAR(25)
+    * intentos_fallidos : INTEGER
+    bloqueado_hasta_utc : TIMESTAMPTZ
+    * doble_factor_habilitado : BOOLEAN
+    * fecha_alta_utc : TIMESTAMPTZ
+  }
+
+  entity "sesiones_usuario" as sesiones_usuario {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    * token_hash : VARCHAR(255) <<UK>>
+    * fecha_inicio_utc : TIMESTAMPTZ
+    * ultima_actividad_utc : TIMESTAMPTZ
+    * fecha_expiracion_utc : TIMESTAMPTZ
+    * activa : BOOLEAN
+  }
+
+  entity "tokens_recuperacion" as tokens_recuperacion {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    * token_hash : VARCHAR(255) <<UK>>
+    * fecha_creacion_utc : TIMESTAMPTZ
+    * fecha_caducidad_utc : TIMESTAMPTZ
+    * consumido : BOOLEAN
+  }
+
+  entity "delegaciones_temporales" as delegaciones_temporales {
+    * id : UUID <<PK>>
+    --
+    * cliente_id : UUID <<FK>>
+    * usuario_titular_id : UUID <<FK>>
+    * usuario_sustituto_id : UUID <<FK>>
+    * fecha_inicio : DATE
+    * fecha_fin : DATE
+    * motivo : VARCHAR(255)
+    * activa : BOOLEAN
+  }
+}
+
+' ==============================================================================
+' 2. CLIENTES Y CONTACTOS
+' ==============================================================================
+package "2. Clientes y Contactos" {
+  entity "clientes" as clientes {
+    * id : UUID <<PK>>
+    --
+    responsable_principal_id : UUID <<FK>>
+    lote_importacion_id : UUID <<FK>>
+    fusionado_en_cliente_id : UUID <<FK>>
+    * nombre_comercial : VARCHAR(180)
+    sector : VARCHAR(100)
+    ubicacion : VARCHAR(150)
+    * estado : VARCHAR(30)
+    * anonimizado : BOOLEAN
+    * fecha_alta_utc : TIMESTAMPTZ
+    * version : BIGINT
+  }
+
+  entity "datos_fiscales" as datos_fiscales {
+    * cliente_id : UUID <<PK, FK>>
+    --
+    razon_social : VARCHAR(200)
+    identificador_fiscal : VARCHAR(50) <<IDX>>
+    tipo_identificador : VARCHAR(30)
+    domicilio_fiscal : VARCHAR(255)
+    ciudad : VARCHAR(100)
+    codigo_postal : VARCHAR(20)
+    * pais_codigo_iso : CHAR(2)
+    * moneda_habitual_iso : CHAR(3)
+  }
+
+  entity "personas_contacto" as personas_contacto {
+    * id : UUID <<PK>>
+    --
+    * nombre_completo : VARCHAR(150)
+    * email : VARCHAR(150) <<IDX>>
+    telefono : VARCHAR(40)
+    * idioma_preferido : CHAR(2)
+    * activo_global : BOOLEAN
+    * anonimizado : BOOLEAN
+  }
+
+  entity "vinculos_contacto" as vinculos_contacto {
+    * id : UUID <<PK>>
+    --
+    * cliente_id : UUID <<FK, UK1>>
+    * persona_contacto_id : UUID <<FK, UK1>>
+    * rol : VARCHAR(25) <<UK1>>
+    * es_principal_facturacion : BOOLEAN
+    * consentimiento_canal_sec : BOOLEAN
+    fecha_consentimiento_utc : TIMESTAMPTZ
+    * activo : BOOLEAN
+    * fecha_vinculacion_utc : TIMESTAMPTZ
+  }
+
+  entity "etiquetas" as etiquetas {
+    * id : UUID <<PK>>
+    --
+    * nombre : VARCHAR(60) <<UK>>
+    * color_hex : CHAR(7)
+  }
+
+  entity "clientes_etiquetas" as clientes_etiquetas {
+    * cliente_id : UUID <<PK, FK>>
+    * etiqueta_id : UUID <<PK, FK>>
+    --
+  }
+
+  entity "clientes_favoritos" as clientes_favoritos {
+    * usuario_id : UUID <<PK, FK>>
+    * cliente_id : UUID <<PK, FK>>
+    --
+    * fecha_marcado_utc : TIMESTAMPTZ
+  }
+
+  entity "vistas_guardadas" as vistas_guardadas {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    * nombre : VARCHAR(100)
+    * entidad_objetivo : VARCHAR(30)
+    * criterios_filtro_json : JSONB
+    * fecha_creacion_utc : TIMESTAMPTZ
+  }
+
+  entity "borradores_formulario" as borradores_formulario {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    * tipo_entidad : VARCHAR(40)
+    entidad_referencia_id : UUID
+    * datos_json : JSONB
+    * actualizado_en_utc : TIMESTAMPTZ
+  }
+}
+
+' ==============================================================================
+' 3. SUSCRIPCIONES Y TARIFAS
+' ==============================================================================
+package "3. Suscripciones y Tarifas" {
+  entity "suscripciones" as suscripciones {
+    * id : UUID <<PK>>
+    --
+    * cliente_id : UUID <<FK>>
+    * nombre_plan : VARCHAR(120)
+    * cuota_mensual_vigente : NUMERIC(14,2)
+    * moneda_iso : CHAR(3)
+    * dia_facturacion : INTEGER
+    plazo_pago_dias_pactado : INTEGER
+    * fecha_inicio : DATE
+    * exenta_prorrateo_inicial : BOOLEAN
+    * estado : VARCHAR(30)
+    fecha_solicitud_baja : DATE
+    fecha_efectiva_baja : DATE
+    motivo_baja : VARCHAR(255)
+    url_documento_externo : VARCHAR(500)
+    * version : BIGINT
+  }
+
+  entity "lineas_suscripcion" as lineas_suscripcion {
+    * id : UUID <<PK>>
+    --
+    * suscripcion_id : UUID <<FK>>
+    concepto_catalogo_id : UUID <<FK>>
+    * descripcion_concepto : VARCHAR(255)
+    * cantidad : NUMERIC(10,2)
+    * precio_unitario : NUMERIC(14,2)
+    * porcentaje_descuento : NUMERIC(6,3)
+  }
+
+  entity "pausas_suscripcion" as pausas_suscripcion {
+    * id : UUID <<PK>>
+    --
+    * suscripcion_id : UUID <<FK>>
+    * motivo : VARCHAR(255)
+    * fecha_inicio : DATE
+    fecha_prevista_reactivacion : DATE
+    fecha_reactivacion_efectiva : DATE
+    * aviso_vencimiento_enviado : BOOLEAN
+    * activa : BOOLEAN
+  }
+
+  entity "excepciones_comerciales" as excepciones_comerciales {
+    * id : UUID <<PK>>
+    --
+    * suscripcion_id : UUID <<FK>>
+    * tipo_excepcion : VARCHAR(40)
+    porcentaje_descuento : NUMERIC(6,3)
+    importe_especial : NUMERIC(14,2)
+    * vigente_desde : DATE
+    vigente_hasta : DATE
+    * aprobada : BOOLEAN
+  }
+
+  entity "tramos_tarifa" as tramos_tarifa {
+    * id : UUID <<PK>>
+    --
+    * nombre : VARCHAR(100)
+    * facturacion_anual_min : NUMERIC(14,2)
+    facturacion_anual_max : NUMERIC(14,2)
+    * tarifa_mensual : NUMERIC(14,2)
+    * moneda_iso : CHAR(3)
+    * fecha_efecto : DATE
+    * activo : BOOLEAN
+  }
+
+  entity "revisiones_tramo_anual" as revisiones_tramo_anual {
+    * id : UUID <<PK>>
+    --
+    * suscripcion_id : UUID <<FK>>
+    tramo_propuesto_id : UUID <<FK>>
+    aprobador_id : UUID <<FK>>
+    * anio_campania : INTEGER
+    facturacion_anual_verificada : NUMERIC(14,2)
+    fuente_dato : VARCHAR(150)
+    fecha_verificacion : DATE
+    * tarifa_anterior : NUMERIC(14,2)
+    tarifa_propuesta : NUMERIC(14,2)
+    tarifa_definitiva : NUMERIC(14,2)
+    fecha_efecto : DATE
+    * estado : VARCHAR(30)
+    comentario_resolucion : TEXT
+    fecha_resolucion_utc : TIMESTAMPTZ
+  }
+}
+
+' ==============================================================================
+' 4. FACTURACIÓN, PRESUPUESTOS Y APROBACIONES
+' ==============================================================================
+package "4. Facturación, Presupuestos y Aprobaciones" {
+  entity "documentos_comerciales" as documentos_comerciales {
+    * id : UUID <<PK>>
+    --
+    * cliente_id : UUID <<FK>>
+    * tipo_documento : VARCHAR(20)
+    * moneda_iso : CHAR(3)
+    * subtotal_base : NUMERIC(14,2)
+    * total_descuentos : NUMERIC(14,2)
+    * total_impuestos : NUMERIC(14,2)
+    * importe_total : NUMERIC(14,2)
+    observaciones : TEXT
+    * fecha_creacion_utc : TIMESTAMPTZ
+    * version : BIGINT
+  }
+
+  entity "presupuestos" as presupuestos {
+    * documento_id : UUID <<PK, FK>>
+    --
+    * codigo_presupuesto : VARCHAR(40) <<UK>>
+    * estado : VARCHAR(25)
+    fecha_validez : DATE
+    fecha_resolucion_utc : TIMESTAMPTZ
+  }
+
+  entity "facturas" as facturas {
+    * documento_id : UUID <<PK, FK>>
+    --
+    suscripcion_id : UUID <<FK>>
+    presupuesto_origen_id : UUID <<FK, UK>>
+    serie_id : UUID <<FK, UK1>>
+    categoria_id : UUID <<FK>>
+    centro_coste_id : UUID <<FK>>
+    periodo_contable_id : UUID <<FK>>
+    numero_correlativo : INTEGER <<UK1>>
+    numero_completo : VARCHAR(50) <<UK>>
+    * tipo : VARCHAR(20)
+    * estado : VARCHAR(30)
+    * estado_seguimiento : VARCHAR(30)
+    motivo_pausa_recordatorios : VARCHAR(255)
+    fecha_revision_pausa : DATE
+    * es_migrada : BOOLEAN
+    fecha_emision : DATE
+    fecha_vencimiento : DATE
+    * importe_cobrado : NUMERIC(14,2)
+    * saldo_pendiente : NUMERIC(14,2)
+    categoria_snapshot : VARCHAR(100)
+    datos_emisor_snapshot_json : JSONB
+    datos_receptor_snapshot_json : JSONB
+    ruta_pdf_original : VARCHAR(500)
+    hash_pdf_sha256 : CHAR(64)
+  }
+
+  note bottom of facturas
+    <b>Integridad física y numeración (RB-14, RB-15, NFR-33, NFR-37):</b>
+    • Restricción UNIQUE(serie_id, numero_correlativo): admite NULL en estado BORRADOR
+      para no consumir serie antes de emitir; al emitir asigna correlativo único.
+    • Snapshots JSONB (datos_emisor_snapshot_json, datos_receptor_snapshot_json) y
+      categoria_snapshot garantizan inmutabilidad histórica frente a cambios de catálogo/logo.
+  end note
+
+  entity "facturas_rectificativas" as facturas_rectificativas {
+    * factura_id : UUID <<PK, FK>>
+    --
+    * factura_original_id : UUID <<FK>>
+    * tipo_rectificacion : VARCHAR(35)
+    * motivo_rectificacion : TEXT
+  }
+
+  entity "lineas_documento" as lineas_documento {
+    * id : UUID <<PK>>
+    --
+    * documento_id : UUID <<FK>>
+    concepto_catalogo_id : UUID <<FK>>
+    tipo_impuesto_id : UUID <<FK>>
+    * orden : INTEGER
+    * descripcion_snapshot : VARCHAR(255)
+    * cantidad : NUMERIC(10,2)
+    * precio_unitario : NUMERIC(14,2)
+    * porcentaje_descuento : NUMERIC(6,3)
+    * nombre_impuesto_snapshot : VARCHAR(60)
+    * porcentaje_impuesto_snapshot : NUMERIC(6,3)
+    * base_imponible : NUMERIC(14,2)
+    * cuota_impuesto : NUMERIC(14,2)
+    * total_linea : NUMERIC(14,2)
+  }
+
+  entity "series_facturacion" as series_facturacion {
+    * id : UUID <<PK>>
+    --
+    * empresa_emisora_id : UUID <<FK, UK1>>
+    * codigo_serie : VARCHAR(25) <<UK1>>
+    * anio_fiscal : INTEGER <<UK1>>
+    * prefijo : VARCHAR(20)
+    * ultimo_numero_asignado : INTEGER
+    * uso_serie : VARCHAR(25)
+    * activa : BOOLEAN
+  }
+
+  entity "conceptos_catalogo" as conceptos_catalogo {
+    * id : UUID <<PK>>
+    --
+    impuesto_defecto_id : UUID <<FK>>
+    * codigo : VARCHAR(40) <<UK>>
+    * descripcion : VARCHAR(255)
+    * precio_orientativo : NUMERIC(14,2)
+    * activo : BOOLEAN
+  }
+
+  entity "tipos_impuesto" as tipos_impuesto {
+    * id : UUID <<PK>>
+    --
+    * nombre : VARCHAR(60) <<UK>>
+    * porcentaje : NUMERIC(6,3)
+    * activo : BOOLEAN
+  }
+
+  entity "categorias_factura" as categorias_factura {
+    * id : UUID <<PK>>
+    --
+    * nombre : VARCHAR(100) <<UK>>
+    descripcion : VARCHAR(255)
+    * activa : BOOLEAN
+  }
+
+  entity "centros_coste" as centros_coste {
+    * id : UUID <<PK>>
+    --
+    * codigo : VARCHAR(40) <<UK>>
+    * nombre_proyecto : VARCHAR(150)
+    * activo : BOOLEAN
+  }
+
+  entity "solicitudes_aprobacion" as solicitudes_aprobacion {
+    * id : UUID <<PK>>
+    --
+    * solicitante_id : UUID <<FK>>
+    * aprobador_asignado_id : UUID <<FK>>
+    factura_bloqueada_id : UUID <<FK>>
+    * tipo_operacion : VARCHAR(40)
+    * entidad_tipo : VARCHAR(40)
+    * entidad_id : UUID
+    * motivo_solicitud : TEXT
+    valor_anterior : TEXT
+    valor_propuesto : TEXT
+    importe_operacion : NUMERIC(14,2)
+    * estado : VARCHAR(25)
+    comentario_aprobador : TEXT
+    * fecha_solicitud_utc : TIMESTAMPTZ
+    fecha_resolucion_utc : TIMESTAMPTZ
+  }
+
+  entity "periodos_contables" as periodos_contables {
+    * id : UUID <<PK>>
+    --
+    cerrado_por_id : UUID <<FK>>
+    reabierto_por_id : UUID <<FK>>
+    * anio : INTEGER <<UK1>>
+    * tipo_periodo : VARCHAR(20) <<UK1>>
+    * numero_periodo : INTEGER <<UK1>>
+    * fecha_inicio : DATE
+    * fecha_fin : DATE
+    * cerrado : BOOLEAN
+    fecha_cierre_utc : TIMESTAMPTZ
+    motivo_reapertura : TEXT
+  }
+}
+
+' ==============================================================================
+' 5. COMUNICACIONES, COBROS Y CONCILIACIÓN
+' ==============================================================================
+package "5. Comunicaciones, Cobros y Conciliación" {
+  entity "plantillas_notificacion" as plantillas_notificacion {
+    * id : UUID <<PK>>
+    --
+    * codigo : VARCHAR(50) <<UK1>>
+    * idioma : CHAR(2) <<UK1>>
+    * tipo_evento : VARCHAR(40)
+    * activa : BOOLEAN
+  }
+
+  entity "versiones_plantilla" as versiones_plantilla {
+    * id : UUID <<PK>>
+    --
+    * plantilla_id : UUID <<FK, UK1>>
+    * numero_version : INTEGER <<UK1>>
+    * asunto : VARCHAR(255)
+    * cuerpo_con_variables : TEXT
+    * fecha_creacion_utc : TIMESTAMPTZ
+    * vigente : BOOLEAN
+  }
+
+  entity "envios_comunicacion" as envios_comunicacion {
+    * id : UUID <<PK>>
+    --
+    factura_id : UUID <<FK>>
+    * version_plantilla_id : UUID <<FK>>
+    reintento_de_envio_id : UUID <<FK>>
+    * tipo_comunicacion : VARCHAR(40)
+    * canal : VARCHAR(25)
+    * destinatario_nombre_snapshot : VARCHAR(150)
+    * destinatario_contacto_snapshot : VARCHAR(150)
+    * es_reintento : BOOLEAN
+    * numero_intento : INTEGER
+    * estado_entrega : VARCHAR(30)
+    detalle_error_proveedor : TEXT
+    * fecha_programada_utc : TIMESTAMPTZ
+    fecha_envio_utc : TIMESTAMPTZ
+  }
+
+  entity "movimientos_cobro" as movimientos_cobro {
+    * id : UUID <<PK>>
+    --
+    * fuente_origen : VARCHAR(30) <<UK1>>
+    * id_evento_externo : VARCHAR(120) <<UK1>>
+    * importe : NUMERIC(14,2)
+    * moneda_iso : CHAR(3)
+    * instante_movimiento_utc : TIMESTAMPTZ
+    * fecha_negocio : DATE
+    concepto : VARCHAR(255)
+    referencia_extraida : VARCHAR(120) <<IDX>>
+    * estado : VARCHAR(30)
+    url_justificante : VARCHAR(500)
+  }
+
+  entity "conciliaciones_pago" as conciliaciones_pago {
+    * id : UUID <<PK>>
+    --
+    * movimiento_cobro_id : UUID <<FK>>
+    * factura_id : UUID <<FK>>
+    ejecutada_por_id : UUID <<FK>>
+    revertida_por_id : UUID <<FK>>
+    * importe_aplicado : NUMERIC(14,2)
+    * diferencia_pendiente : NUMERIC(14,2)
+    * origen : VARCHAR(25)
+    * revertida : BOOLEAN
+    * fecha_conciliacion_utc : TIMESTAMPTZ
+    comentario : TEXT
+    fecha_reversion_utc : TIMESTAMPTZ
+    motivo_reversion : TEXT
+  }
+}
+
+' ==============================================================================
+' 6. TRABAJO DIARIO, COLABORACIÓN E INFORMES
+' ==============================================================================
+package "6. Trabajo Diario, Colaboración e Informes" {
+  entity "notificaciones_internas" as notificaciones_internas {
+    * id : UUID <<PK>>
+    --
+    * destinatario_id : UUID <<FK>>
+    * tipo_evento : VARCHAR(40)
+    * prioridad : VARCHAR(20)
+    * requiere_accion : BOOLEAN
+    * estado : VARCHAR(25)
+    * titulo : VARCHAR(200)
+    * mensaje : TEXT
+    entidad_referencia_tipo : VARCHAR(40)
+    entidad_referencia_id : UUID
+    * fecha_creacion_utc : TIMESTAMPTZ
+    fecha_resolucion_utc : TIMESTAMPTZ
+  }
+
+  entity "preferencias_notificacion" as preferencias_notificacion {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK, UK1>>
+    * tipo_evento : VARCHAR(40) <<UK1>>
+    * alerta_interna_activa : BOOLEAN
+    * frecuencia_email : VARCHAR(25)
+  }
+
+  entity "incidencias_facturacion" as incidencias_facturacion {
+    * id : UUID <<PK>>
+    --
+    * cliente_id : UUID <<FK>>
+    factura_id : UUID <<FK>>
+    * asignada_a_id : UUID <<FK>>
+    * codigo : VARCHAR(30) <<UK>>
+    * tipo : VARCHAR(40)
+    * prioridad : VARCHAR(20)
+    * estado : VARCHAR(25)
+    * pausa_recordatorios : BOOLEAN
+    * descripcion : TEXT
+    resolucion : TEXT
+    * fecha_apertura_utc : TIMESTAMPTZ
+    fecha_cierre_utc : TIMESTAMPTZ
+  }
+
+  entity "comentarios_internos" as comentarios_internos {
+    * id : UUID <<PK>>
+    --
+    * autor_id : UUID <<FK>>
+    cliente_id : UUID <<FK>>
+    factura_id : UUID <<FK>>
+    incidencia_id : UUID <<FK>>
+    * texto : TEXT
+    * visibilidad : VARCHAR(30)
+    * fecha_creacion_utc : TIMESTAMPTZ
+  }
+
+  entity "menciones_comentario" as menciones_comentario {
+    * comentario_id : UUID <<PK, FK>>
+    * usuario_mencionado_id : UUID <<PK, FK>>
+    --
+  }
+
+  entity "adjuntos" as adjuntos {
+    * id : UUID <<PK>>
+    --
+    * subido_por_id : UUID <<FK>>
+    cliente_id : UUID <<FK>>
+    documento_id : UUID <<FK>>
+    incidencia_id : UUID <<FK>>
+    * nombre_archivo : VARCHAR(255)
+    * tipo_adjunto : VARCHAR(40)
+    * mime_type : VARCHAR(100)
+    * tamano_bytes : BIGINT
+    descripcion : VARCHAR(255)
+    * ruta_privada : VARCHAR(500)
+    * fecha_subida_utc : TIMESTAMPTZ
+  }
+
+  entity "objetivos_financieros" as objetivos_financieros {
+    * id : UUID <<PK>>
+    --
+    * tipo_objetivo : VARCHAR(25) <<UK1>>
+    * periodicidad : VARCHAR(20) <<UK1>>
+    * anio : INTEGER <<UK1>>
+    mes : INTEGER <<UK1>>
+    * importe_meta : NUMERIC(14,2)
+    * moneda_base_iso : CHAR(3)
+    * vigente : BOOLEAN
+  }
+
+  entity "historial_objetivos" as historial_objetivos {
+    * id : UUID <<PK>>
+    --
+    * objetivo_id : UUID <<FK>>
+    * cambiado_por_id : UUID <<FK>>
+    * importe_anterior : NUMERIC(14,2)
+    * importe_nuevo : NUMERIC(14,2)
+    * fecha_cambio_utc : TIMESTAMPTZ
+  }
+
+  entity "tasas_cambio" as tasas_cambio {
+    * id : UUID <<PK>>
+    --
+    * moneda_origen_iso : CHAR(3) <<UK1>>
+    * moneda_base_iso : CHAR(3) <<UK1>>
+    * fecha_vigencia : DATE <<UK1>>
+    * factor_conversion : NUMERIC(14,6)
+  }
+
+  entity "exportaciones_informe" as exportaciones_informe {
+    * id : UUID <<PK>>
+    --
+    generado_por_id : UUID <<FK>>
+    * formato : VARCHAR(10)
+    * filtros_aplicados_json : JSONB
+    * total_registros : INTEGER
+    * ruta_archivo : VARCHAR(500)
+    * fecha_generacion_utc : TIMESTAMPTZ
+    fecha_expiracion_temporal_utc : TIMESTAMPTZ
+  }
+
+  entity "paquetes_gestoria" as paquetes_gestoria {
+    * exportacion_id : UUID <<PK, FK>>
+    --
+    * periodo_fiscal : VARCHAR(20) <<UK1>>
+    * numero_version : INTEGER <<UK1>>
+    * incluye_facturas_pdf : BOOLEAN
+  }
+}
+
+' ==============================================================================
+' 7. CONFIGURACIÓN, AUTOMATISMOS, AUDITORÍA Y API
+' ==============================================================================
+package "7. Configuración, Automatismos, Auditoría y API" {
+  entity "empresas_emisoras" as empresas_emisoras {
+    * id : UUID <<PK>>
+    --
+    * nombre_comercial : VARCHAR(180)
+    * razon_social : VARCHAR(200)
+    * identificador_fiscal : VARCHAR(50) <<UK>>
+    * domicilio_fiscal : VARCHAR(255)
+    * pais_codigo_iso : CHAR(2)
+    * email_soporte : VARCHAR(150)
+    logo_url : VARCHAR(500)
+    * activa : BOOLEAN
+  }
+
+  entity "configuracion_global" as configuracion_global {
+    * id : UUID <<PK>>
+    --
+    * dominio_corporativo : VARCHAR(100)
+    * plazo_pago_dias_defecto : INTEGER
+    * dias_aviso_previo_1 : INTEGER
+    * dias_aviso_previo_2 : INTEGER
+    * cadencia_impago_dias : INTEGER
+    * umbral_aprobacion_importe : NUMERIC(14,2)
+    * umbral_aprobacion_descuento_pct : NUMERIC(6,3)
+    * umbral_desviacion_patron_pct : NUMERIC(6,3)
+    * minutos_inactividad_sesion : INTEGER
+    * max_intentos_login : INTEGER
+    * dias_retencion_informes : INTEGER
+    * moneda_base_reporting_iso : CHAR(3)
+  }
+
+  entity "reglas_alerta_corporativa" as reglas_alerta_corporativa {
+    * id : UUID <<PK>>
+    --
+    * tipo_condicion : VARCHAR(50)
+    * valor_umbral : NUMERIC(14,2)
+    * prioridad_generada : VARCHAR(20)
+    * activa : BOOLEAN
+  }
+
+  entity "calendarios_laborales" as calendarios_laborales {
+    * id : UUID <<PK>>
+    --
+    * nombre : VARCHAR(100)
+    * pais_codigo_iso : CHAR(2)
+    * sabado_laborable : BOOLEAN
+    * domingo_laborable : BOOLEAN
+  }
+
+  entity "dias_festivos" as dias_festivos {
+    * id : UUID <<PK>>
+    --
+    * calendario_id : UUID <<FK, UK1>>
+    * fecha : DATE <<UK1>>
+    * motivo : VARCHAR(150)
+  }
+
+  entity "tareas_segundo_plano" as tareas_segundo_plano {
+    * id : UUID <<PK>>
+    --
+    lanzada_por_id : UUID <<FK>>
+    * tipo_tarea : VARCHAR(45)
+    * clave_idempotencia : VARCHAR(120) <<UK>>
+    * estado : VARCHAR(30)
+    * total_elementos : INTEGER
+    * elementos_exitosos : INTEGER
+    * elementos_fallidos : INTEGER
+    resumen_errores_json : JSONB
+    * inicio_utc : TIMESTAMPTZ
+    fin_utc : TIMESTAMPTZ
+  }
+
+  entity "lotes_importacion" as lotes_importacion {
+    * tarea_id : UUID <<PK, FK>>
+    --
+    * tipo_importacion : VARCHAR(30)
+    * nombre_archivo_csv : VARCHAR(255)
+    * mapeo_columnas_json : JSONB
+    * filas_actualizadas : INTEGER
+  }
+
+  entity "registros_auditoria" as registros_auditoria {
+    * id : UUID <<PK>>
+    --
+    actor_usuario_id : UUID <<FK>>
+    * instante_utc : TIMESTAMPTZ <<IDX>>
+    * accion : VARCHAR(80)
+    * entidad_afectada : VARCHAR(60) <<IDX>>
+    * entidad_id : VARCHAR(60) <<IDX>>
+    valor_anterior_json : JSONB
+    valor_nuevo_json : JSONB
+    motivo : TEXT
+    * origen : VARCHAR(30)
+  }
+
+  note right of registros_auditoria
+    <b>Decisiones de diseño físico (RB-27, RB-28, NFR-18):</b>
+    • registros_auditoria es append-only (sin permisos UPDATE/DELETE).
+    • ON DELETE RESTRICT sobre usuarios (desactivación lógica en vez de borrado).
+    • Las clases de servicio y adaptadores sin estado de diagrama-clases.puml
+      (ServicioFacturacion, MotorConciliacion, ServicioAutorizacion, adaptadores
+      y ControladorApiExterna) no se persisten como tablas relacionales.
+  end note
+
+  entity "copias_seguridad" as copias_seguridad {
+    * id : UUID <<PK>>
+    --
+    * fecha_creacion_utc : TIMESTAMPTZ
+    * ruta_almacenamiento : VARCHAR(500)
+    * checksum_sha256 : CHAR(64)
+    * tamano_bytes : BIGINT
+    * estado : VARCHAR(25)
+  }
+
+  entity "clientes_api_externa" as clientes_api_externa {
+    * id : UUID <<PK>>
+    --
+    * nombre_sistema : VARCHAR(100) <<UK>>
+    * api_key_hash : VARCHAR(255) <<UK>>
+    * scopes_autorizados : VARCHAR(255)
+    * limite_peticiones_minuto : INTEGER
+    * activo : BOOLEAN
+  }
+}
+
+' ==============================================================================
+' RELACIONES CROW'S FOOT (CLAVES FORÁNEAS Y CARDINALIDADES)
+' ==============================================================================
+
+' --- 1. Subtipos 1:1 (PK compartida como FK) ---
+documentos_comerciales ||--o| presupuestos : "PK/FK documento_id"
+documentos_comerciales ||--o| facturas : "PK/FK documento_id"
+facturas ||--o| facturas_rectificativas : "PK/FK factura_id"
+exportaciones_informe ||--o| paquetes_gestoria : "PK/FK exportacion_id"
+tareas_segundo_plano ||--o| lotes_importacion : "PK/FK tarea_id"
+
+' --- 2. Relación 1:1 identificativa obligatoria ---
+clientes ||--|| datos_fiscales : "PK/FK cliente_id"
+
+' --- 3. Tablas puente N:M ---
+roles ||--o{ roles_permisos : "FK rol_id"
+permisos ||--o{ roles_permisos : "FK permiso_id"
+clientes ||--|{ vinculos_contacto : "FK cliente_id"
+personas_contacto ||--o{ vinculos_contacto : "FK persona_contacto_id"
+clientes ||--o{ clientes_etiquetas : "FK cliente_id"
+etiquetas ||--o{ clientes_etiquetas : "FK etiqueta_id"
+usuarios ||--o{ clientes_favoritos : "FK usuario_id"
+clientes ||--o{ clientes_favoritos : "FK cliente_id"
+comentarios_internos ||--o{ menciones_comentario : "FK comentario_id"
+usuarios ||--o{ menciones_comentario : "FK usuario_mencionado_id"
+
+' --- 4. Relaciones 1:N obligatorias (FK NOT NULL) ---
+roles ||--o{ usuarios : "FK rol_id"
+usuarios ||--o{ sesiones_usuario : "FK usuario_id"
+usuarios ||--o{ tokens_recuperacion : "FK usuario_id"
+usuarios ||--o{ preferencias_notificacion : "FK usuario_id"
+usuarios ||--o{ vistas_guardadas : "FK usuario_id"
+usuarios ||--o{ borradores_formulario : "FK usuario_id"
+usuarios ||--o{ notificaciones_internas : "FK destinatario_id"
+
+clientes ||--o{ delegaciones_temporales : "FK cliente_id"
+usuarios ||--o{ delegaciones_temporales : "FK usuario_titular_id"
+usuarios ||--o{ delegaciones_temporales : "FK usuario_sustituto_id"
+
+clientes ||--o{ suscripciones : "FK cliente_id"
+suscripciones ||--|{ lineas_suscripcion : "FK suscripcion_id"
+suscripciones ||--o{ pausas_suscripcion : "FK suscripcion_id"
+suscripciones ||--o{ excepciones_comerciales : "FK suscripcion_id"
+suscripciones ||--o{ revisiones_tramo_anual : "FK suscripcion_id"
+
+clientes ||--o{ documentos_comerciales : "FK cliente_id"
+documentos_comerciales ||--|{ lineas_documento : "FK documento_id"
+facturas ||--o{ facturas_rectificativas : "FK factura_original_id"
+empresas_emisoras ||--|{ series_facturacion : "FK empresa_emisora_id"
+
+usuarios ||--o{ solicitudes_aprobacion : "FK solicitante_id"
+usuarios ||--o{ solicitudes_aprobacion : "FK aprobador_asignado_id"
+
+plantillas_notificacion ||--|{ versiones_plantilla : "FK plantilla_id"
+versiones_plantilla ||--o{ envios_comunicacion : "FK version_plantilla_id"
+
+movimientos_cobro ||--o{ conciliaciones_pago : "FK movimiento_cobro_id"
+facturas ||--o{ conciliaciones_pago : "FK factura_id"
+
+clientes ||--o{ incidencias_facturacion : "FK cliente_id"
+usuarios ||--o{ incidencias_facturacion : "FK asignada_a_id"
+usuarios ||--o{ comentarios_internos : "FK autor_id"
+usuarios ||--o{ adjuntos : "FK subido_por_id"
+
+objetivos_financieros ||--o{ historial_objetivos : "FK objetivo_id"
+usuarios ||--o{ historial_objetivos : "FK cambiado_por_id"
+calendarios_laborales ||--o{ dias_festivos : "FK calendario_id"
+
+' --- 5. Relaciones 0..1:N opcionales (FK NULLable) ---
+roles |o--o{ roles : "FK rol_padre_id"
+usuarios |o--o{ clientes : "FK responsable_principal_id"
+lotes_importacion |o--o{ clientes : "FK lote_importacion_id"
+clientes |o--o{ clientes : "FK fusionado_en_cliente_id"
+
+conceptos_catalogo |o--o{ lineas_suscripcion : "FK concepto_catalogo_id"
+tramos_tarifa |o--o{ revisiones_tramo_anual : "FK tramo_propuesto_id"
+usuarios |o--o{ revisiones_tramo_anual : "FK aprobador_id"
+
+suscripciones |o--o{ facturas : "FK suscripcion_id"
+presupuestos |o--o| facturas : "FK presupuesto_origen_id"
+series_facturacion |o--o{ facturas : "FK serie_id"
+categorias_factura |o--o{ facturas : "FK categoria_id"
+centros_coste |o--o{ facturas : "FK centro_coste_id"
+periodos_contables |o--o{ facturas : "FK periodo_contable_id"
+
+tipos_impuesto |o--o{ conceptos_catalogo : "FK impuesto_defecto_id"
+conceptos_catalogo |o--o{ lineas_documento : "FK concepto_catalogo_id"
+tipos_impuesto |o--o{ lineas_documento : "FK tipo_impuesto_id"
+
+facturas |o--o{ solicitudes_aprobacion : "FK factura_bloqueada_id"
+usuarios |o--o{ periodos_contables : "FK cerrado_por_id"
+usuarios |o--o{ periodos_contables : "FK reabierto_por_id"
+
+facturas |o--o{ envios_comunicacion : "FK factura_id"
+envios_comunicacion |o--o{ envios_comunicacion : "FK reintento_de_envio_id"
+
+usuarios |o--o{ conciliaciones_pago : "FK ejecutada_por_id"
+usuarios |o--o{ conciliaciones_pago : "FK revertida_por_id"
+
+facturas |o--o{ incidencias_facturacion : "FK factura_id"
+clientes |o--o{ comentarios_internos : "FK cliente_id"
+facturas |o--o{ comentarios_internos : "FK factura_id"
+incidencias_facturacion |o--o{ comentarios_internos : "FK incidencia_id"
+
+clientes |o--o{ adjuntos : "FK cliente_id"
+documentos_comerciales |o--o{ adjuntos : "FK documento_id"
+incidencias_facturacion |o--o{ adjuntos : "FK incidencia_id"
+
+usuarios |o--o{ exportaciones_informe : "FK generado_por_id"
+usuarios |o--o{ tareas_segundo_plano : "FK lanzada_por_id"
+usuarios |o--o{ registros_auditoria : "FK actor_usuario_id"
+
+@enduml

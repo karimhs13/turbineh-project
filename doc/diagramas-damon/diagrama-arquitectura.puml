@@ -1,0 +1,190 @@
+@startuml diagrama-arquitectura
+
+title Sistema Interno de Facturación y Seguimiento de Cobros — TurbineH (Diagrama UML de Arquitectura y Componentes)
+
+top to bottom direction
+scale max 4000*4000
+
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 45
+skinparam roundcorner 6
+
+' ==============================================================================
+' CLIENTES Y ACTORES EXTERNOS CONSUMIDORES
+' ==============================================================================
+package "Clientes y Actores Externos Consumidores" {
+  component "Interfaz Web Responsive (SPA)\n[Escritorio · Tablet · Móvil]" as WebUI <<Frontend Web>>
+  component "Sistemas Externos Autorizados\n(p. ej. Turbine Brain)" as ExtClient <<External System>>
+  component "Gestoría Contable Externa\n(Receptora de Paquetes ZIP/CSV/PDF)" as GestoriaExt <<External Stakeholder>>
+}
+
+' ==============================================================================
+' ENTORNO DE EJECUCIÓN SERVIDOR — MONOLITO MODULAR
+' ==============================================================================
+node "Entorno de Ejecución Servidor — Monolito Modular TurbineH (Contenedor Docker)" as AppServer {
+
+  package "1. Borde de Red y Adaptadores de Entrada (Driving Adapters)" {
+    interface "IHTTPS\n(TLS 1.3)" as IHTTPS
+    component "Proxy Inverso y Terminación TLS\n(Nginx)" as ReverseProxy <<Infrastructure>>
+
+    interface "IWebAPI" as IWebAPI
+    component "Controlador Web y API Interna\n(REST/JSON · Paginación, Autoguardado, Idempotencia)" as WebController <<Controller>>
+
+    interface "IExternalAPI" as IExtAPI
+    component "Controlador API Externa\n(OpenAPI · ControladorApiExterna · Rate Limit)" as ApiController <<Controller>>
+
+    interface "IWebhook" as IWebhook
+    component "Receptor de Eventos de Cobro\n(Webhooks Idempotentes)" as WebhookReceiver <<Controller>>
+  }
+
+  package "2. Seguridad Centralizada y Servicios Transversales" {
+    interface "IAutorizacion" as IAuth
+    component "Módulo de Identidad, Sesiones y Autorización\n(ServicioAutorizacion · RBAC Jerárquico RB-01\n+ Ámbito por Cliente Asignado/Delegado)" as AuthComp <<Security>>
+
+    interface "IAuditoria" as IAudit
+    component "Servicio de Auditoría Inmutable y Salud\n(RegistroAuditoria Append-Only · Métricas)" as AuditComp <<Cross-Cutting>>
+
+    component "Gestor de Configuración y Secretos\n(Variables de Entorno + ConfiguracionGlobal\n+ EmpresaEmisora + CalendarioLaboral)" as ConfigComp <<Configuration>>
+  }
+
+  package "3. Núcleo de Dominio y Aplicación (Módulos de Negocio)" {
+    component "Módulo Clientes, Contactos y RGPD\n(Datos Comerciales/Fiscales, Duplicados,\nFusión Asistida, Anonimización)" as ModClientes <<Domain Module>>
+    component "Módulo Suscripciones y Tarifas\n(Planes, Prorrateo Días Reales, Pausas,\nBajas sin Borrar Deuda, Revisión Anual)" as ModSuscripciones <<Domain Module>>
+    component "Módulo Facturación, Presupuestos y Aprobaciones\n(ServicioFacturacion · Borradores, Series Atómicas,\nSnapshots PDF, Rectificativas, Cierre Periodos)" as ModFacturacion <<Domain Module>>
+    component "Módulo Cobros, Conciliación y Recobro\n(MotorConciliacion · Conciliación Auto/Manual,\nCobros Parciales, Disputas, Recordatorios)" as ModCobros <<Domain Module>>
+    component "Módulo Trabajo Diario, Colaboración e Informes\n(Bandeja Operativa, Notificaciones, Incidencias,\nComentarios/Adjuntos, Dashboard, Paquete Gestoría)" as ModInformes <<Domain Module>>
+  }
+
+  package "4. Planificación y Procesamiento Asíncrono" {
+    component "Planificador de Automatismos\n(Scheduler: Día 1 Recurrentes, Recordatorios,\nLimpieza Temporales, Backups)" as Scheduler <<Scheduler>>
+    interface "IColaTareas" as ITaskQueue
+    component "Ejecutor de Tareas en Segundo Plano\n(TareaSegundoPlano · LoteImportacion CSV ·\nTolerancia a Fallos y Reanudación Idempotente)" as AsyncWorker <<Async Worker>>
+  }
+
+  package "5. Persistencia y Adaptadores de Salida (Driven Adapters)" {
+    interface "IRepoSQL" as IRepo
+    component "Capa de Repositorios SQL y Concurrencia\n(Transacciones ACID · Bloqueo Optimista version ·\nMigraciones de Esquema)" as SqlRepo <<Persistence>>
+
+    interface "IDocStore" as IDocStore
+    component "Gestor Documental, Motor PDF/CSV y Backups\n(Plantillas Corporativas, Enlaces Temporales\nAutenticados, Copias Verificadas SHA-256)" as DocManager <<Storage Adapter>>
+
+    interface "ICanalMensajeria" as ICanalMsg
+    component "Adaptador Correo SMTP\n(EmailAdapter)" as EmailComp <<Adapter>>
+    component "Adaptador WhatsApp Simulado\n(WhatsAppSimuladoAdapter)" as WhatsAppComp <<Adapter>>
+
+    interface "IPasarelaCobro" as IPasarela
+    component "Adaptador Stripe Simulado\n(StripeSimuladoAdapter)" as StripeComp <<Adapter>>
+  }
+
+  note as ArchNotes
+    <b>Decisiones arquitectónicas clave:</b>
+    • <b>Monolito modular hexagonal (A/p.14, A-08):</b> evita complejidad de microservicios manteniendo desacoplamiento por módulos y puertos/adaptadores (NFR-22).
+    • <b>Independencia operativa respecto a Brain (NFR-21):</b> funciona autónomamente; Brain u otros sistemas acceden solo vía IExternalAPI pasando por las mismas reglas (FR-90).
+    • <b>Autorización centralizada (NFR-45):</b> ningún controlador ni módulo consulta o exporta sin validar rol (RB-01) y ámbito de clientes asignados/delegados.
+    • <b>Aislamiento de fallos externos (A-17, NFR-38, NFR-47):</b> caídas de SMTP o Stripe no impiden emitir facturas ni corrompen numeración; tareas largas persisten con claveIdempotencia.
+  end note
+}
+
+' ==============================================================================
+' INFRAESTRUCTURA DE DATOS Y SERVICIOS EXTERNOS COLABORADORES
+' ==============================================================================
+package "Infraestructura de Datos y Servicios Externos Colaboradores" {
+  database "PostgreSQL 16\n(60 Tablas Relacionales:\nOperativa, Contabilidad y\nAuditoría Append-Only)" as PostgresDB
+
+  folder "Almacenamiento Privado de Archivos\n(PDFs Emitidos Inmutables, Adjuntos,\nExportaciones Temporales y Backups)" as FileVault
+
+  component "Simulador Pasarela Stripe\n(Eventos y Consultas de Pago)" as StripeExt <<External Service>>
+  component "Servidor Correo / Sandbox SMTP\n(Entrega y Rebotes)" as SmtpExt <<External Service>>
+  component "Simulador Canal WhatsApp\n(Canal Secundario con Consentimiento)" as WhatsAppExt <<External Service>>
+}
+
+' ==============================================================================
+' INTERFACES PROVISTAS (LOLLIPOP) Y RELACIONES ENTRE COMPONENTES
+' ==============================================================================
+
+' --- 1. Entrada externa ---
+IHTTPS -down- ReverseProxy
+WebUI ..> IHTTPS : "HTTPS (Sesión + CSRF)"
+ExtClient ..> IHTTPS : "HTTPS (API Key)"
+StripeExt ..> IHTTPS : "Webhook simulado"
+WebUI ..> GestoriaExt : "Entrega paquete descargado\n(fuera del sistema, A-06)"
+
+IWebAPI -down- WebController
+IExtAPI -down- ApiController
+IWebhook -down- WebhookReceiver
+ReverseProxy ..> IWebAPI
+ReverseProxy ..> IExtAPI
+ReverseProxy ..> IWebhook
+
+' --- 2. Seguridad y controladores ---
+IAuth -down- AuthComp
+IAudit -down- AuditComp
+
+WebController ..> IAuth : "valida sesión, rol y ámbito (NFR-45)"
+ApiController ..> IAuth : "autentica API Key y scopes"
+
+WebController --> ModClientes
+WebController --> ModSuscripciones
+WebController --> ModFacturacion
+WebController --> ModCobros
+WebController --> ModInformes
+
+ApiController --> ModFacturacion : "consulta deuda (CU-52)"
+ApiController --> ModSuscripciones : "solicita baja (CU-53)"
+WebhookReceiver --> ModCobros : "entrega evento cobro (CU-35)"
+
+' --- 3. Asíncrono y colaboración interna del núcleo ---
+ITaskQueue -down- AsyncWorker
+Scheduler ..> ITaskQueue : "programa lotes"
+WebController ..> ITaskQueue : "lanza CSV / informes pesados (FR-35)"
+
+AsyncWorker --> ModFacturacion : "lote día 1 (CU-25)"
+AsyncWorker --> ModCobros : "recordatorios diarios (CU-33)"
+AsyncWorker --> ModClientes : "importación CSV (CU-10)"
+AsyncWorker --> ModInformes : "exportaciones y paquete gestoría"
+
+ModSuscripciones --> ModFacturacion : "prorrateo y cuotas"
+ModFacturacion ..> ConfigComp : "umbrales y series"
+ModCobros ..> ConfigComp : "plazos y calendario laboral"
+
+ModFacturacion ..> IAudit
+ModCobros ..> IAudit
+ModClientes ..> IAudit
+AuthComp ..> IAudit
+
+' --- 4. Salida a persistencia y adaptadores desacoplados ---
+IRepo -down- SqlRepo
+IDocStore -down- DocManager
+ICanalMsg -down- EmailComp
+ICanalMsg -down- WhatsAppComp
+IPasarela -down- StripeComp
+
+ModClientes ..> IRepo
+ModSuscripciones ..> IRepo
+ModFacturacion ..> IRepo
+ModCobros ..> IRepo
+ModInformes ..> IRepo
+AuthComp ..> IRepo
+AuditComp ..> IRepo
+AsyncWorker ..> IRepo
+
+ModFacturacion ..> IDocStore : "genera y conserva PDF inmutable"
+ModInformes ..> IDocStore : "adjuntos, CSV/PDF y ZIP gestoría"
+Scheduler --> DocManager : "backup periódico (CU-51)"
+
+ModFacturacion ..> ICanalMsg : "envía factura PDF (CU-23)"
+ModCobros ..> ICanalMsg : "envía recordatorios (CU-33)"
+ModCobros ..> IPasarela : "consulta pagos (CU-35)"
+
+' --- 5. Conexiones físicas finales ---
+SqlRepo --> PostgresDB : "JDBC / TCP TLS"
+DocManager --> FileVault : "I/O privado (sin URLs públicas)"
+DocManager ..> PostgresDB : "pg_dump / restauración"
+EmailComp --> SmtpExt : "SMTP / TLS"
+WhatsAppComp --> WhatsAppExt : "API simulada"
+StripeComp --> StripeExt : "REST simulado"
+
+@enduml
