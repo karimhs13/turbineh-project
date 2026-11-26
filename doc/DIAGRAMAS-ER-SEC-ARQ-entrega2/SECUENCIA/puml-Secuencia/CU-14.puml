@@ -1,0 +1,32 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 3 · Suscripciones, Planes y Tarifas\nGestionar suscripción del cliente (CU-14)
+
+actor "Usuario" as U
+participant "Interfaz web" as UI
+participant "Módulo 3\nSuscripciones" as M3
+participant "Módulo 2\nClientes" as M2
+database "Base de datos" as BD
+
+U -> UI : Elige cliente, plan y fecha de inicio
+UI -> M3 : gestionarSuscripcion()
+M3 -> M2 : Comprueba que el cliente\nes válido para facturar
+M2 --> M3 : Cliente válido
+M3 -> M3 : Calcula la tarifa y el prorrateo\ndel primer mes
+M3 --> UI : Muestra el importe exacto
+U -> UI : Confirma
+UI -> M3 : activarSuscripcion()
+M3 -> BD : Guarda la suscripción y su tarifa
+M3 --> UI : Suscripción registrada
+@enduml

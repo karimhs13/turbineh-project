@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 1 · Seguridad, Roles y Auditoría\nIniciar sesión (CU-01)
+
+actor "Usuario" as U
+participant "Interfaz web" as UI
+participant "Módulo 1\nSeguridad" as M1
+database "Base de datos" as BD
+
+U -> UI : Introduce correo y contraseña
+UI -> M1 : iniciarSesion(correo, contraseña)
+M1 -> BD : Busca el usuario
+BD --> M1 : Datos del usuario
+M1 -> M1 : Comprueba la contraseña\ny que la cuenta esté activa
+M1 -> BD : Crea la sesión
+M1 --> UI : Sesión iniciada con los permisos de su rol
+UI --> U : Muestra su pantalla de trabajo
+@enduml

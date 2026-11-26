@@ -1,0 +1,42 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 2 · Clientes y Estructura Comercial\nRegistrar baja del cliente (CU-17)
+
+actor "Usuario" as U
+participant "Interfaz web" as UI
+participant "Módulo 2\nClientes" as M2
+participant "Módulo 3\nSuscripciones" as M3
+participant "Módulo 4\nFacturación" as M4
+participant "Módulo 7\nAutomatización" as M7
+database "Base de datos" as BD
+
+U -> UI : Registra la baja con su fecha efectiva y el motivo
+UI -> M2 : registrarBaja(cliente, fecha, motivo)
+M2 -> M4 : ¿Tiene facturas pendientes de pago?
+M4 --> M2 : Facturas pendientes (si las hay)
+M2 --> UI : Informa: desde esa fecha no habrá mensualidades nuevas\ny las facturas pendientes siguen en recobro
+U -> UI : Confirma la baja
+UI -> M2 : confirmarBaja()
+M2 -> BD : Deja al cliente en BAJA_SOLICITADA
+M2 -> M3 : Cierra la recurrencia desde la fecha efectiva
+M3 -> BD : Guarda la fecha de baja efectiva y el motivo
+... Llega la fecha efectiva ...
+alt No hay facturas pendientes
+  M2 -> BD : Pasa al cliente a INACTIVO (baja definitiva)
+else Hay facturas pendientes
+  M7 -> M7 : Sigue enviando los recordatorios de esas facturas\n(la baja no perdona la deuda)
+  ... Se cobran las facturas pendientes ...
+  M2 -> BD : Pasa al cliente a INACTIVO (baja definitiva)
+end
+@enduml

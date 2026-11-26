@@ -1,0 +1,138 @@
+@startuml
+hide circle
+hide stereotype
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam entityBackgroundColor white
+skinparam classBackgroundColor white
+skinparam classHeaderBackgroundColor white
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontSize 12
+left to right direction
+
+title InvoiceH · Modelo de datos físico (ER)\nMódulo 1: Seguridad, Roles y Auditoría
+entity "USUARIO" as USUARIO {
+  * id_usuario : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * email : VARCHAR(150) <<UK>>
+  * contrasena_hash : VARCHAR(255)
+  * estado_cuenta : VARCHAR(15)
+    fecha_baja : DATE
+}
+entity "ROL" as ROL {
+  * id_rol : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(50) <<UK>>
+  * nivel_autoridad : SMALLINT
+}
+entity "PERMISO" as PERMISO {
+  * id_permiso : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+    descripcion : VARCHAR(255)
+  * codigo : VARCHAR(50) <<UK>>
+}
+entity "ROL_PERMISO" as ROL_PERMISO {
+  * id_rol : INTEGER <<PK,FK>>
+  * id_permiso : INTEGER <<PK,FK>>
+}
+entity "USUARIO_ROL" as USUARIO_ROL {
+  * id_usuario : INTEGER <<PK,FK>>
+  * id_rol : INTEGER <<PK,FK>>
+}
+entity "SESION" as SESION {
+  * id_sesion : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * fecha_inicio : TIMESTAMPTZ
+  * fecha_expiracion : TIMESTAMPTZ
+  * token : VARCHAR(255) <<UK>>
+  * activa : BOOLEAN
+}
+entity "DELEGACION_TEMPORAL" as DELEGACION_TEMPORAL {
+  * id_delegacion : INTEGER <<PK>>
+  --
+  * id_usuario_cedente : INTEGER <<FK>>
+  * id_usuario_receptor : INTEGER <<FK>>
+  * fecha_inicio : DATE
+  * fecha_fin : DATE
+  * activa : BOOLEAN
+}
+entity "REGISTRO_AUDITORIA" as REGISTRO_AUDITORIA {
+  * id_registro : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * fecha_hora : TIMESTAMPTZ
+  * accion : VARCHAR(100)
+  * entidad_afectada : VARCHAR(100)
+    valor_anterior : TEXT
+    valor_nuevo : TEXT
+    motivo : VARCHAR(255)
+}
+entity "ASIGNACION_CLIENTE (M2)" as ASIGNACION_CLIENTE {
+  * id_cliente : INTEGER <<PK,FK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+}
+entity "COMENTARIO_INTERNO (M6)" as COMENTARIO_INTERNO {
+  * id_comentario : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+}
+entity "INCIDENCIA_FACTURACION (M5)" as INCIDENCIA_FACTURACION {
+  * id_incidencia : INTEGER <<PK>>
+  --
+    id_usuario_responsable : INTEGER <<FK>>
+}
+entity "NOTIFICACION_INTERNA (M6)" as NOTIFICACION_INTERNA {
+  * id_notificacion : INTEGER <<PK>>
+  --
+    id_usuario : INTEGER <<FK>>
+}
+entity "PROPUESTA_AJUSTE (M3)" as PROPUESTA_AJUSTE {
+  * id_propuesta : INTEGER <<PK>>
+  --
+    id_usuario_evaluador : INTEGER <<FK>>
+}
+entity "REGLA_ALERTA_CORPORATIVA (M6)" as REGLA_ALERTA_CORPORATIVA {
+  * id_regla : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+}
+entity "SOLICITUD_ANONIMIZACION (M2)" as SOLICITUD_ANONIMIZACION {
+  * id_solicitud : INTEGER <<PK>>
+  --
+    id_usuario_confirma : INTEGER <<FK>>
+}
+entity "SOLICITUD_APROBACION (M6)" as SOLICITUD_APROBACION {
+  * id_solicitud : INTEGER <<PK>>
+  --
+  * id_usuario_solicitante : INTEGER <<FK>>
+    id_usuario_aprobador : INTEGER <<FK>>
+}
+entity "VISTA_GUARDADA_INFORME (M6)" as VISTA_GUARDADA_INFORME {
+  * id_vista : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+}
+ROL ||--o{ ROL_PERMISO : "contiene"
+PERMISO ||--o{ ROL_PERMISO : "se incluye en"
+USUARIO ||--o{ USUARIO_ROL : "tiene asignado"
+ROL ||--o{ USUARIO_ROL : "se asigna mediante"
+USUARIO ||--o{ SESION : "mantiene"
+USUARIO ||--o{ DELEGACION_TEMPORAL : "cede temporalmente"
+USUARIO ||--o{ DELEGACION_TEMPORAL : "recibe cobertura en"
+USUARIO ||--o{ REGISTRO_AUDITORIA : "registra acción en"
+USUARIO ||--o{ ASIGNACION_CLIENTE : "gestiona cartera"
+USUARIO |o--o{ SOLICITUD_ANONIMIZACION : "confirma"
+USUARIO |o--o{ PROPUESTA_AJUSTE : "evalúa"
+USUARIO |o--o{ INCIDENCIA_FACTURACION : "es responsable de"
+USUARIO ||--o{ SOLICITUD_APROBACION : "solicita"
+USUARIO |o--o{ SOLICITUD_APROBACION : "aprueba"
+USUARIO ||--o{ REGLA_ALERTA_CORPORATIVA : "configura"
+USUARIO ||--o{ COMENTARIO_INTERNO : "redacta"
+USUARIO |o--o{ NOTIFICACION_INTERNA : "recibe"
+USUARIO ||--o{ VISTA_GUARDADA_INFORME : "guarda"
+@enduml

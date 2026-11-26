@@ -1,0 +1,93 @@
+@startuml
+title Arquitectura lógica por capas · InvoiceH (TurbineH)\n(vista de capas; no es una topología de despliegue)
+
+left to right direction
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam componentBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam folderBackgroundColor white
+skinparam cloudBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam nodesep 22
+skinparam ranksep 90
+skinparam rectangle {
+  BorderThickness 3
+  FontStyle bold
+}
+
+actor "Personal operativo (Lector)\nAdministrador\nSuperadministrador" as Usuarios
+actor "Gestoría" as Gestoria
+actor "Sistema externo\n(consumidor de la API)" as SistExt
+cloud "Origen de cobros\n(banco o pasarela\nsimulados, A-14)" as Pasarela
+
+rectangle "CAPA 1 · PRESENTACIÓN" as L1 {
+  component "Interfaz web\n(responsive, autoguardado\nde borradores)" as UI
+  component "API REST\n(autenticada, claves\nde idempotencia)" as API
+}
+
+rectangle "CAPA 2 · APLICACIÓN\n(seguridad y orquestación)" as L2 {
+  component "Control de acceso central\n(sesión, rol, permisos,\ncartera asignada)" as ACC
+  component "Planificador de tareas\n(procesos batch\nidempotentes)" as PLAN
+  component "Conector de cobros\n(adaptador a esquema\nunificado)" as CON
+}
+
+rectangle "CAPA 3 · DOMINIO\n(módulos de negocio)" as L3 {
+  component "Módulo 1\nSeguridad, Roles\ny Auditoría" as M1
+  component "Módulo 2\nClientes y Estructura\nComercial" as M2
+  component "Módulo 3\nSuscripciones,\nPlanes y Tarifas" as M3
+  component "Módulo 4\nFacturación y\nDocumentos Contables" as M4
+  component "Módulo 5\nPagos, Conciliación\ne Incidencias" as M5
+  component "Módulo 6\nOperativa, Aprobaciones\ny Reporting" as M6
+  component "Módulo 7\nAutomatización,\nComunicaciones y Config." as M7
+}
+
+rectangle "CAPA 4 · INFRAESTRUCTURA\nY PERSISTENCIA" as L4 {
+  component "Generador de\ndocumentos\n(PDF y CSV)" as GEN
+  component "Adaptador de mensajería\n(correo electrónico y\nWhatsApp simulado)" as MSG
+  component "Acceso a datos\n(repositorios,\ntransacciones)" as DAO
+  database "Base de datos relacional\n(modelo físico E-R)" as BD
+  folder "Almacén de documentos\n(PDF emitidos, adjuntos,\ncopias de seguridad)" as FS
+}
+
+cloud "Correo electrónico /\nWhatsApp simulado\n(A-12)" as Correo
+
+Usuarios --> UI : HTTPS
+SistExt --> API : HTTPS + clave
+Usuarios ..> Gestoria : descarga el paquete y se lo\nentrega fuera del sistema (A-06)
+Pasarela --> CON : eventos de cobro
+
+UI --> ACC
+API --> ACC
+
+ACC --> M1 : sesión, roles\ny delegaciones
+ACC --> M2 : cartera asignada (AsignacionCliente);\nanonimización de contactos (CU-54)
+ACC --> M3
+ACC --> M4
+ACC --> M5
+ACC --> M6 : alertas al responsable o a la\nbandeja de administración (CU-39)
+ACC --> M7
+PLAN --> M7 : procesos programados (TareaBatch):\nfacturación mensual, recordatorios,\ncopias y limpieza
+CON --> M5 : eventos de cobro
+
+M4 --> GEN : PDF de facturas
+M6 --> GEN : informes CSV/PDF
+M7 --> GEN : paquete de gestoría\n(versionado, CU-45)
+M7 --> MSG : facturas y recordatorios por correo;\nun intento registrado por destinatario
+M7 ..> MSG : aviso por WhatsApp simulado tras un fallo\nde entrega, con número válido y\nconsentimiento registrado
+M1 --> DAO
+M2 --> DAO
+M3 --> DAO
+M4 --> DAO
+M5 --> DAO
+M6 --> DAO
+M7 --> DAO : incluye copias de seguridad\ny estado de entrega de cada factura
+
+DAO --> BD : SQL
+GEN --> FS : guarda ficheros
+MSG --> Correo : SMTP / WhatsApp simulado
+@enduml

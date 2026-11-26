@@ -1,0 +1,58 @@
+@startuml
+title Arquitectura por componentes · InvoiceH (TurbineH)\nMódulo 7: Automatización, Comunicaciones y Configuración Global
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam componentBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam folderBackgroundColor white
+skinparam cloudBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 60
+
+actor "Usuarios\n(Lector, Administrador,\nSuperadministrador)" as Usuarios
+actor "Sistema externo\n(consumidor de la API)" as SistExt
+component "Interfaz web" as UI
+component "API REST" as API
+component "Control de acceso central\n(sesión, rol, permisos,\ncartera de clientes)" as ACC
+component "**Módulo 7 · Automatización, Comunicaciones y Configuración Global**\n--\nConfiguracionEmisor · PeriodoContable · TareaBatch\nPlantillaNotificacion · RegistroEnvio · IntentoEnvio\nCopiaSeguridad · PaqueteExportacionGestoria (versionado)\nCalendarioLaboral" as MN
+component "Acceso a datos\n(repositorios, transacciones)" as DAO
+database "Base de datos relacional\n(modelo físico E-R)" as BD
+component "Planificador de tareas\n(procesos batch idempotentes)" as PLAN
+component "Generador de documentos\n(PDF y CSV)" as GEN
+component "Adaptador de mensajería\n(correo electrónico y\nWhatsApp simulado)" as MSG
+folder "Almacén de documentos" as FS
+cloud "Correo electrónico /\nWhatsApp simulado\n(A-12)" as Correo
+actor "Gestoría" as Gestoria
+component "Módulo 2\nClientes" as M2
+component "Módulo 4\nFacturación" as M4
+component "Módulo 5\nPagos y\nConciliación" as M5
+component "Módulo 1\nSeguridad y\nAuditoría" as M1
+component "Módulo 6\nAprobaciones\ny Reporting" as M6
+
+Usuarios --> UI : HTTPS
+SistExt --> API : HTTPS + clave
+UI --> ACC
+API --> ACC
+ACC --> MN : peticiones autorizadas
+MN --> DAO
+DAO --> BD : SQL
+PLAN --> MN : procesos programados (TareaBatch):\nfacturación mensual, recordatorios,\ncopias y limpieza
+MN --> GEN : paquete de gestoría\n(versionado, CU-45)
+MN --> MSG : facturas y recordatorios\npor correo electrónico
+MN ..> MSG : aviso por WhatsApp simulado tras un fallo\nde entrega, con número válido y\nconsentimiento registrado
+MSG --> Correo : SMTP / WhatsApp simulado
+Usuarios ..> Gestoria : el administrador descarga el paquete\ny se lo entrega fuera del sistema (A-06)
+GEN --> FS : guarda ficheros
+MN --> M4 : envío de facturas, estado de entrega\ny paquete de gestoría
+MN ..> M5 : recordatorios, reintentos y incidencia\nde fallo de entrega (CU-33, CU-24)
+M4 ..> MN : periodo contable y envío\nde la factura (CU-22, CU-23)
+MN --> M2 : contacto receptor del envío (CU-23, CU-33)\ny anonimizaciones a reaplicar tras restaurar (CU-51)
+MN ..> M1 : auditoría de acciones sensibles\n(RegistroAuditoria, RB-28)
+MN ..> M6 : avisos al responsable\n(NotificacionInterna, CU-39)
+
+@enduml

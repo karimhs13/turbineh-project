@@ -1,0 +1,53 @@
+@startuml
+title Arquitectura por componentes · InvoiceH (TurbineH)\nMódulo 4: Facturación y Documentos Contables
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam componentBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam folderBackgroundColor white
+skinparam cloudBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 60
+
+actor "Usuarios\n(Lector, Administrador,\nSuperadministrador)" as Usuarios
+actor "Sistema externo\n(consumidor de la API)" as SistExt
+component "Interfaz web" as UI
+component "API REST" as API
+component "Control de acceso central\n(sesión, rol, permisos,\ncartera de clientes)" as ACC
+component "**Módulo 4 · Facturación y Documentos Contables**\n--\nFactura (con estado de entrega) · LineaFactura\nSerieNumeracion\nFacturaRectificativa · Presupuesto\nConceptoCatalogo · TasaCambioHistorica" as MN
+component "Acceso a datos\n(repositorios, transacciones)" as DAO
+database "Base de datos relacional\n(modelo físico E-R)" as BD
+component "Generador de documentos\n(PDF y CSV)" as GEN
+folder "Almacén de documentos" as FS
+component "Módulo 2\nClientes" as M2
+component "Módulo 3\nSuscripciones\ny Tarifas" as M3
+component "Módulo 5\nPagos y\nConciliación" as M5
+component "Módulo 6\nAprobaciones\ny Reporting" as M6
+component "Módulo 7\nAutomatización\ny Comunicaciones" as M7
+component "Módulo 1\nSeguridad y\nAuditoría" as M1
+
+Usuarios --> UI : HTTPS
+SistExt --> API : HTTPS + clave
+UI --> ACC
+API --> ACC
+ACC --> MN : peticiones autorizadas
+MN --> DAO
+DAO --> BD : SQL
+MN --> GEN : PDF de facturas
+GEN --> FS : guarda ficheros
+M7 --> MN : envío de facturas, estado de entrega\ny paquete de gestoría
+M6 --> MN : comentarios sobre facturas
+M5 --> MN : cobros, incidencias e incobrables\nimputados a una Factura
+MN --> M3 : factura recurrente\nde una Suscripcion
+MN --> M2 : factura y presupuesto\nde un Cliente
+MN ..> M7 : periodo contable y envío\nde la factura (CU-22, CU-23)
+M2 --> MN : adjuntos de una factura
+MN ..> M1 : auditoría de acciones sensibles\n(RegistroAuditoria, RB-28)
+MN ..> M6 : avisos al responsable\n(NotificacionInterna, CU-39)
+
+@enduml

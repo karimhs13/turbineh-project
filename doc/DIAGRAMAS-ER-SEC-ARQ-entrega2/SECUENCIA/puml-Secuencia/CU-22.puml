@@ -1,0 +1,44 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 4 · Facturación y Documentos Contables\nEmitir factura manualmente (CU-22)
+
+actor "Usuario" as U
+participant "Interfaz web" as UI
+participant "Módulo 4\nFacturación" as M4
+participant "Módulo 6\nOperativa" as M6
+participant "Módulo 7\nAutomatización" as M7
+database "Base de datos" as BD
+
+U -> UI : Pide emitir la factura
+UI -> M4 : emitirFactura()
+M4 -> M4 : Valida la factura y prepara\nla vista previa (CU-21)
+M4 -> M7 : ¿El periodo contable está abierto?
+M7 --> M4 : Sí
+M4 -> M4 : ¿Necesita aprobación?\n(importe modificado, descuento\nextraordinario, vencimiento atípico...)
+alt No necesita aprobación
+  M4 --> UI : Pide confirmación (acción irreversible)
+  U -> UI : Confirma la emisión
+  UI -> M4 : confirmarEmision()
+  M4 -> M4 : Asigna el número, genera el PDF\ny calcula el vencimiento
+  M4 -> BD : Guarda la factura como EMITIDA\ncon su fecha de vencimiento
+  M4 -> M7 : Envía la factura al cliente
+  M4 --> UI : Factura emitida
+  UI --> U : Muestra el número y el PDF
+else Necesita aprobación
+  M4 -> BD : Deja la factura PENDIENTE_APROBACION\n(sin consumir número)
+  M4 -> M6 : solicitarAprobacion(factura)
+  M4 --> UI : Factura pendiente de aprobación
+  UI --> U : Avisa de que espera aprobación
+end
+@enduml

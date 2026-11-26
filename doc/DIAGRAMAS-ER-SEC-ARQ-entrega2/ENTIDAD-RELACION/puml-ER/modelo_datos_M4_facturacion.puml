@@ -1,0 +1,159 @@
+@startuml
+hide circle
+hide stereotype
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam entityBackgroundColor white
+skinparam classBackgroundColor white
+skinparam classHeaderBackgroundColor white
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+title InvoiceH · Modelo de datos físico (ER)\nMódulo 4: Facturación y Documentos Contables
+entity "SERIE_NUMERACION" as SERIE_NUMERACION {
+  * id_serie : INTEGER <<PK>>
+  --
+  * anio : SMALLINT
+  * tipo_documento : VARCHAR(30)
+  * prefijo : VARCHAR(10)
+  * ultimo_numero : INTEGER
+}
+entity "TASA_CAMBIO_HISTORICA" as TASA_CAMBIO_HISTORICA {
+  * id_tasa : INTEGER <<PK>>
+  --
+  * divisa_origen : CHAR(3)
+  * divisa_destino : CHAR(3)
+  * tasa_cambio : NUMERIC(18,8)
+  * fecha_registro : DATE
+}
+entity "CONCEPTO_CATALOGO" as CONCEPTO_CATALOGO {
+  * id_concepto : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+    descripcion : VARCHAR(255)
+  * precio_base : NUMERIC(14,2)
+  * activo : BOOLEAN
+}
+entity "PRESUPUESTO" as PRESUPUESTO {
+  * id_presupuesto : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+  * numero_presupuesto : VARCHAR(30) <<UK>>
+  * fecha_creacion : DATE
+  * fecha_validez : DATE
+  * estado : VARCHAR(15)
+  * importe_total : NUMERIC(14,2)
+    evidencia_aceptacion : VARCHAR(300)
+}
+entity "FACTURA" as FACTURA {
+  * id_factura : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+    id_suscripcion : INTEGER <<FK>>
+    id_serie : INTEGER <<FK>>
+    id_presupuesto : INTEGER <<FK,UK>>
+    id_tasa_cambio : INTEGER <<FK>>
+    numero_factura : VARCHAR(30)
+    fecha_emision : DATE
+    fecha_vencimiento : DATE
+  * estado : VARCHAR(22)
+  * estado_entrega : VARCHAR(10)
+  * tipo : VARCHAR(15)
+  * datos_fiscales_emision : TEXT
+    categoria : VARCHAR(100)
+  * divisa : CHAR(3)
+  * importe_total : NUMERIC(14,2)
+    ruta_pdf : VARCHAR(300)
+}
+entity "LINEA_FACTURA" as LINEA_FACTURA {
+  * id_linea : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+    id_presupuesto : INTEGER <<FK>>
+    id_concepto : INTEGER <<FK>>
+  * descripcion : VARCHAR(255)
+  * cantidad : NUMERIC(12,3)
+  * precio_unitario : NUMERIC(14,2)
+    descuento : NUMERIC(5,2)
+  * porcentaje_impuesto : NUMERIC(5,2)
+}
+entity "FACTURA_RECTIFICATIVA" as FACTURA_RECTIFICATIVA {
+  * id_rectificativa : INTEGER <<PK>>
+  --
+  * id_factura : INTEGER <<FK>>
+  * numero_rectificativa : VARCHAR(30) <<UK>>
+  * fecha_emision : DATE
+  * motivo : VARCHAR(255)
+  * importe_rectificacion : NUMERIC(14,2)
+  * tipo_rectificacion : VARCHAR(10)
+}
+entity "CLIENTE (M2)" as CLIENTE {
+  * id_cliente : INTEGER <<PK>>
+}
+entity "COMENTARIO_INTERNO (M6)" as COMENTARIO_INTERNO {
+  * id_comentario : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+}
+entity "CONCILIACION_PAGO (M5)" as CONCILIACION_PAGO {
+  * id_conciliacion : INTEGER <<PK>>
+  --
+  * id_factura : INTEGER <<FK>>
+}
+entity "DOCUMENTO_ADJUNTO (M2)" as DOCUMENTO_ADJUNTO {
+  * id_documento : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+}
+entity "EXPEDIENTE_INCOBRABLE (M5)" as EXPEDIENTE_INCOBRABLE {
+  * id_expediente : INTEGER <<PK>>
+  --
+  * id_factura : INTEGER <<FK>>
+}
+entity "INCIDENCIA_FACTURACION (M5)" as INCIDENCIA_FACTURACION {
+  * id_incidencia : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+}
+entity "REGISTRO_ENVIO (M7)" as REGISTRO_ENVIO {
+  * id_envio : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+}
+entity "SOLICITUD_APROBACION (M6)" as SOLICITUD_APROBACION {
+  * id_solicitud : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+}
+entity "SUSCRIPCION (M3)" as SUSCRIPCION {
+  * id_suscripcion : INTEGER <<PK>>
+}
+FACTURA |o--o{ DOCUMENTO_ADJUNTO : "tiene adjuntos"
+SERIE_NUMERACION |o--o{ FACTURA : "numera"
+TASA_CAMBIO_HISTORICA |o--o{ FACTURA : "fija conversión de"
+CLIENTE ||--o{ FACTURA : "recibe"
+SUSCRIPCION |o--o{ FACTURA : "origina"
+PRESUPUESTO |o--o| FACTURA : "se convierte en"
+CLIENTE ||--o{ PRESUPUESTO : "recibe"
+FACTURA |o--o{ LINEA_FACTURA : "desglosa"
+PRESUPUESTO |o--o{ LINEA_FACTURA : "detalla"
+CONCEPTO_CATALOGO |o--o{ LINEA_FACTURA : "sirve de base a"
+FACTURA ||--o{ FACTURA_RECTIFICATIVA : "es rectificada por"
+FACTURA ||--o{ CONCILIACION_PAGO : "recibe imputaciones"
+FACTURA |o--o{ INCIDENCIA_FACTURACION : "presenta incidencias"
+FACTURA ||--o{ EXPEDIENTE_INCOBRABLE : "tramita impago"
+FACTURA |o--o{ SOLICITUD_APROBACION : "requiere aprobación"
+FACTURA |o--o{ COMENTARIO_INTERNO : "tiene comentarios"
+FACTURA |o--o{ REGISTRO_ENVIO : "se comunica mediante"
+note right of FACTURA
+<b>Facturas históricas (RB-10, NFR-33, NFR-37)</b>
+datos_fiscales_emision, importe_total y ruta_pdf (PDF original) se
+fijan al emitir y no cambian aunque se modifique o anonimice la ficha
+del cliente. La baja del cliente no toca facturas emitidas: las
+pendientes siguen en recobro (CU-17).
+<b>Entrega (regla propuesta):</b> estado_entrega es independiente del cobro.
+ENTREGADA solo si todos los destinatarios la reciben; PARCIAL si falla
+alguno; FALLIDA si no la recibe ninguno (RB-20).
+end note
+@enduml

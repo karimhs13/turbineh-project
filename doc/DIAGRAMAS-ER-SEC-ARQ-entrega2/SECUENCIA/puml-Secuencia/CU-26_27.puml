@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 6 · Operativa Diaria, Aprobaciones y Reporting\nSolicitar y resolver una aprobación (CU-26 y CU-27)
+
+actor "Usuario" as U
+actor "Administrador" as ADM
+participant "Interfaz web" as UI
+participant "Módulo 6\nOperativa" as M6
+participant "Módulo 4\nFacturación" as M4
+database "Base de datos" as BD
+
+U -> UI : Pide una operación que necesita aprobación\n(p. ej. emitir una factura)
+UI -> M6 : solicitarAprobacion(operación)
+M6 -> BD : Guarda la solicitud PENDIENTE\nvinculada a esa operación
+M6 -> ADM : Avisa al aprobador
+ADM -> UI : Abre la solicitud
+UI -> M6 : resolverSolicitud()
+alt Aprueba
+  M6 -> BD : Guarda la decisión (APROBADA)
+  M6 -> U : Avisa de que ya está aprobada
+  M6 -> M4 : Reanuda la operación original
+  M4 --> U : Pide confirmación antes de emitir
+else Rechaza
+  M6 -> BD : Guarda la decisión (RECHAZADA) y el motivo
+  M6 -> U : Devuelve la operación con el motivo
+end
+@enduml

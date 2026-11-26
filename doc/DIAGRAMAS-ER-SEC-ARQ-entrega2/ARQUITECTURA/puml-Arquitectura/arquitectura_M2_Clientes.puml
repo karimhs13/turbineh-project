@@ -1,0 +1,48 @@
+@startuml
+title Arquitectura por componentes · InvoiceH (TurbineH)\nMódulo 2: Clientes y Estructura Comercial
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam componentBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam folderBackgroundColor white
+skinparam cloudBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 60
+
+actor "Usuarios\n(Lector, Administrador,\nSuperadministrador)" as Usuarios
+actor "Sistema externo\n(consumidor de la API)" as SistExt
+component "Interfaz web" as UI
+component "API REST" as API
+component "Control de acceso central\n(sesión, rol, permisos,\ncartera de clientes)" as ACC
+component "**Módulo 2 · Clientes y Estructura Comercial**\n--\nCliente · AsignacionCliente (cartera) · DatosFiscales\nPersonaContacto · ClienteContacto\nSolicitudAnonimizacion · EtiquetaOperativa\nCentroCoste · DocumentoAdjunto" as MN
+component "Acceso a datos\n(repositorios, transacciones)" as DAO
+database "Base de datos relacional\n(modelo físico E-R)" as BD
+component "Módulo 1\nSeguridad y\nAuditoría" as M1
+component "Módulo 3\nSuscripciones\ny Tarifas" as M3
+component "Módulo 4\nFacturación" as M4
+component "Módulo 5\nPagos y\nConciliación" as M5
+component "Módulo 6\nAprobaciones\ny Reporting" as M6
+component "Módulo 7\nAutomatización\ny Comunicaciones" as M7
+
+Usuarios --> UI : HTTPS
+SistExt --> API : HTTPS + clave
+UI --> ACC
+API --> ACC
+ACC --> MN : peticiones autorizadas
+MN --> DAO
+DAO --> BD : SQL
+M4 --> MN : factura y presupuesto\nde un Cliente
+M3 --> MN : suscripción de un Cliente
+M6 --> MN : comentarios sobre un Cliente
+M7 --> MN : contacto receptor del envío (CU-23, CU-33)\ny anonimizaciones a reaplicar tras restaurar (CU-51)
+MN --> M1 : responsable de la cartera\n(AsignacionCliente)
+M5 --> MN : incidencias de un Cliente
+MN --> M4 : adjuntos de una factura
+MN ..> M6 : avisos al responsable\n(NotificacionInterna, CU-39)
+
+@enduml

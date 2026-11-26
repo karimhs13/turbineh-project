@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 2 · Clientes y Estructura Comercial\nRegistrar cliente (CU-05)
+
+actor "Usuario" as U
+participant "Interfaz web" as UI
+participant "Módulo 2\nClientes" as M2
+database "Base de datos" as BD
+
+U -> UI : Rellena los datos del cliente\n(comerciales, fiscales y contactos)
+UI -> M2 : registrarCliente(datos)
+M2 -> M2 : Valida los datos fiscales
+M2 -> BD : Comprueba que no existe\notro cliente igual
+BD --> M2 : No existe
+M2 -> BD : Guarda cliente, datos fiscales y contactos
+M2 -> BD : Asigna el cliente al usuario que lo crea\ny lo deja Pendiente de validación
+M2 --> UI : Cliente creado
+UI --> U : Confirma el alta
+@enduml

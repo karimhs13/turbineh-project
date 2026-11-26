@@ -1,0 +1,585 @@
+@startuml
+hide circle
+hide stereotype
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam entityBackgroundColor white
+skinparam classBackgroundColor white
+skinparam classHeaderBackgroundColor white
+skinparam nodesep 40
+skinparam ranksep 70
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+title InvoiceH · Modelo de datos físico (ER) · Modelo completo: 50 tablas, 7 módulos
+entity "USUARIO" as USUARIO {
+  * id_usuario : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * email : VARCHAR(150) <<UK>>
+  * contrasena_hash : VARCHAR(255)
+  * estado_cuenta : VARCHAR(15)
+    fecha_baja : DATE
+}
+entity "ROL" as ROL {
+  * id_rol : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(50) <<UK>>
+  * nivel_autoridad : SMALLINT
+}
+entity "PERMISO" as PERMISO {
+  * id_permiso : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+    descripcion : VARCHAR(255)
+  * codigo : VARCHAR(50) <<UK>>
+}
+entity "ROL_PERMISO" as ROL_PERMISO {
+  * id_rol : INTEGER <<PK,FK>>
+  * id_permiso : INTEGER <<PK,FK>>
+}
+entity "USUARIO_ROL" as USUARIO_ROL {
+  * id_usuario : INTEGER <<PK,FK>>
+  * id_rol : INTEGER <<PK,FK>>
+}
+entity "SESION" as SESION {
+  * id_sesion : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * fecha_inicio : TIMESTAMPTZ
+  * fecha_expiracion : TIMESTAMPTZ
+  * token : VARCHAR(255) <<UK>>
+  * activa : BOOLEAN
+}
+entity "DELEGACION_TEMPORAL" as DELEGACION_TEMPORAL {
+  * id_delegacion : INTEGER <<PK>>
+  --
+  * id_usuario_cedente : INTEGER <<FK>>
+  * id_usuario_receptor : INTEGER <<FK>>
+  * fecha_inicio : DATE
+  * fecha_fin : DATE
+  * activa : BOOLEAN
+}
+entity "REGISTRO_AUDITORIA" as REGISTRO_AUDITORIA {
+  * id_registro : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * fecha_hora : TIMESTAMPTZ
+  * accion : VARCHAR(100)
+  * entidad_afectada : VARCHAR(100)
+    valor_anterior : TEXT
+    valor_nuevo : TEXT
+    motivo : VARCHAR(255)
+}
+entity "CLIENTE" as CLIENTE {
+  * id_cliente : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(150)
+    sector : VARCHAR(100)
+  * estado : VARCHAR(25)
+  * favorito : BOOLEAN
+}
+entity "ASIGNACION_CLIENTE" as ASIGNACION_CLIENTE {
+  * id_cliente : INTEGER <<PK,FK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * fecha_asignacion : TIMESTAMPTZ
+}
+entity "SOLICITUD_ANONIMIZACION" as SOLICITUD_ANONIMIZACION {
+  * id_solicitud : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+    id_persona_contacto : INTEGER <<FK>>
+    id_usuario_confirma : INTEGER <<FK>>
+  * alcance : VARCHAR(10)
+  * documento_solicitud : VARCHAR(300)
+  * fecha_solicitud : DATE
+    fecha_confirmacion : TIMESTAMPTZ
+    fecha_ejecucion : TIMESTAMPTZ
+  * estado : VARCHAR(12)
+    campos_anonimizados : VARCHAR(255)
+}
+entity "DATOS_FISCALES" as DATOS_FISCALES {
+  * id_cliente : INTEGER <<PK,FK>>
+  --
+  * id_fiscal : VARCHAR(40)
+  * razon_social : VARCHAR(200)
+  * direccion_fiscal : VARCHAR(300)
+  * pais : VARCHAR(60)
+  * divisa : CHAR(3)
+}
+entity "PERSONA_CONTACTO" as PERSONA_CONTACTO {
+  * id_persona_contacto : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * email : VARCHAR(150)
+    telefono : VARCHAR(30)
+  * telefono_valido : BOOLEAN
+  * activo : BOOLEAN
+  * consentimiento : BOOLEAN
+    fecha_anonimizacion : TIMESTAMPTZ
+}
+entity "CLIENTE_CONTACTO" as CLIENTE_CONTACTO {
+  * id_cliente : INTEGER <<PK,FK>>
+  * id_persona_contacto : INTEGER <<PK,FK>>
+  --
+  * rol : VARCHAR(30)
+  * idioma : CHAR(2)
+  * activo : BOOLEAN
+  * consentimiento_whatsapp : BOOLEAN
+    fecha_consentimiento : TIMESTAMPTZ
+}
+entity "ETIQUETA_OPERATIVA" as ETIQUETA_OPERATIVA {
+  * id_etiqueta : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(60) <<UK>>
+    descripcion : VARCHAR(255)
+}
+entity "CLIENTE_ETIQUETA" as CLIENTE_ETIQUETA {
+  * id_cliente : INTEGER <<PK,FK>>
+  * id_etiqueta : INTEGER <<PK,FK>>
+}
+entity "CENTRO_COSTE" as CENTRO_COSTE {
+  * id_centro_coste : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+  * nombre : VARCHAR(100)
+    descripcion : VARCHAR(255)
+}
+entity "DOCUMENTO_ADJUNTO" as DOCUMENTO_ADJUNTO {
+  * id_documento : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+    id_factura : INTEGER <<FK>>
+    id_incidencia : INTEGER <<FK>>
+  * nombre : VARCHAR(150)
+  * tipo_archivo : VARCHAR(50)
+  * ruta_archivo : VARCHAR(300)
+  * fecha_subida : DATE
+}
+entity "PLAN_TARIFARIO" as PLAN_TARIFARIO {
+  * id_plan : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * periodicidad_base : VARCHAR(20)
+  * tarifa_estandar : NUMERIC(12,2)
+  * vigente : BOOLEAN
+}
+entity "TRAMO_ANUAL" as TRAMO_ANUAL {
+  * id_tramo : INTEGER <<PK>>
+  --
+  * id_plan : INTEGER <<FK>>
+  * umbral_minimo : NUMERIC(14,2)
+    umbral_maximo : NUMERIC(14,2)
+  * tarifa_aplicable : NUMERIC(12,2)
+}
+entity "SUSCRIPCION" as SUSCRIPCION {
+  * id_suscripcion : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+  * id_plan : INTEGER <<FK>>
+    id_tramo : INTEGER <<FK>>
+  * fecha_inicio : DATE
+    fecha_fin : DATE
+    fecha_baja_efectiva : DATE
+    motivo_baja : VARCHAR(255)
+  * estado : VARCHAR(15)
+    condiciones_pago : VARCHAR(255)
+    prorrateo_inicial : NUMERIC(12,2)
+    enlace_contrato : VARCHAR(300)
+}
+entity "HISTORICO_TARIFA" as HISTORICO_TARIFA {
+  * id_historico : INTEGER <<PK>>
+  --
+  * id_suscripcion : INTEGER <<FK>>
+  * fecha_inicio_vigencia : DATE
+    fecha_fin_vigencia : DATE
+  * importe_tarifa : NUMERIC(12,2)
+    motivo_cambio : VARCHAR(255)
+}
+entity "PROPUESTA_AJUSTE" as PROPUESTA_AJUSTE {
+  * id_propuesta : INTEGER <<PK>>
+  --
+  * id_suscripcion : INTEGER <<FK>>
+    id_usuario_evaluador : INTEGER <<FK>>
+  * fecha_solicitud : DATE
+  * importe_anterior : NUMERIC(12,2)
+  * importe_propuesto : NUMERIC(12,2)
+    fuente_facturacion : VARCHAR(150)
+    motivo : VARCHAR(255)
+  * estado : VARCHAR(15)
+}
+entity "SERIE_NUMERACION" as SERIE_NUMERACION {
+  * id_serie : INTEGER <<PK>>
+  --
+  * anio : SMALLINT
+  * tipo_documento : VARCHAR(30)
+  * prefijo : VARCHAR(10)
+  * ultimo_numero : INTEGER
+}
+entity "TASA_CAMBIO_HISTORICA" as TASA_CAMBIO_HISTORICA {
+  * id_tasa : INTEGER <<PK>>
+  --
+  * divisa_origen : CHAR(3)
+  * divisa_destino : CHAR(3)
+  * tasa_cambio : NUMERIC(18,8)
+  * fecha_registro : DATE
+}
+entity "CONCEPTO_CATALOGO" as CONCEPTO_CATALOGO {
+  * id_concepto : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+    descripcion : VARCHAR(255)
+  * precio_base : NUMERIC(14,2)
+  * activo : BOOLEAN
+}
+entity "PRESUPUESTO" as PRESUPUESTO {
+  * id_presupuesto : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+  * numero_presupuesto : VARCHAR(30) <<UK>>
+  * fecha_creacion : DATE
+  * fecha_validez : DATE
+  * estado : VARCHAR(15)
+  * importe_total : NUMERIC(14,2)
+    evidencia_aceptacion : VARCHAR(300)
+}
+entity "FACTURA" as FACTURA {
+  * id_factura : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+    id_suscripcion : INTEGER <<FK>>
+    id_serie : INTEGER <<FK>>
+    id_presupuesto : INTEGER <<FK,UK>>
+    id_tasa_cambio : INTEGER <<FK>>
+    numero_factura : VARCHAR(30)
+    fecha_emision : DATE
+    fecha_vencimiento : DATE
+  * estado : VARCHAR(22)
+  * estado_entrega : VARCHAR(10)
+  * tipo : VARCHAR(15)
+  * datos_fiscales_emision : TEXT
+    categoria : VARCHAR(100)
+  * divisa : CHAR(3)
+  * importe_total : NUMERIC(14,2)
+    ruta_pdf : VARCHAR(300)
+}
+entity "LINEA_FACTURA" as LINEA_FACTURA {
+  * id_linea : INTEGER <<PK>>
+  --
+    id_factura : INTEGER <<FK>>
+    id_presupuesto : INTEGER <<FK>>
+    id_concepto : INTEGER <<FK>>
+  * descripcion : VARCHAR(255)
+  * cantidad : NUMERIC(12,3)
+  * precio_unitario : NUMERIC(14,2)
+    descuento : NUMERIC(5,2)
+  * porcentaje_impuesto : NUMERIC(5,2)
+}
+entity "FACTURA_RECTIFICATIVA" as FACTURA_RECTIFICATIVA {
+  * id_rectificativa : INTEGER <<PK>>
+  --
+  * id_factura : INTEGER <<FK>>
+  * numero_rectificativa : VARCHAR(30) <<UK>>
+  * fecha_emision : DATE
+  * motivo : VARCHAR(255)
+  * importe_rectificacion : NUMERIC(14,2)
+  * tipo_rectificacion : VARCHAR(10)
+}
+entity "EVENTO_COBRO" as EVENTO_COBRO {
+  * id_evento : INTEGER <<PK>>
+  --
+  * referencia_transaccion : VARCHAR(100) <<UK>>
+  * fecha_cobro : TIMESTAMPTZ
+  * importe : NUMERIC(14,2)
+  * divisa : CHAR(3)
+  * origen_pago : VARCHAR(50)
+  * estado : VARCHAR(20)
+}
+entity "INCIDENCIA_FACTURACION" as INCIDENCIA_FACTURACION {
+  * id_incidencia : INTEGER <<PK>>
+  --
+  * id_cliente : INTEGER <<FK>>
+    id_factura : INTEGER <<FK>>
+    id_usuario_responsable : INTEGER <<FK>>
+  * tipo : VARCHAR(25)
+  * prioridad : VARCHAR(10)
+  * descripcion : VARCHAR(500)
+    motivo : VARCHAR(255)
+  * fecha_apertura : DATE
+    fecha_revision : DATE
+  * estado : VARCHAR(15)
+    resolucion : VARCHAR(500)
+  * recordatorios_pausados : BOOLEAN
+}
+entity "CONCILIACION_PAGO" as CONCILIACION_PAGO {
+  * id_conciliacion : INTEGER <<PK>>
+  --
+  * id_evento : INTEGER <<FK>>
+  * id_factura : INTEGER <<FK>>
+  * fecha_conciliacion : TIMESTAMPTZ
+  * importe_imputado : NUMERIC(14,2)
+  * tipo_conciliacion : VARCHAR(12)
+  * estado : VARCHAR(15)
+    motivo_reversion : VARCHAR(255)
+}
+entity "DISCREPANCIA_COBRO" as DISCREPANCIA_COBRO {
+  * id_discrepancia : INTEGER <<PK>>
+  --
+  * id_evento : INTEGER <<FK,UK>>
+    id_incidencia : INTEGER <<FK,UK>>
+  * tipo : VARCHAR(25)
+    importe_diferencia : NUMERIC(14,2)
+    descripcion : VARCHAR(255)
+  * fecha_deteccion : TIMESTAMPTZ
+  * resuelta : BOOLEAN
+}
+entity "EXPEDIENTE_INCOBRABLE" as EXPEDIENTE_INCOBRABLE {
+  * id_expediente : INTEGER <<PK>>
+  --
+  * id_factura : INTEGER <<FK>>
+  * fecha_solicitud : DATE
+    fecha_declaracion : DATE
+  * justificacion : VARCHAR(500)
+  * estado : VARCHAR(15)
+    documentacion : VARCHAR(300)
+}
+entity "SOLICITUD_APROBACION" as SOLICITUD_APROBACION {
+  * id_solicitud : INTEGER <<PK>>
+  --
+  * id_usuario_solicitante : INTEGER <<FK>>
+    id_usuario_aprobador : INTEGER <<FK>>
+  * tipo_operacion : VARCHAR(15)
+    id_factura : INTEGER <<FK>>
+    id_propuesta : INTEGER <<FK>>
+    id_expediente : INTEGER <<FK>>
+  * fecha_solicitud : TIMESTAMPTZ
+  * motivo : VARCHAR(500)
+  * estado : VARCHAR(15)
+    comentarios_resolucion : VARCHAR(500)
+    fecha_resolucion : TIMESTAMPTZ
+}
+entity "REGLA_ALERTA_CORPORATIVA" as REGLA_ALERTA_CORPORATIVA {
+  * id_regla : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * nombre : VARCHAR(100)
+    descripcion : VARCHAR(255)
+  * tipo_condicion : VARCHAR(25)
+    umbral : NUMERIC(10,2)
+  * activa : BOOLEAN
+}
+entity "COMENTARIO_INTERNO" as COMENTARIO_INTERNO {
+  * id_comentario : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+    id_cliente : INTEGER <<FK>>
+    id_factura : INTEGER <<FK>>
+    id_incidencia : INTEGER <<FK>>
+  * contenido : VARCHAR(1000)
+  * fecha_creacion : TIMESTAMPTZ
+  * tipo : VARCHAR(15)
+  * restringido : BOOLEAN
+}
+entity "NOTIFICACION_INTERNA" as NOTIFICACION_INTERNA {
+  * id_notificacion : INTEGER <<PK>>
+  --
+    id_usuario : INTEGER <<FK>>
+    id_regla : INTEGER <<FK>>
+    id_comentario : INTEGER <<FK>>
+    id_evento : INTEGER <<FK>>
+    id_incidencia : INTEGER <<FK>>
+  * destinatario_tipo : VARCHAR(15)
+  * titulo : VARCHAR(150)
+  * mensaje : VARCHAR(500)
+  * fecha_creacion : TIMESTAMPTZ
+  * tipo : VARCHAR(15)
+  * prioridad : VARCHAR(10)
+  * canal : VARCHAR(15)
+  * estado : VARCHAR(10)
+}
+entity "OBJETIVO_FINANCIERO" as OBJETIVO_FINANCIERO {
+  * id_objetivo : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * tipo : VARCHAR(15)
+  * periodo : VARCHAR(20)
+  * importe_objetivo : NUMERIC(14,2)
+  * fecha_inicio : DATE
+  * fecha_fin : DATE
+}
+entity "VISTA_GUARDADA_INFORME" as VISTA_GUARDADA_INFORME {
+  * id_vista : INTEGER <<PK>>
+  --
+  * id_usuario : INTEGER <<FK>>
+  * nombre : VARCHAR(100)
+  * filtros : TEXT
+  * fecha_creacion : TIMESTAMPTZ
+  * formato_exportacion : VARCHAR(5)
+}
+entity "CONFIGURACION_EMISOR" as CONFIGURACION_EMISOR {
+  * id_emisor : INTEGER <<PK>>
+  --
+  * nombre_empresa : VARCHAR(150)
+  * identificacion_fiscal : VARCHAR(40)
+  * direccion_fiscal : VARCHAR(300)
+  * divisa_base : CHAR(3)
+  * email_contacto : VARCHAR(150)
+    parametros_globales : TEXT
+}
+entity "PERIODO_CONTABLE" as PERIODO_CONTABLE {
+  * id_periodo : INTEGER <<PK>>
+  --
+  * fecha_inicio : DATE
+  * fecha_fin : DATE
+  * estado : VARCHAR(10)
+    fecha_cierre : TIMESTAMPTZ
+}
+entity "TAREA_BATCH" as TAREA_BATCH {
+  * id_tarea : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * tipo_proceso : VARCHAR(50)
+    fecha_inicio : TIMESTAMPTZ
+    fecha_fin : TIMESTAMPTZ
+  * estado : VARCHAR(15)
+  * numero_reintentos : SMALLINT
+  * clave_idempotencia : VARCHAR(100) <<UK>>
+}
+entity "PLANTILLA_NOTIFICACION" as PLANTILLA_NOTIFICACION {
+  * id_plantilla : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * asunto : VARCHAR(200)
+  * contenido : TEXT
+  * tipo : VARCHAR(15)
+  * activa : BOOLEAN
+}
+entity "REGISTRO_ENVIO" as REGISTRO_ENVIO {
+  * id_envio : INTEGER <<PK>>
+  --
+  * id_plantilla : INTEGER <<FK>>
+    id_tarea : INTEGER <<FK>>
+    id_factura : INTEGER <<FK>>
+    id_persona_contacto : INTEGER <<FK>>
+    nombre_destinatario : VARCHAR(100)
+  * destinatario : VARCHAR(150)
+  * clave_aviso : VARCHAR(120) <<UK>>
+    fecha_envio : TIMESTAMPTZ
+  * canal : VARCHAR(10)
+  * estado : VARCHAR(12)
+  * numero_intentos : SMALLINT
+    resultado_entrega : VARCHAR(255)
+}
+entity "INTENTO_ENVIO" as INTENTO_ENVIO {
+  * id_intento : INTEGER <<PK>>
+  --
+  * id_envio : INTEGER <<FK>>
+  * fecha_intento : TIMESTAMPTZ
+  * tipo_intento : VARCHAR(10)
+  * canal : VARCHAR(10)
+  * destino_usado : VARCHAR(150)
+  * resultado : VARCHAR(12)
+    detalle_proveedor : VARCHAR(255)
+}
+entity "PAQUETE_EXPORTACION_GESTORIA" as PAQUETE_EXPORTACION_GESTORIA {
+  * id_paquete : INTEGER <<PK>>
+  --
+  * id_periodo : INTEGER <<FK>>
+  * version : SMALLINT
+  * fecha_generacion : TIMESTAMPTZ
+  * periodo_inicio : DATE
+  * periodo_fin : DATE
+  * formato : VARCHAR(5)
+    ruta_archivo : VARCHAR(300)
+  * estado : VARCHAR(12)
+}
+entity "COPIA_SEGURIDAD" as COPIA_SEGURIDAD {
+  * id_copia : INTEGER <<PK>>
+  --
+  * id_tarea : INTEGER <<FK>>
+  * fecha_hora : TIMESTAMPTZ
+  * contenido : VARCHAR(10)
+  * estado : VARCHAR(10)
+    ruta_almacen : VARCHAR(300)
+    fecha_restauracion : TIMESTAMPTZ
+}
+entity "CALENDARIO_LABORAL" as CALENDARIO_LABORAL {
+  * id_calendario : INTEGER <<PK>>
+  --
+  * anio : SMALLINT
+  * pais : VARCHAR(60)
+    festivos : TEXT
+    dias_no_laborables : TEXT
+}
+ROL ||--o{ ROL_PERMISO : "contiene"
+PERMISO ||--o{ ROL_PERMISO : "se incluye en"
+USUARIO ||--o{ USUARIO_ROL : "tiene asignado"
+ROL ||--o{ USUARIO_ROL : "se asigna mediante"
+USUARIO ||--o{ SESION : "mantiene"
+USUARIO ||--o{ DELEGACION_TEMPORAL : "cede temporalmente"
+USUARIO ||--o{ DELEGACION_TEMPORAL : "recibe cobertura en"
+USUARIO ||--o{ REGISTRO_AUDITORIA : "registra acción en"
+CLIENTE ||--o| ASIGNACION_CLIENTE : "es gestionado por"
+USUARIO ||--o{ ASIGNACION_CLIENTE : "gestiona cartera"
+CLIENTE ||--o{ SOLICITUD_ANONIMIZACION : "es objeto de"
+PERSONA_CONTACTO |o--o{ SOLICITUD_ANONIMIZACION : "puede ser objeto de"
+USUARIO |o--o{ SOLICITUD_ANONIMIZACION : "confirma"
+CLIENTE ||--|| DATOS_FISCALES : "posee"
+CLIENTE ||--o{ CLIENTE_CONTACTO : "se comunica mediante"
+PERSONA_CONTACTO ||--o{ CLIENTE_CONTACTO : "atiende a"
+CLIENTE ||--o{ CLIENTE_ETIQUETA : "clasificado con"
+ETIQUETA_OPERATIVA ||--o{ CLIENTE_ETIQUETA : "se aplica mediante"
+CLIENTE ||--o{ CENTRO_COSTE : "estructura proyectos en"
+CLIENTE ||--o{ DOCUMENTO_ADJUNTO : "adjunta"
+FACTURA |o--o{ DOCUMENTO_ADJUNTO : "tiene adjuntos"
+INCIDENCIA_FACTURACION |o--o{ DOCUMENTO_ADJUNTO : "tiene adjuntos"
+PLAN_TARIFARIO ||--o{ TRAMO_ANUAL : "estructura escalados en"
+PLAN_TARIFARIO ||--o{ SUSCRIPCION : "define modalidad de"
+TRAMO_ANUAL |o--o{ SUSCRIPCION : "determina tarifa de"
+CLIENTE ||--o{ SUSCRIPCION : "contrata"
+SUSCRIPCION ||--|{ HISTORICO_TARIFA : "conserva evolución en"
+SUSCRIPCION ||--o{ PROPUESTA_AJUSTE : "recibe propuestas en"
+USUARIO |o--o{ PROPUESTA_AJUSTE : "evalúa"
+SERIE_NUMERACION |o--o{ FACTURA : "numera"
+TASA_CAMBIO_HISTORICA |o--o{ FACTURA : "fija conversión de"
+CLIENTE ||--o{ FACTURA : "recibe"
+SUSCRIPCION |o--o{ FACTURA : "origina"
+PRESUPUESTO |o--o| FACTURA : "se convierte en"
+CLIENTE ||--o{ PRESUPUESTO : "recibe"
+FACTURA |o--o{ LINEA_FACTURA : "desglosa"
+PRESUPUESTO |o--o{ LINEA_FACTURA : "detalla"
+CONCEPTO_CATALOGO |o--o{ LINEA_FACTURA : "sirve de base a"
+FACTURA ||--o{ FACTURA_RECTIFICATIVA : "es rectificada por"
+EVENTO_COBRO ||--o{ CONCILIACION_PAGO : "se imputa mediante"
+FACTURA ||--o{ CONCILIACION_PAGO : "recibe imputaciones"
+EVENTO_COBRO ||--o| DISCREPANCIA_COBRO : "genera descuadre en"
+INCIDENCIA_FACTURACION |o--o| DISCREPANCIA_COBRO : "abre seguimiento en"
+CLIENTE ||--o{ INCIDENCIA_FACTURACION : "tiene incidencias"
+FACTURA |o--o{ INCIDENCIA_FACTURACION : "presenta incidencias"
+USUARIO |o--o{ INCIDENCIA_FACTURACION : "es responsable de"
+FACTURA ||--o{ EXPEDIENTE_INCOBRABLE : "tramita impago"
+USUARIO ||--o{ SOLICITUD_APROBACION : "solicita"
+USUARIO |o--o{ SOLICITUD_APROBACION : "aprueba"
+FACTURA |o--o{ SOLICITUD_APROBACION : "requiere aprobación"
+PROPUESTA_AJUSTE |o--o{ SOLICITUD_APROBACION : "requiere aprobación"
+EXPEDIENTE_INCOBRABLE |o--o{ SOLICITUD_APROBACION : "requiere aprobación"
+USUARIO ||--o{ REGLA_ALERTA_CORPORATIVA : "configura"
+USUARIO ||--o{ COMENTARIO_INTERNO : "redacta"
+CLIENTE |o--o{ COMENTARIO_INTERNO : "tiene comentarios"
+FACTURA |o--o{ COMENTARIO_INTERNO : "tiene comentarios"
+INCIDENCIA_FACTURACION |o--o{ COMENTARIO_INTERNO : "tiene comentarios"
+USUARIO |o--o{ NOTIFICACION_INTERNA : "recibe"
+REGLA_ALERTA_CORPORATIVA |o--o{ NOTIFICACION_INTERNA : "dispara"
+COMENTARIO_INTERNO |o--o{ NOTIFICACION_INTERNA : "genera aviso por mención en"
+EVENTO_COBRO |o--o{ NOTIFICACION_INTERNA : "genera alerta de revisión en"
+INCIDENCIA_FACTURACION |o--o{ NOTIFICACION_INTERNA : "avisa de"
+USUARIO ||--o{ VISTA_GUARDADA_INFORME : "guarda"
+PLANTILLA_NOTIFICACION ||--o{ REGISTRO_ENVIO : "se genera a partir de"
+TAREA_BATCH |o--o{ REGISTRO_ENVIO : "desencadena ejecuciones masivas de"
+FACTURA |o--o{ REGISTRO_ENVIO : "se comunica mediante"
+PERSONA_CONTACTO |o--o{ REGISTRO_ENVIO : "recibe"
+REGISTRO_ENVIO ||--o{ INTENTO_ENVIO : "se intenta mediante"
+TAREA_BATCH ||--o{ COPIA_SEGURIDAD : "respalda en"
+PERIODO_CONTABLE ||--o{ PAQUETE_EXPORTACION_GESTORIA : "agrupa datos contables de"
+@enduml

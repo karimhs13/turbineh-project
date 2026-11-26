@@ -1,0 +1,54 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 2 · Clientes y Estructura Comercial\nAnonimizar datos personales (CU-54)
+
+actor "Administrador" as ADM
+participant "Interfaz web" as UI
+participant "Módulo 2\nClientes" as M2
+participant "Módulo 4\nFacturación" as M4
+participant "Módulo 6\nOperativa" as M6
+participant "Módulo 7\nAutomatización" as M7
+participant "Módulo 1\nSeguridad" as M1
+database "Base de datos" as BD
+
+ADM -> UI : Elige anonimizar y adjunta la solicitud documentada
+UI -> M2 : solicitarAnonimizacion(alcance, documento)
+alt Sin solicitud documentada
+  M2 --> UI : No permite continuar
+else Con solicitud documentada
+  M2 -> BD : Guarda la solicitud (PENDIENTE)
+  M2 -> M2 : Delimita el vínculo afectado: los contactos del cliente\n(alcance CLIENTE) o todos los vínculos de la persona (alcance PERSONA)
+  M2 -> M4 : ¿Hay facturas pendientes de cobro?
+  M4 --> M2 : Sí o no
+  opt Alcance PERSONA
+    M2 -> M6 : Avisa a los responsables de las empresas afectadas
+  end
+  M2 --> UI : Muestra qué campos se anonimizan y qué registros se conservan\n(avisa si es el único contacto de facturación de un cliente activo)
+  ADM -> UI : Confirma de forma explícita (acción irreversible)
+  UI -> M2 : confirmarAnonimizacion()
+  M2 -> BD : Solicitud CONFIRMADA (quién y cuándo)
+  loop Para cada contacto afectado
+    alt Solo trabaja para esta empresa (o alcance PERSONA)
+      M2 -> BD : Anonimiza nombre, email y teléfono
+      M2 -> M7 : Anonimiza el destinatario de sus envíos ya registrados\n(se conservan fecha, canal y resultado)
+    else Tiene vínculos con otras empresas
+      M2 -> BD : Desactiva solo este vínculo\n(los demás no se tocan)
+    end
+  end
+  M2 -> M1 : Registra en la auditoría quién, cuándo, la solicitud\ny los campos tratados (sin el valor anterior)
+  M2 -> BD : Solicitud EJECUTADA
+  M2 --> UI : Datos anonimizados; facturas, PDF originales y auditoría intactos
+end
+note over M2, M7 : Al restaurar una copia de seguridad (CU-51) se vuelven a aplicar\nlas anonimizaciones ejecutadas después de la fecha de esa copia.
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 5 · Pagos, Conciliación e Incidencias\nRegistrar cobro recibido (CU-35)
+
+actor "Banco / pasarela\nde cobros" as BAN
+participant "Módulo 5\nPagos" as M5
+participant "Módulo 4\nFacturación" as M4
+participant "Módulo 6\nOperativa" as M6
+participant "Módulo 2\nClientes" as M2
+participant "Módulo 7\nAutomatización" as M7
+database "Base de datos" as BD
+
+BAN -> M5 : Envía un cobro\n(referencia, importe, divisa y fecha)
+M5 -> BD : ¿Esa referencia ya está registrada?
+alt Cobro duplicado
+  BD --> M5 : Sí
+  M5 -> M5 : Ignora el evento
+else Cobro nuevo
+  BD --> M5 : No
+  M5 -> BD : Registra el cobro
+  M5 -> M4 : Busca las facturas que podrían coincidir
+  M4 --> M5 : Facturas candidatas
+  alt Cobro inequívoco, completo y verificado\n(una sola factura coincide en referencia,\nimporte completo, divisa y fecha)
+    M5 -> BD : Concilia el cobro con la factura
+    M5 -> M4 : Marca la factura como pagada
+    M5 -> M7 : Detiene los avisos de esa factura
+  else Varias facturas candidatas\no sin referencia clara
+    M5 -> BD : Deja el movimiento PENDIENTE de conciliación manual\n(CU-36); las facturas conservan su estado
+    M5 -> M6 : Pide una alerta interna con enlace\nal movimiento pendiente (CU-39)
+    M6 -> M2 : Consulta el responsable de cada\ncliente candidato
+    M2 --> M6 : Responsable(s)
+    alt Los candidatos tienen un único responsable
+      M6 -> BD : Crea la alerta en la bandeja de ese responsable
+    else Varias carteras o ningún candidato
+      M6 -> BD : Crea la alerta en la bandeja de administración\n(regla propuesta por el equipo)
+    end
+  else El importe no coincide
+    M5 -> BD : Abre una incidencia por la diferencia\n(la factura NO se marca como pagada)
+  end
+end
+@enduml

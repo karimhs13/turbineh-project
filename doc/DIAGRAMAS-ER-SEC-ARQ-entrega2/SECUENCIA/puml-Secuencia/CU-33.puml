@@ -1,0 +1,54 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title Módulo 7 · Automatización, Comunicaciones y Configuración Global\nEnviar recordatorios de pago (CU-33)
+
+participant "Planificador\nde tareas" as PLAN
+participant "Módulo 7\nAutomatización" as M7
+participant "Módulo 4\nFacturación" as M4
+actor "Proveedor de correo\ny WhatsApp (simulado)" as PROV
+participant "Módulo 5\nPagos" as M5
+participant "Módulo 6\nOperativa" as M6
+database "Base de datos" as BD
+
+PLAN -> M7 : Lanza el proceso diario\nde recordatorios
+M7 -> M4 : Pide las facturas emitidas\ncon cobro pendiente
+M4 --> M7 : Facturas con su fecha de vencimiento
+loop Para cada factura
+  M7 -> M7 : Descarta las pagadas, en disputa o con\nseguimiento pausado (también la pausa\npor un fallo de entrega, CU-24)
+  M7 -> M7 : Compara el vencimiento con hoy\ny decide si toca avisar
+  M7 -> M7 : Si es festivo o fin de semana,\nlo pospone al siguiente día laborable
+  loop Para cada contacto de facturación
+    M7 -> BD : ¿Este aviso ya está registrado\npara ese contacto?
+    BD --> M7 : No
+    M7 -> PROV : Envía el recordatorio por correo electrónico
+    PROV --> M7 : Respuesta del proveedor
+    alt Entregado
+      M7 -> BD : Registra el intento: destinatario,\ncanal y resultado
+    else Rebote o error
+      M7 -> BD : Registra el fallo de ese destinatario
+      M7 -> M5 : Abre o conserva la incidencia\nde fallo de entrega
+      M7 -> BD : Suspende los recordatorios\nde la factura (CU-24)
+      M7 -> M6 : Avisa al responsable del cliente (CU-39)
+      M7 -> M7 : ¿Hay número válido y\nconsentimiento registrado?
+      alt Sí
+        M7 -> PROV : Avisa por WhatsApp simulado
+        PROV --> M7 : Confirmación del aviso
+        M7 -> BD : Registra el aviso (no acredita\nla entrega del documento)
+      else Falta consentimiento o teléfono válido
+        M7 -> M7 : Sin aviso por WhatsApp: el responsable\ncorrige el contacto desde la incidencia
+      end
+    end
+  end
+end
+@enduml

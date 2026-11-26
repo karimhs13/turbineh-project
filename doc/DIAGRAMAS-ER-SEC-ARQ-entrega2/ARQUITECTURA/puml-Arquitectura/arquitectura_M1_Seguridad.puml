@@ -1,0 +1,40 @@
+@startuml
+title Arquitectura por componentes · InvoiceH (TurbineH)\nMódulo 1: Seguridad, Roles y Auditoría
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam componentBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam folderBackgroundColor white
+skinparam cloudBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 60
+
+actor "Usuarios\n(Lector, Administrador,\nSuperadministrador)" as Usuarios
+actor "Sistema externo\n(consumidor de la API)" as SistExt
+component "Interfaz web" as UI
+component "API REST" as API
+component "Control de acceso central\n(sesión, rol, permisos,\ncartera de clientes)" as ACC
+component "**Módulo 1 · Seguridad, Roles y Auditoría**\n--\nUsuario · Rol · Permiso · Sesion\nDelegacionTemporal · RegistroAuditoria" as MN
+component "Acceso a datos\n(repositorios, transacciones)" as DAO
+database "Base de datos relacional\n(modelo físico E-R)" as BD
+component "Módulo 2\nClientes" as M2
+component "Módulo 3\nSuscripciones\ny Tarifas" as M3
+component "Módulo 6\nAprobaciones\ny Reporting" as M6
+
+Usuarios --> UI : HTTPS
+SistExt --> API : HTTPS + clave
+UI --> ACC
+API --> ACC
+ACC --> MN : peticiones autorizadas
+MN --> DAO
+DAO --> BD : SQL
+M6 --> MN : solicitudes, comentarios,\navisos y vistas por Usuario
+M3 --> MN : propuestas de ajuste\nevaluadas por un Usuario
+M2 --> MN : responsable de la cartera\n(AsignacionCliente)
+
+@enduml

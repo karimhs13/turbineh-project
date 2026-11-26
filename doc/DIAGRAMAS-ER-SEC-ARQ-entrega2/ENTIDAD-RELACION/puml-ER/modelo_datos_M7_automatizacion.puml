@@ -1,0 +1,129 @@
+@startuml
+hide circle
+hide stereotype
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam entityBackgroundColor white
+skinparam classBackgroundColor white
+skinparam classHeaderBackgroundColor white
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontSize 12
+
+title InvoiceH · Modelo de datos físico (ER)\nMódulo 7: Automatización, Comunicaciones y Configuración Global
+entity "CONFIGURACION_EMISOR" as CONFIGURACION_EMISOR {
+  * id_emisor : INTEGER <<PK>>
+  --
+  * nombre_empresa : VARCHAR(150)
+  * identificacion_fiscal : VARCHAR(40)
+  * direccion_fiscal : VARCHAR(300)
+  * divisa_base : CHAR(3)
+  * email_contacto : VARCHAR(150)
+    parametros_globales : TEXT
+}
+entity "PERIODO_CONTABLE" as PERIODO_CONTABLE {
+  * id_periodo : INTEGER <<PK>>
+  --
+  * fecha_inicio : DATE
+  * fecha_fin : DATE
+  * estado : VARCHAR(10)
+    fecha_cierre : TIMESTAMPTZ
+}
+entity "TAREA_BATCH" as TAREA_BATCH {
+  * id_tarea : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * tipo_proceso : VARCHAR(50)
+    fecha_inicio : TIMESTAMPTZ
+    fecha_fin : TIMESTAMPTZ
+  * estado : VARCHAR(15)
+  * numero_reintentos : SMALLINT
+  * clave_idempotencia : VARCHAR(100) <<UK>>
+}
+entity "PLANTILLA_NOTIFICACION" as PLANTILLA_NOTIFICACION {
+  * id_plantilla : INTEGER <<PK>>
+  --
+  * nombre : VARCHAR(100)
+  * asunto : VARCHAR(200)
+  * contenido : TEXT
+  * tipo : VARCHAR(15)
+  * activa : BOOLEAN
+}
+entity "REGISTRO_ENVIO" as REGISTRO_ENVIO {
+  * id_envio : INTEGER <<PK>>
+  --
+  * id_plantilla : INTEGER <<FK>>
+    id_tarea : INTEGER <<FK>>
+    id_factura : INTEGER <<FK>>
+    id_persona_contacto : INTEGER <<FK>>
+    nombre_destinatario : VARCHAR(100)
+  * destinatario : VARCHAR(150)
+  * clave_aviso : VARCHAR(120) <<UK>>
+    fecha_envio : TIMESTAMPTZ
+  * canal : VARCHAR(10)
+  * estado : VARCHAR(12)
+  * numero_intentos : SMALLINT
+    resultado_entrega : VARCHAR(255)
+}
+entity "INTENTO_ENVIO" as INTENTO_ENVIO {
+  * id_intento : INTEGER <<PK>>
+  --
+  * id_envio : INTEGER <<FK>>
+  * fecha_intento : TIMESTAMPTZ
+  * tipo_intento : VARCHAR(10)
+  * canal : VARCHAR(10)
+  * destino_usado : VARCHAR(150)
+  * resultado : VARCHAR(12)
+    detalle_proveedor : VARCHAR(255)
+}
+entity "PAQUETE_EXPORTACION_GESTORIA" as PAQUETE_EXPORTACION_GESTORIA {
+  * id_paquete : INTEGER <<PK>>
+  --
+  * id_periodo : INTEGER <<FK>>
+  * version : SMALLINT
+  * fecha_generacion : TIMESTAMPTZ
+  * periodo_inicio : DATE
+  * periodo_fin : DATE
+  * formato : VARCHAR(5)
+    ruta_archivo : VARCHAR(300)
+  * estado : VARCHAR(12)
+}
+entity "COPIA_SEGURIDAD" as COPIA_SEGURIDAD {
+  * id_copia : INTEGER <<PK>>
+  --
+  * id_tarea : INTEGER <<FK>>
+  * fecha_hora : TIMESTAMPTZ
+  * contenido : VARCHAR(10)
+  * estado : VARCHAR(10)
+    ruta_almacen : VARCHAR(300)
+    fecha_restauracion : TIMESTAMPTZ
+}
+entity "CALENDARIO_LABORAL" as CALENDARIO_LABORAL {
+  * id_calendario : INTEGER <<PK>>
+  --
+  * anio : SMALLINT
+  * pais : VARCHAR(60)
+    festivos : TEXT
+    dias_no_laborables : TEXT
+}
+entity "FACTURA (M4)" as FACTURA {
+  * id_factura : INTEGER <<PK>>
+}
+entity "PERSONA_CONTACTO (M2)" as PERSONA_CONTACTO {
+  * id_persona_contacto : INTEGER <<PK>>
+}
+PLANTILLA_NOTIFICACION ||--o{ REGISTRO_ENVIO : "se genera a partir de"
+TAREA_BATCH |o--o{ REGISTRO_ENVIO : "desencadena ejecuciones masivas de"
+FACTURA |o--o{ REGISTRO_ENVIO : "se comunica mediante"
+PERSONA_CONTACTO |o--o{ REGISTRO_ENVIO : "recibe"
+REGISTRO_ENVIO ||--o{ INTENTO_ENVIO : "se intenta mediante"
+TAREA_BATCH ||--o{ COPIA_SEGURIDAD : "respalda en"
+PERIODO_CONTABLE ||--o{ PAQUETE_EXPORTACION_GESTORIA : "agrupa datos contables de"
+note right of REGISTRO_ENVIO
+<b>Varios destinatarios</b>
+Un registro por factura y destinatario; el resultado de cada intento
+vive en INTENTO_ENVIO. FACTURA.estado_entrega se calcula con el
+resultado de todos los destinatarios (ENTREGADA, PARCIAL o FALLIDA).
+El aviso por WhatsApp no cuenta como entrega del PDF.
+end note
+@enduml

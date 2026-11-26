@@ -1,0 +1,116 @@
+@startuml
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceDividerBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ParticipantPadding 20
+skinparam maxMessageSize 220
+hide footbox
+autonumber
+title InvoiceH · Ciclo completo de facturación y cobro
+
+actor "Usuario" as U
+participant "Interfaz web" as UI
+participant "Módulo 2\nClientes" as M2
+participant "Módulo 3\nSuscripciones" as M3
+participant "Módulo 4\nFacturación" as M4
+participant "Módulo 6\nOperativa" as M6
+participant "Módulo 7\nAutomatización" as M7
+actor "Proveedor de correo\ny WhatsApp (simulado)" as PROV
+participant "Módulo 5\nPagos" as M5
+actor "Banco / pasarela\nde cobros" as BAN
+
+== 1. Alta del cliente (CU-05) ==
+U -> UI : Registra un cliente nuevo
+UI -> M2 : registrarCliente()
+M2 -> M2 : Lo asigna al usuario que lo crea\ny lo deja Pendiente de validación
+M2 --> UI : Cliente creado
+
+== 2. Suscripción (CU-14) ==
+U -> UI : Contrata un plan para el cliente
+UI -> M3 : gestionarSuscripcion()
+M3 -> M2 : Comprueba que el cliente es válido
+M3 --> UI : Suscripción activa
+
+== 3. Facturación mensual automática (CU-25) ==
+M7 -> M4 : Cada mes lanza la facturación\ngenerarFacturasRecurrentes()
+M4 -> M3 : Pide las suscripciones activas\n(sin baja efectiva)
+M3 --> M4 : Suscripciones a facturar
+loop Para cada suscripción activa
+  M4 -> M4 : Crea la factura y la valida
+  alt Factura válida
+    M4 -> M4 : La emite sin intervención manual\n(número, PDF y vencimiento)
+    M4 -> M7 : Pide enviar la factura al cliente
+  else Hay un problema (p. ej. sin contacto)
+    M4 -> M7 : Registra la excepción y avisa\nal responsable del cliente
+  end
+end
+M4 -> M7 : Registra el resultado del proceso
+
+== 4. Emisión manual y envío del PDF (CU-22 y CU-23) ==
+U -> UI : Pide emitir una factura
+UI -> M4 : emitirFactura()
+M4 -> M4 : Valida y prepara la vista previa
+alt Necesita aprobación (importe modificado,\ndescuento, vencimiento atípico...)
+  M4 -> M6 : solicitarAprobacion(factura)\n(la factura queda sin número)
+  M6 --> M4 : Aprobada por otro usuario
+end
+M4 --> UI : Pide confirmación (acción irreversible)
+U -> UI : Confirma
+UI -> M4 : confirmarEmision()
+M4 -> M4 : Numera la factura, genera el PDF\ny calcula el vencimiento
+M4 -> M7 : enviarFactura()
+loop Para cada contacto de facturación\n(p. ej. Ana y Luis)
+  M7 -> PROV : Envía el PDF por correo electrónico
+  PROV --> M7 : Respuesta del proveedor
+  alt Entregado (p. ej. Ana)
+    M7 -> M7 : Registra el intento: destinatario,\ncanal y resultado
+  else Rebote (p. ej. Luis)
+    M7 -> M7 : Registra el fallo de ese destinatario
+    M7 -> M5 : Abre o conserva la incidencia\nde fallo de entrega (CU-24)
+    M7 -> M7 : Suspende los recordatorios\nde la factura (CU-24)
+    M7 -> M6 : Avisa al responsable del cliente (CU-39)
+    alt Hay número válido y consentimiento registrado
+      M7 -> PROV : Avisa por WhatsApp simulado
+      PROV --> M7 : Confirmación del aviso\n(no acredita la entrega del PDF)
+      M7 -> M7 : Registra el aviso; el PDF de Luis\nsigue sin entregarse
+    else Falta consentimiento o teléfono válido
+      M7 -> M7 : Sin aviso por WhatsApp: el responsable\ncorrige el contacto desde la incidencia
+    end
+  end
+end
+M7 -> M4 : Actualiza el estado de entrega de la factura\n(Ana entregada y Luis rebotado: PARCIAL)
+note over M7, M4 : Regla propuesta por el equipo: ENTREGADA solo si todos los destinatarios reciben el PDF;\nPARCIAL si falla alguno; FALLIDA si no lo recibe ninguno. El cobro y el vencimiento no cambian.
+opt Un usuario corrige el contacto y reenvía (CU-24 y CU-23)
+  U -> UI : Reenvía la factura al contacto que falló (Luis)
+  UI -> M7 : reintentarEnvio(Luis)
+  M7 -> PROV : Envía el mismo PDF, sin duplicar\nel documento ni su número
+  PROV --> M7 : Respuesta del proveedor
+  M7 -> M7 : Registra un nuevo intento solo para Luis\n(el resultado de Ana no cambia)
+  M7 -> M4 : Recalcula el estado de entrega\n(Ana y Luis entregados: ENTREGADA)
+  M7 -> M5 : Cierra la incidencia y reanuda\nlos recordatorios (CU-24)
+end
+
+== 5. Cobro (CU-35) ==
+BAN -> M5 : Envía un cobro
+M5 -> M4 : Busca las facturas que podrían coincidir
+alt Cobro inequívoco, completo y verificado\n(una sola factura coincide)
+  M5 -> M4 : Concilia el cobro y marca la factura como pagada
+  M5 -> M7 : Detiene los avisos de esa factura
+else Varias facturas candidatas o sin referencia clara
+  M5 -> M5 : Deja el movimiento pendiente de conciliación manual\n(CU-36); las facturas conservan su estado
+  M5 -> M6 : Pide una alerta interna con enlace al movimiento
+  M6 -> M2 : Consulta el responsable de cada cliente candidato
+  alt Los candidatos tienen un único responsable
+    M6 -> M6 : Alerta en la bandeja de ese responsable
+  else Varias carteras o ningún candidato
+    M6 -> M6 : Alerta en la bandeja de administración\n(regla propuesta por el equipo)
+  end
+else El importe no coincide
+  M5 -> M5 : Abre una incidencia por la diferencia
+end
+@enduml
