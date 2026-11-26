@@ -19,8 +19,8 @@
 | Tareas | Sprint | Desarrollo |
 |--------|--------|------------|
 | Revisión entrega 1 | 1 y 3 |  |
-| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. Todos los miembros del equipo consiguieron hacer su parte exitosamente, siendo Pablo Julián Campoy Fernández y Carolina Andújar Navarro quienes terminaron de unificarlos. |
-| Diagrama de clases refinado | 2 | Inicialmente, esta tarea estaba pensada para que trabajase en ella todo el equipo, sin embargo, varios miembros carecían de disponibilidad durante la duración del segundo sprint, concretando entre todos que lo mejor sería dividir el trabajo y que aquellos que estuviesen disponibles, trabajasen el diagrama de clases, mientras que el resto trabajarían el resto de diagramas durante el siguiente sprint. Los responsables de esta tarea acabaron siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco. Ellos dos consiguieron partiendo del diagrama de dominio adquirido crear el diagrama de clases completo con  |
+| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. Todos los miembros del equipo consiguieron hacer su parte exitosamente, siendo Pablo Julián Campoy Fernández y Carolina Andújar Navarro quienes terminaron de unificarlos en un diagrama con 45 clases, 1 clase abstracta y 61 relaciones. |
+| Diagrama de clases refinado | 2 | Inicialmente, esta tarea estaba pensada para que trabajase en ella todo el equipo, sin embargo, varios miembros carecían de disponibilidad durante la duración del segundo sprint, concretando entre todos que lo mejor sería dividir el trabajo y que aquellos que estuviesen disponibles, trabajasen el diagrama de clases, mientras que el resto trabajarían el resto de diagramas durante el siguiente sprint. Los responsables de esta tarea acabaron siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco. Ellos dos consiguieron partiendo del diagrama de dominio adquirido crear el diagrama de clases completo con 44 clases, 1 clase abstracta, 28 enumeraciones y 53 relaciones. |
 | Diagrama de arquitectura/componentes | 3 |  |
 | Diagrama de secuencia | 3 |  |
 | Diagrama de entidad/relación | 3 |  |
@@ -47,14 +47,12 @@ También comenzaron con el con los contenidos a entregar.
 | Realización del informe Scrum | Joaquín Morillo Zamorano | El responsable se encargó de documentar todo lo sucedido durante el sprint. |
 
 - **Tareas completadas:**
-####Terminar apartado revisión entrega 1
 
 | Tarea | Resultado |
 |-------|-----------|
-| Revisión entrega 1 | El equipo decidió que......... |
+| Revisión entrega 1 | El equipo hizo un repaso inicial, no encontró nada notable y decidió retomarlo durante otro sprint con feedback del cliente.  |
 
 - **Reuniones realizadas:**
-#Revisar miembros que asistieron a cada reunión
 
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
@@ -62,10 +60,10 @@ También comenzaron con el con los contenidos a entregar.
 | 05/11/2026 | 8:45 am | 1h 45min | Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo continuó haciendo sus diagramas de dominio y se creó el tablero kanban en trello para que el trabajo estuviese más organizado. |
 
 - **Problemas encontrados:**
+Falta de un punto de partida definido para la entrega.
 
-
-- **Soluciones aplicadas:** 
-
+- **Soluciones aplicadas:**
+Estudio de requerimientos del contenido a entregar para una organización más precisa.
 
 #### Estado del tablero en el Sprint Planning 
 
@@ -105,10 +103,13 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
 | 12/11/2026 | 8:45 am | 1h 45min | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona | El equipo habló de los diagramas de dominio individuales encontrados, así como de problemas de disponibilidad durante el período de duración de dicho sprint. |
 
 - **Problemas encontrados:**
-Problemas de disponibilidad de varios miembros del equipo durante la duración del sprint.
+-> Problemas de disponibilidad de varios miembros del equipo durante la duración del sprint.\
+-> Complicaciones a la hora de decidir el tipo de algunas clases del diagrama de clases (interfaz o clase)
+-> Dificultad de decisión de tipo de relaciones (1 a 1, 1 a muchos...)
 
 - **Soluciones aplicadas:**
-El resto de miembros se encargarían de finalizar el diagrama de clases para que en el siguiente sprint, los miembros que no hubiesen estado disponibles, se pudieran centrar en realizar los diagramas restantes.
+-> El resto de miembros se encargarían de finalizar el diagrama de clases para que en el siguiente sprint, los miembros que no hubiesen estado disponibles, se pudieran centrar en realizar los diagramas restantes.\
+-> Se optó por declarar como clase abstracta las clases ambiguas para mayor facilidad de modificación posterior en caso de encontrarlas insatisfactorias.
  
 #### Estado del tablero en el Sprint Planning 
 
@@ -145,7 +146,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 | Diagrama de arquitectura/componentes |  |
 | Diagrama de secuencia |  |
 | Diagrama de entidad/relación |  |
-| Realización del informe Scrum |  |
+| Realización del informe Scrum | El informe recaba todo lo sucedido durante la entrega: el modo de trabajo del grupo, los problemas y soluciones hallados, las reuniones realizadas y el estado del tablero kanban. |
 | Revisión entrega 1 |  |
 
 - **Reuniones realizadas:**
@@ -173,8 +174,10 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
  
 | Sprint | Problema o riesgo | Estado |
 |--------|-------------------|--------|
-| 1 |  |  |
-| 2 |  |  |
+| 1 | Desconocimiento de un punto de partida adecuado. | Solucionado: Se consiguió encontrar una estructura para hacer la entrega de manera eficiente. |
+| 2 | Falta de disponibilidad algunos miembros del equipo para trabajar. | Solucionado: Los miembros disponibles trabajarían en el diagrama de clases y el de dominio dejando el resto al resto de miembros en el siguiente sprint. |
+| 2 | Ambigüedad de tipos de clases. | Solucionado: Clases declaradas como abstractas para mayor facilidad de modificación y reubicación. |
+| 2 | Dificultad de decisión de tipos de relaciones. | Solucionado: Revisión amplia de la documentación presente de requisitos y casos de uso para salir de dudas. |
 | 3 |  |  |
  
 ## 5. Valoración final 
