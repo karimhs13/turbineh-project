@@ -35,6 +35,7 @@
 - **Fecha de finalización:** 11/11/2026
 
 - **Objetivo del Sprint:**  Organización del trabajo de la entrega y revisión de la entrega anterior.
+- 
 El equipo se centró en primera instancia en organizar cómo se desarrollaría el trabajo durante la entrega, así como revisar los contenidos de la entrega anterior con el feedback recibido.
 También comenzaron con el con los contenidos a entregar.
 
@@ -60,10 +61,12 @@ También comenzaron con el con los contenidos a entregar.
 | 05/11/2026 | 8:45 am | 1h 45min | Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | El equipo continuó haciendo sus diagramas de dominio y se creó el tablero kanban en trello para que el trabajo estuviese más organizado. |
 
 - **Problemas encontrados:**
-Falta de un punto de partida definido para la entrega.
+
+-> Falta de un punto de partida definido para la entrega.
 
 - **Soluciones aplicadas:**
-Estudio de requerimientos del contenido a entregar para una organización más precisa.
+
+-> Estudio de requerimientos del contenido a entregar para una organización más precisa.
 
 #### Estado del tablero en el Sprint Planning 
 
@@ -103,11 +106,13 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
 | 12/11/2026 | 8:45 am | 1h 45min | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona | El equipo habló de los diagramas de dominio individuales encontrados, así como de problemas de disponibilidad durante el período de duración de dicho sprint. |
 
 - **Problemas encontrados:**
+
 -> Problemas de disponibilidad de varios miembros del equipo durante la duración del sprint.\
 -> Complicaciones a la hora de decidir el tipo de algunas clases del diagrama de clases (interfaz o clase)
 -> Dificultad de decisión de tipo de relaciones (1 a 1, 1 a muchos...)
 
 - **Soluciones aplicadas:**
+
 -> El resto de miembros se encargarían de finalizar el diagrama de clases para que en el siguiente sprint, los miembros que no hubiesen estado disponibles, se pudieran centrar en realizar los diagramas restantes.\
 -> Se optó por declarar como clase abstracta las clases ambiguas para mayor facilidad de modificación posterior en caso de encontrarlas insatisfactorias.
  
