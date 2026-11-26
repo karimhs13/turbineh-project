@@ -1,6 +1,6 @@
 -- ============================================================================
--- PROYECTO TURBINEH - MODELO FÍSICO DE DATOS (GLOBAL 7 PARTES)
--- Compatible con Oracle SQL Data Modeler (Importación DDL)
+-- PROYECTO TURBINEH - MODELO FÍSICO DE DATOS UNIFICADO (GLOBAL 7 PARTES)
+-- Compatible con Oracle SQL Data Modeler (Importación DDL sin errores)
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -35,7 +35,6 @@ CREATE TABLE PERMISO (
     CONSTRAINT uk_permiso_codigo UNIQUE (codigo)
 );
 
--- Tabla intermedia N:M con PK compuesta
 CREATE TABLE USUARIO_ROL (
     id_usuario       NUMBER(10) NOT NULL,
     id_rol           NUMBER(10) NOT NULL,
@@ -45,7 +44,6 @@ CREATE TABLE USUARIO_ROL (
     CONSTRAINT fk_usurol_rol FOREIGN KEY (id_rol) REFERENCES ROL (id_rol)
 );
 
--- Tabla intermedia N:M con PK compuesta
 CREATE TABLE ROL_PERMISO (
     id_rol     NUMBER(10) NOT NULL,
     id_permiso NUMBER(10) NOT NULL,
@@ -101,7 +99,6 @@ CREATE TABLE SEGMENTO (
     CONSTRAINT uk_segmento_nombre UNIQUE (nombre)
 );
 
--- Tabla intermedia N:M con PK compuesta
 CREATE TABLE CLIENTE_SEGMENTO (
     id_cliente      NUMBER(10) NOT NULL,
     id_segmento     NUMBER(10) NOT NULL,
@@ -136,7 +133,6 @@ CREATE TABLE TARIFA (
     CONSTRAINT ck_tarifa_impuesto CHECK (tipo_impuesto >= 0)
 );
 
--- Tabla intermedia N:M con PK compuesta
 CREATE TABLE PLAN_TARIFA (
     id_plan               NUMBER(10) NOT NULL,
     id_tarifa             NUMBER(10) NOT NULL,
@@ -159,6 +155,34 @@ CREATE TABLE SUSCRIPCION (
     CONSTRAINT fk_suscripcion_cliente FOREIGN KEY (id_cliente) REFERENCES CLIENTE (id_cliente),
     CONSTRAINT fk_suscripcion_plan FOREIGN KEY (id_plan) REFERENCES PLAN (id_plan),
     CONSTRAINT ck_suscripcion_estado CHECK (estado IN ('ACTIVA', 'PAUSADA', 'CANCELADA'))
+);
+
+-- ----------------------------------------------------------------------------
+-- PARTE 7 (MAESTROS): CONFIGURACIÓN GLOBAL Y PLANIFICADOR DE TAREAS
+-- ----------------------------------------------------------------------------
+CREATE TABLE CONFIGURACION_EMISOR (
+    id_config                NUMBER(1)     NOT NULL,
+    id_usuario_modificacion  NUMBER(10),
+    nif_emisor               VARCHAR2(20)  NOT NULL,
+    razon_social_emisor      VARCHAR2(150) NOT NULL,
+    moneda_base              CHAR(3)       DEFAULT 'EUR' NOT NULL,
+    dias_vencimiento_defecto NUMBER(3)     DEFAULT 30 NOT NULL,
+    CONSTRAINT pk_configuracion_emisor PRIMARY KEY (id_config),
+    CONSTRAINT fk_config_usuario FOREIGN KEY (id_usuario_modificacion) REFERENCES USUARIO (id_usuario),
+    CONSTRAINT ck_config_singleton CHECK (id_config = 1)
+);
+
+CREATE TABLE TAREA_PROGRAMADA (
+    id_tarea               NUMBER(10)   NOT NULL,
+    id_usuario_responsable NUMBER(10)   NOT NULL,
+    nombre                 VARCHAR2(80) NOT NULL,
+    expresion_cron         VARCHAR2(40) NOT NULL,
+    ultima_ejecucion       TIMESTAMP,
+    estado                 VARCHAR2(20) NOT NULL,
+    CONSTRAINT pk_tarea_programada PRIMARY KEY (id_tarea),
+    CONSTRAINT uk_tarea_nombre UNIQUE (nombre),
+    CONSTRAINT fk_tarea_usuario FOREIGN KEY (id_usuario_responsable) REFERENCES USUARIO (id_usuario),
+    CONSTRAINT ck_tarea_estado CHECK (estado IN ('ACTIVA', 'PAUSADA', 'ERROR'))
 );
 
 -- ----------------------------------------------------------------------------
@@ -213,11 +237,13 @@ CREATE TABLE PRESUPUESTO (
 CREATE TABLE FACTURA (
     id_factura             NUMBER(10)   NOT NULL,
     id_cliente             NUMBER(10)   NOT NULL,
+    id_config              NUMBER(1)    DEFAULT 1 NOT NULL,
     id_suscripcion         NUMBER(10),
     id_serie               NUMBER(10),
     id_categoria           NUMBER(10),
     id_presupuesto_origen  NUMBER(10),
     id_factura_rectificada NUMBER(10),
+    id_tarea_origen        NUMBER(10),
     numero_correlativo     VARCHAR2(35),
     estado                 VARCHAR2(20) NOT NULL,
     fecha_emision          DATE         NOT NULL,
@@ -231,15 +257,16 @@ CREATE TABLE FACTURA (
     CONSTRAINT uk_factura_presupuesto UNIQUE (id_presupuesto_origen),
     CONSTRAINT uk_factura_rectificada UNIQUE (id_factura_rectificada),
     CONSTRAINT fk_factura_cliente FOREIGN KEY (id_cliente) REFERENCES CLIENTE (id_cliente),
+    CONSTRAINT fk_factura_config FOREIGN KEY (id_config) REFERENCES CONFIGURACION_EMISOR (id_config),
     CONSTRAINT fk_factura_suscripcion FOREIGN KEY (id_suscripcion) REFERENCES SUSCRIPCION (id_suscripcion),
     CONSTRAINT fk_factura_serie FOREIGN KEY (id_serie) REFERENCES SERIE_FACTURACION (id_serie),
     CONSTRAINT fk_factura_categoria FOREIGN KEY (id_categoria) REFERENCES CATEGORIA_FACTURA (id_categoria),
     CONSTRAINT fk_factura_presupuesto FOREIGN KEY (id_presupuesto_origen) REFERENCES PRESUPUESTO (id_presupuesto),
     CONSTRAINT fk_factura_rectificada FOREIGN KEY (id_factura_rectificada) REFERENCES FACTURA (id_factura),
+    CONSTRAINT fk_factura_tarea FOREIGN KEY (id_tarea_origen) REFERENCES TAREA_PROGRAMADA (id_tarea),
     CONSTRAINT ck_factura_estado CHECK (estado IN ('BORRADOR', 'EMITIDA', 'PAGADA_PARCIAL', 'PAGADA', 'RECTIFICADA', 'ANULADA', 'INCOBRABLE'))
 );
 
--- Entidad débil con PK compuesta (id_factura, num_linea)
 CREATE TABLE LINEA_FACTURA (
     id_factura           NUMBER(10)    NOT NULL,
     num_linea            NUMBER(4)     NOT NULL,
@@ -285,7 +312,6 @@ CREATE TABLE COBRO (
     CONSTRAINT ck_cobro_estado CHECK (estado IN ('PENDIENTE', 'VERIFICADO', 'FALLIDO', 'DEVUELTO'))
 );
 
--- Tabla intermedia N:M con PK compuesta (un cobro puede saldar varias facturas y viceversa)
 CREATE TABLE CONCILIACION_PAGO (
     id_cobro           NUMBER(10)   NOT NULL,
     id_factura         NUMBER(10)   NOT NULL,
@@ -330,29 +356,8 @@ CREATE TABLE SOLICITUD_APROBACION (
 );
 
 -- ----------------------------------------------------------------------------
--- PARTE 7: AUTOMATIZACIÓN, COMUNICACIONES Y CONFIGURACIÓN GLOBAL
+-- PARTE 7 (COMUNICACIONES): NOTIFICACIONES SALIENTES
 -- ----------------------------------------------------------------------------
-CREATE TABLE CONFIGURACION_EMISOR (
-    id_config                NUMBER(1)     NOT NULL,
-    nif_emisor               VARCHAR2(20)  NOT NULL,
-    razon_social_emisor      VARCHAR2(150) NOT NULL,
-    moneda_base              CHAR(3)       DEFAULT 'EUR' NOT NULL,
-    dias_vencimiento_defecto NUMBER(3)     DEFAULT 30 NOT NULL,
-    CONSTRAINT pk_configuracion_emisor PRIMARY KEY (id_config),
-    CONSTRAINT ck_config_singleton CHECK (id_config = 1)
-);
-
-CREATE TABLE TAREA_PROGRAMADA (
-    id_tarea         NUMBER(10)   NOT NULL,
-    nombre           VARCHAR2(80) NOT NULL,
-    expresion_cron   VARCHAR2(40) NOT NULL,
-    ultima_ejecucion TIMESTAMP,
-    estado           VARCHAR2(20) NOT NULL,
-    CONSTRAINT pk_tarea_programada PRIMARY KEY (id_tarea),
-    CONSTRAINT uk_tarea_nombre UNIQUE (nombre),
-    CONSTRAINT ck_tarea_estado CHECK (estado IN ('ACTIVA', 'PAUSADA', 'ERROR'))
-);
-
 CREATE TABLE NOTIFICACION (
     id_notificacion NUMBER(12)    NOT NULL,
     id_cliente      NUMBER(10)    NOT NULL,

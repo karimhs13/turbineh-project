@@ -1,75 +1,9 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
 <DomainFile class="oracle.dbtools.crest.model.design.DomainFileWrapper" fileName="01_modelo_fisico_datamodeler_Domains">
 <domains>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_5_2_0" id="05EBE0D1-B968-5E4C-E53C-4ED2579E8756">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_1_0_0" id="10112EEA-7D8D-57C8-E789-81B7E83A92DF">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>5</dataTypePrecision>
-<dataTypeScale>2</dataTypeScale>
-<dataTypeSize>0</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT019</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_250" id="13662C8A-D188-BE30-07D4-98CE55C4B4D6">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>250</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_30" id="15C6CC62-5ADA-70C8-F2D6-59A186C4687D">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>30</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_10_0_0" id="222EAABD-1469-CFCD-A8B4-2B69BA7DFEB4">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>10</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>0</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT019</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="CHAR_0_0_2" id="2788BB32-A7F9-B247-7BD7-4B6103864B71">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>2</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT025</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_10_3_0" id="341C685D-ABB9-0EF7-C0E5-E6ACC067F82C">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>10</dataTypePrecision>
-<dataTypeScale>3</dataTypeScale>
-<dataTypeSize>0</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT019</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_1_0_0" id="3E12BA71-DA9F-6FD4-FC72-0C2C4F4DAC52">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>1</dataTypePrecision>
@@ -78,20 +12,31 @@
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT019</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_4_0_0" id="431A908C-3D0D-D3E6-F5F0-DA2662C70FB5">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="CHAR_0_0_3" id="10975424-965A-7DAB-77C8-D96107F7D1C5">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>4</dataTypePrecision>
+<dataTypePrecision>0</dataTypePrecision>
 <dataTypeScale>0</dataTypeScale>
+<dataTypeSize>3</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT025</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_5_2_0" id="12AC29AF-2F90-7BC7-75AF-0CF949CAC115">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
 <dataTypeSize>0</dataTypeSize>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT019</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_25" id="4437B688-1E42-6EBD-25B2-FADC281FA743">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_25" id="1B25635C-2721-860B-BA06-6FCC1349325C">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
@@ -100,97 +45,9 @@
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT024</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_200" id="45593D31-D0E0-EBA9-AC7C-FD97EC22A387">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_255" id="1B93750D-E81E-C124-C9F7-87F8CDF65166">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>200</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_150" id="45BC73B8-BBDA-4492-4758-F247E8C7D165">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>150</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_40" id="4BAC7C99-9BD4-1D29-46C7-341BA3756D40">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>40</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_35" id="4BB06FD8-90C7-CD12-91CF-3A4A7B7F6E89">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>35</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_50" id="5D87F157-F3C4-622F-AC5D-2ED07443F303">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>50</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_20" id="6489B641-F34B-8C01-D69D-E954A6FA2DA9">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>20</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_80" id="958EFB5D-0604-2DB6-F7AE-3778BE16C370">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>80</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="CHAR_0_0_64" id="95F4AA8F-5B85-FBDF-EA17-5B2134E2327C">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>64</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT025</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_255" id="9796AD29-F4B6-4F2C-EB69-5C8D647BBE5D">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
@@ -199,39 +56,20 @@
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT024</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_12_2_0" id="98A1D9B3-6A3C-74D5-8611-318B768A9F92">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_12_0_0" id="1FC2C8B8-60F0-3C3E-63C1-5058A82F21C0">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>12</dataTypePrecision>
-<dataTypeScale>2</dataTypeScale>
+<dataTypeScale>0</dataTypeScale>
 <dataTypeSize>0</dataTypeSize>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT019</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_15" id="9E2BDFE4-B915-E71B-8E71-7DDD5523A1AE">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_15_0_0" id="2A64ED8F-A233-E759-5D2F-8F17C88ADFCB">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>0</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>15</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="Date_0_0_0" id="A0FF1E63-1157-2244-2948-A579AC476A9E">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT007</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_15_0_0" id="A30BB755-5E72-60B0-2E4A-DEE37A563B72">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>15</dataTypePrecision>
@@ -240,51 +78,75 @@
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT019</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="Timestamp_6_0_0" id="A64891FB-49B3-2FDA-644E-1BC51ADD5D7B">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="CHAR_0_0_2" id="305E5618-0CE9-1940-F3CC-949018F5F5BB">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>6</dataTypePrecision>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT015</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_100" id="ABD0B419-D9F8-777C-E0C5-4B2293187FC8">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
 <dataTypeScale>0</dataTypeScale>
-<dataTypeSize>100</dataTypeSize>
+<dataTypeSize>2</dataTypeSize>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT024</logicalDatatype>
+<logicalDatatype>LOGDT025</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_300" id="C33FCBE9-53DB-9A3A-659A-27C30CB74322">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_150" id="506E7AB4-07B7-AC0E-45B9-42760A19B21E">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
 <dataTypeScale>0</dataTypeScale>
-<dataTypeSize>300</dataTypeSize>
+<dataTypeSize>150</dataTypeSize>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT024</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_120" id="C62B37F2-5AB5-4432-E6D1-4EA0A21AD7D8">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_35" id="50D52541-5BAD-D4C7-41A2-8C6C85E450C7">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
 <dataTypeScale>0</dataTypeScale>
-<dataTypeSize>120</dataTypeSize>
+<dataTypeSize>35</dataTypeSize>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT024</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_60" id="C92E53F3-4274-F38E-DF23-01B7C59E5305">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_50" id="52DAEC34-9EB6-A219-BCF2-CDB45E77F42F">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>50</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_200" id="59B8A372-0349-4B16-84B5-6267FD18EDA4">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>200</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_4_0_0" id="5CB690C1-4900-30B9-C97F-767CB42C0BF8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_60" id="6BD7CE24-F1FA-E9E2-72B6-7E2258525080">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
@@ -293,17 +155,155 @@
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT024</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="CLOB_0_0_0" id="CC7BF555-C3B8-53B0-A66C-686E99D35C0E">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="Timestamp_6_0_0" id="6C3786BB-71AA-EFFC-47D2-4B1387EF8B5E">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>6</dataTypePrecision>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT015</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_40" id="73C8AF15-E22E-F83B-967F-1D91FEC6AADE">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>40</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="CLOB_0_0_0" id="742977C5-5A09-D5BE-59D5-330D17ED6D52">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT028</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_3_0_0" id="D0FE4CAD-5A40-E58D-6D0C-8EC7D4249B8E">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_10_0_0" id="7F7B55AE-B810-38DC-8A97-F8D308658B8E">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="Date_0_0_0" id="A238B24F-44B9-D7E9-8E7C-76B41E0403E1">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT007</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_30" id="AB91A8D5-39E1-A008-8D87-31E22452997D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>30</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_20" id="B0E93881-1692-DF8C-7740-957FF514FBD0">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>20</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_300" id="B67E3EA6-FCE9-DD5A-7600-5C6C64FC936E">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>300</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_15" id="BF06484D-5981-7D8C-26B5-93D13C106642">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>15</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_100" id="BF73A306-A62F-8E04-30F7-2601CEE65AE0">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>100</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_10_3_0" id="CD26868A-7369-20BD-C114-4209EFB29C49">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>3</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_12_2_0" id="D8EDE2AF-BE1E-35E5-DDD1-24181DE383C7">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_80" id="E395BA82-B454-B8A6-D5B5-5F27BF9C05FB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>80</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="CHAR_0_0_64" id="EBDF9482-16F0-F95F-624A-C9AAE2FD67DD">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>64</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT025</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_3_0_0" id="F2988148-5C7D-9388-6922-714C04B93D21">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>3</dataTypePrecision>
@@ -312,27 +312,27 @@
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
 <logicalDatatype>LOGDT019</logicalDatatype>
 </Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_12_0_0" id="D710D1F2-4689-6AE1-F765-886AB9B9B120">
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_120" id="F8139F3A-90A5-1361-CA51-76FEDA55762F">
 <createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
-<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
-<avTSortOrder>0</avTSortOrder>
-<dataTypePrecision>12</dataTypePrecision>
-<dataTypeScale>0</dataTypeScale>
-<dataTypeSize>0</dataTypeSize>
-<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT019</logicalDatatype>
-</Domain>
-<Domain class="oracle.dbtools.crest.model.design.Domain" name="CHAR_0_0_3" id="E2EC2C1B-6420-7B10-E92D-A1FB28E032F2">
-<createdBy>marco</createdBy>
-<createdTime>2026-11-25 10:55:16 UTC</createdTime>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
 <ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
 <avTSortOrder>0</avTSortOrder>
 <dataTypePrecision>0</dataTypePrecision>
 <dataTypeScale>0</dataTypeScale>
-<dataTypeSize>3</dataTypeSize>
+<dataTypeSize>120</dataTypeSize>
 <fileName>01_modelo_fisico_datamodeler_Domains</fileName>
-<logicalDatatype>LOGDT025</logicalDatatype>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_250" id="F82C0709-5C43-F706-8ECB-08248E5AB553">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>250</dataTypeSize>
+<fileName>01_modelo_fisico_datamodeler_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
 </Domain>
 </domains>
 </DomainFile>

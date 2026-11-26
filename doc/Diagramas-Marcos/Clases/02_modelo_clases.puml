@@ -136,10 +136,9 @@ package "P3. Suscripciones y Tarifas" {
 }
 
 ' ==========================================================
-' PARTE 4: FACTURACIÓN Y DOCUMENTOS CONTABLES (TU PARTE)
+' PARTE 4: FACTURACIÓN Y DOCUMENTOS CONTABLES
 ' ==========================================================
 package "P4. Facturación y Documentos Contables" {
-  ' --- Patrón State (Inmutabilidad Legal RB-14 / RB-15) ---
   interface IEstadoFactura <<interface>> {
     + editarLinea(f : Factura, l : LineaFactura) : void
     + emitir(f : Factura, serie : SerieFacturacion) : void
@@ -175,7 +174,6 @@ package "P4. Facturación y Documentos Contables" {
     + anular(f : Factura) : void
   }
 
-  ' --- Patrón Builder ---
   class FacturaBuilder {
     - factura : Factura
     + reset() : void
@@ -185,7 +183,6 @@ package "P4. Facturación y Documentos Contables" {
     + build() : Factura
   }
 
-  ' --- Patrón Template Method (Generación Documento Legal) ---
   abstract class GeneradorDocumentoLegal {
     + generar(f : Factura) : DocumentoLegalPDF
     # validarDatosFiscales(f : Factura) : void
@@ -197,7 +194,6 @@ package "P4. Facturación y Documentos Contables" {
     # renderizarContenido(f : Factura) : byte[]
   }
 
-  ' --- Patrón Proxy (Acceso controlado e inmutable al PDF) ---
   interface IDocumentoLegal <<interface>> {
     + descargarContenido(u : Usuario) : byte[]
     + verificarIntegridad() : boolean
@@ -220,7 +216,6 @@ package "P4. Facturación y Documentos Contables" {
     + verificarIntegridad() : boolean
   }
 
-  ' --- Entidades Núcleo de Facturación ---
   class Factura {
     - idFactura : Long
     - numeroCorrelativo : String
@@ -229,11 +224,14 @@ package "P4. Facturación y Documentos Contables" {
     - baseImponible : BigDecimal
     - totalImpuestos : BigDecimal
     - importeTotal : BigDecimal
+    - divisa : String
     - estadoActual : IEstadoFactura
     + setEstado(e : IEstadoFactura) : void
+    + setNumeroCorrelativo(num : String) : void
     + agregarLinea(l : LineaFactura) : void
     + emitir(serie : SerieFacturacion) : void
     + generarRectificativa(motivo : String) : Factura
+    + anular() : void
     + calcularTotales() : void
   }
 
@@ -277,7 +275,6 @@ package "P4. Facturación y Documentos Contables" {
     - nombre : String
   }
 
-  ' --- Patrón Facade para el resto de módulos ---
   class FacturacionFacade {
     + crearYEmitirDesdeSuscripcion(s : Suscripcion) : Factura
     + emitirRectificativa(idFactura : Long, motivo : String) : Factura
@@ -322,6 +319,7 @@ package "P5. Pagos y Conciliación" {
 
   class PasarelaStripeAdapter {
     - clienteStripeSdk : Object
+    + webhookPagoRecibido(payload : String, firma : String) : void
     + procesarCargo(cliente : Cliente, importe : BigDecimal) : ResultadoTransaccion
     + verificarWebhook(payload : String, firma : String) : boolean
   }
@@ -458,5 +456,11 @@ package "P7. Automatización y Configuración" {
   MotorNotificaciones --> NotificadorFactory
   GestorEventosDominio o--> "*" IObservadorEvento : <<Observer>>
   TareaProgramada ..> FacturacionFacade
+
+  ' Asociaciones de trazabilidad con P1 (Usuario) y P4 (Factura)
+  Factura "*" --> "1" ConfiguracionEmisor
+  Factura "*" --> "0..1" TareaProgramada
+  ConfiguracionEmisor "*" --> "0..1" Usuario : actualizada por >
+  TareaProgramada "*" --> "1" Usuario : gestionada por >
 }
 @enduml
