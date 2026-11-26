@@ -1,0 +1,68 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="CONFIGURACION_EMISOR" directorySegmentName="seg_0" id="0CE5AAF9-1C1F-0347-4278-52BA8BCE0A51">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="razon_social_emisor" id="038D093B-41C5-6D02-0F5B-B7ACE7DEF141">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="dias_vencimiento_defecto" id="31787F36-63B5-0DEF-A94A-597FBF6C7F50">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<defaultValue>30</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="nif_emisor" id="8FD567D5-309A-7B88-7683-3529B2E0E279">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_config" id="DD83347D-67A4-D377-8C20-EEB88E201A3A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="moneda_base" id="E7671FB1-0B8E-2444-DB6B-AF3BD9EDDF67">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<defaultValue>&apos;EUR&apos;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="id_usuario_modificacion" id="F43EE734-46F9-918E-3F81-FBF7045A0223">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_config_usuario" id="5BEDDE40-9401-7DF9-DB21-EA5466A78B7F">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="pk_configuracion_emisor" id="2924B923-CE9B-2878-A9BD-8237BAD55F62">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="ck_config_singleton" id="5FEA4F84-27BF-6561-27D2-138FC37E1F2F">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+</tableCheckConstraints>
+</TableProxyOraclev20c>

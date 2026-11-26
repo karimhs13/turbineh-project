@@ -1,0 +1,136 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B4A240F4-1E35-7369-A6C8-03F51FA46E20" name="TAREA_PROGRAMADA">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>E00C1F82-2FE6-2C55-2E8C-40ABA74E5480</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_tarea" id="85F0E735-4AEC-EC7D-B71F-49BAB73BA5A3">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>1EFD2E3E-0B55-3BC2-EEFF-E053E599879E</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="id_usuario_responsable" id="C1C0E6A2-D88F-59DC-7491-3E437AABD48D">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>E4B434D1-4F80-A8A9-5F2A-839BB9B77C33</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="78C114FD-90FF-A481-536D-E388AF3AC72A" referredColumn="8B071355-C09A-751E-8127-BF3F216C525E"/>
+</associations>
+</Column>
+<Column name="nombre" id="D4A7AC6D-23BC-DFD5-EF3C-8DCB0A897E28">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>00AA91C9-A2C5-1D6B-381F-BC72CC3CF4E6</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E395BA82-B454-B8A6-D5B5-5F27BF9C05FB</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="expresion_cron" id="D86D0ECE-F756-D605-9621-94EB78AA7213">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>51B76575-F6BD-11A6-933C-4E2A96817996</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>73C8AF15-E22E-F83B-967F-1D91FEC6AADE</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ultima_ejecucion" id="084EF18C-28F9-86C7-9C6F-337C24A721CA">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>F34CC52D-EC31-FECD-FE69-BAC76EA49F9B</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<domain>6C3786BB-71AA-EFFC-47D2-4B1387EF8B5E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="C9AB2FC5-389F-ECAB-170D-463FA3A7E361">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>1995EBC2-0DD3-1A69-A11E-C53D63866BA1</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B0E93881-1692-DF8C-7740-957FF514FBD0</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="3DF2461C-A138-205A-C126-9B42B4C86C09" name="pk_tarea_programada">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>41AFCB5A-88F1-04AD-8B67-A1DA0366EB75</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="85F0E735-4AEC-EC7D-B71F-49BAB73BA5A3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="85EC8709-B575-D07A-C7E7-79BA949CE9FF" name="uk_tarea_nombre">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>50921286-EA45-8B87-0F6F-A6819F9272AE</importedID>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D4A7AC6D-23BC-DFD5-EF3C-8DCB0A897E28"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="AD617DE2-3B56-9EED-2430-2CDEA974AF70" name="fk_tarea_usuario">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C1C0E6A2-D88F-59DC-7491-3E437AABD48D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="ck_tarea_estado" directorySegmentName="seg_0" id="EA97AF36-0FD8-47A6-3413-DE2470E40622">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>6BE84A72-AA73-E6EB-5E37-96E7AF34FB22</importedID>
+<rule><![CDATA[estado IN ('ACTIVA', 'PAUSADA', 'ERROR')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

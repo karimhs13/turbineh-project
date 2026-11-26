@@ -1,0 +1,126 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0F5EB96E-D3F3-F7B2-FA00-ABEB8545FA1C" name="CONCILIACION_PAGO">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>F27A0983-C3DB-BBC0-9BA0-DBA47F0ADA95</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_cobro" id="1E3F1895-9CF7-C573-D99C-6F05264F8AF2">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>C6D95D8A-7819-0238-234A-77FB115565FC</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A0A9630A-5F40-5700-0CF1-A6B0AD505CA7" referredColumn="2959E80F-06AC-5621-B7B0-46A3F88DF3E6"/>
+</associations>
+</Column>
+<Column name="id_factura" id="320B7A6C-9820-1A8F-387D-230691780641">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>6B26DE49-AD4A-CB58-48EE-7C56A90A4E83</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="E5EEFE4E-35E1-9928-4A32-03A120F203B4" referredColumn="A94B6CFD-82C7-1453-45B2-D8D15965D86A"/>
+</associations>
+</Column>
+<Column name="importe_conciliado" id="5A313C82-3984-DF43-8A9F-D0022A5487D5">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>218296E6-1548-FF85-AED1-BB98596A6AB6</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D8EDE2AF-BE1E-35E5-DDD1-24181DE383C7</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_conciliacion" id="B1D75AD6-882D-4DC0-D5AE-D5CCE4D632B6">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>F1468F24-B9DF-5BFF-7114-578C84F7B33B</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<domain>6C3786BB-71AA-EFFC-47D2-4B1387EF8B5E</domain>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_conciliacion" id="ABEB61FF-D869-9F4E-E36C-E9A9EA9DA83F">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>85638EDD-1529-66F0-D7C8-9AE019E972DA</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B0E93881-1692-DF8C-7740-957FF514FBD0</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="1FAAB64A-7403-47A5-137D-7302DDEFCF3F" name="pk_conciliacion_pago">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>6E336517-1FEF-E231-DB0D-342F5335CF86</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1E3F1895-9CF7-C573-D99C-6F05264F8AF2"/>
+<colUsage columnID="320B7A6C-9820-1A8F-387D-230691780641"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="838A33DA-2BD9-566C-6E24-22762ECC1796" name="fk_concil_cobro">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1E3F1895-9CF7-C573-D99C-6F05264F8AF2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C88AD5A8-EABC-2881-D680-39736203AB65" name="fk_concil_factura">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="320B7A6C-9820-1A8F-387D-230691780641"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="ck_concil_importe" directorySegmentName="seg_0" id="F22BF00A-B82C-DC8E-81D3-0085E62CEBC4">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>4A7AA429-FD73-56CE-A3CE-5DFB6BBF7759</importedID>
+<rule><![CDATA[importe_conciliado > 0]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

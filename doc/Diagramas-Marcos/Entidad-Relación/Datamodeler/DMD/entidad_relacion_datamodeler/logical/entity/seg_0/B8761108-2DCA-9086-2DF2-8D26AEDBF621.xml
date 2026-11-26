@@ -1,0 +1,91 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="B8761108-2DCA-9086-2DF2-8D26AEDBF621" name="PLAN TARIFA">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>4F507A5E-D789-800F-8E83-9850927DA4CB</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id plan" id="58916760-506C-7AC3-27CA-8AF9FA22EDB2">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>0D9BFD8F-EF8D-F0EA-A797-33F67D994FAB</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<referedAttribute>770065A2-8E87-6415-059F-D2B2C45BF2BE</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id tarifa" id="6CA8A53B-D66D-055F-C18A-C43E64F9D8F0">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>6F45038A-044B-5F5B-DD00-8D88859D32E1</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<referedAttribute>6C0BAE5E-57C8-EE8A-F079-CBF0383BF040</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha inicio vigencia" id="033E6682-CD93-94A0-E790-B0E7F8F8F99B">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>39FA4AD5-E39C-936A-F35A-919F4B3A72F5</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>A238B24F-44B9-D7E9-8E7C-76B41E0403E1</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fecha fin vigencia" id="985AE4BC-EC52-5F11-B310-AA3D6AE8C0E8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>FEF51132-04FD-DFEE-F652-D820568FC6F2</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>A238B24F-44B9-D7E9-8E7C-76B41E0403E1</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="407E7EA4-A9BF-CE07-E98C-5BCD47851C3B" name="pk plan tarifa">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>3B572148-3B3F-FA15-20F3-C6039F290D42</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>58916760-506C-7AC3-27CA-8AF9FA22EDB2</attributeRef>
+<attributeRef>6CA8A53B-D66D-055F-C18A-C43E64F9D8F0</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

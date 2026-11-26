@@ -1,0 +1,53 @@
+@startuml D02_acceso_usuarios
+title M1 · Acceso y usuarios
+left to right direction
+skinparam actorStyle awesome
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam dpi 110
+skinparam roundCorner 14
+skinparam ranksep 28
+skinparam nodesep 18
+skinparam ArrowColor #2B5C8A
+skinparam ArrowFontColor #1F3B57
+skinparam ArrowFontSize 11
+skinparam ActorBorderColor #2B5C8A
+skinparam ActorFontColor #1F3B57
+skinparam UsecaseBackgroundColor #DCEBFA
+skinparam UsecaseBorderColor #2B5C8A
+skinparam UsecaseFontColor #1F3B57
+skinparam UsecaseFontSize 12
+skinparam RectangleBackgroundColor #F7FAFD
+skinparam RectangleBorderColor #2B5C8A
+skinparam RectangleFontColor #1F3B57
+skinparam NoteBackgroundColor #FFF8DC
+skinparam NoteBorderColor #C9A227
+skinparam NoteFontColor #1F3B57
+skinparam LegendBackgroundColor #FFF8DC
+skinparam LegendBorderColor #C9A227
+skinparam LegendFontColor #1F3B57
+skinparam TitleFontColor #1F3B57
+skinparam TitleFontSize 18
+actor "Personal operativo\n(Lector)" as Lector #9FD8CB
+actor "Administrador" as Admin #F4A6A6
+actor "Servicio de\nmensajería" as Msg #FFE9A8
+Lector <|-- Admin
+rectangle "Acceso y usuarios" {
+  usecase "CU-01\nIniciar sesión" as CU01
+  usecase "CU-02\nRecuperar contraseña" as CU02
+  usecase "CU-03\nGestionar usuarios\ninternos" as CU03
+  usecase "CU-04\nAsignar y delegar\nclientes" as CU04
+}
+Lector --> CU01
+Lector --> CU02
+Admin --> CU03
+Admin --> CU04
+CU02 --> Msg
+legend bottom
+  <b>Notación</b>: línea continua = asociación; discontinua = «include» / «extend».
+  CU-xx = identificador en casos-uso-especificacion.md
+  Herencia de actores (RB-01): Superadministrador ⊃ Administrador ⊃ Personal
+  operativo (Lector). Un caso asociado a un rol lo puede ejecutar también el rol
+  que hereda de él.
+endlegend
+@enduml

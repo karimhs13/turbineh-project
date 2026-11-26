@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="B97040ED-BAFD-CE71-5895-89E9F48C4E22" containerWithKeyObject="655BD2F4-48F6-5824-4EFF-A83B8806A717" localFKIndex="061F988C-7F5D-2D7D-8FBC-39CEF9431937" name="fk_cliseg_segmento">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>5DE83F63-9300-849E-23EE-A4A112EE7383</importedID>
+<referredTableLongName>SEGMENTO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>4CE55EB9-0EE1-E2ED-6A34-804E8156391A</referredTableID>
+<keyObject>B291BF17-D718-3F60-89AD-07CC39F7EB89</keyObject>
+<referredKeyID>B291BF17-D718-3F60-89AD-07CC39F7EB89</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_segmento</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

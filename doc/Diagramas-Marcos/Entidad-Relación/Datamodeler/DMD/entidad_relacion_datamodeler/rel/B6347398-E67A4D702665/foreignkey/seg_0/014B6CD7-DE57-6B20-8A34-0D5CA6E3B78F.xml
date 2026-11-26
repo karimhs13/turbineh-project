@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="014B6CD7-DE57-6B20-8A34-0D5CA6E3B78F" containerWithKeyObject="85A0AAC5-225A-1988-32D0-FB589873D249" localFKIndex="C8E72BC8-B061-0B80-2E17-98E0B0D23BEB" name="fk_usurol_rol">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>88D39B8A-7B60-F4EC-4B1B-7651128AD73B</importedID>
+<referredTableLongName>ROL</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>A123A86D-71D0-7253-A490-37F3DFAD682E</referredTableID>
+<keyObject>825D1C75-06AA-6506-3B6C-64E7F32BF966</keyObject>
+<referredKeyID>825D1C75-06AA-6506-3B6C-64E7F32BF966</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_rol</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

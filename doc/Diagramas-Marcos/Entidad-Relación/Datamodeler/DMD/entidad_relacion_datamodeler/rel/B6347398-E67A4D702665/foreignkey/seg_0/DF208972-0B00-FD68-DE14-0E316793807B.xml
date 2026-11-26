@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DF208972-0B00-FD68-DE14-0E316793807B" containerWithKeyObject="2AFE0D0F-D4A7-1977-0647-6BB789F59D2D" localFKIndex="7EF2506C-CAFC-694E-306B-4D002175A19E" name="fk_auditoria_usuario">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>2AF5DFAD-CF1C-E1A7-6057-7B86F3055E0B</importedID>
+<referredTableLongName>USUARIO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>E52879DD-468A-B3F0-4B2D-4AA7F4054B2B</referredTableID>
+<keyObject>728FCAD6-2A41-D181-F5B3-C8DE433AAB1E</keyObject>
+<referredKeyID>728FCAD6-2A41-D181-F5B3-C8DE433AAB1E</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_usuario</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>
