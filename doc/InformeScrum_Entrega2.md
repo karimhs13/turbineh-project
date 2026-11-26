@@ -175,7 +175,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
  
 #### Estado del tablero en la Sprint Retrospective 
  
-
+![Tablero Sprint 3 Retrospective](Tableros_Entrega2/SprintRetrospectiveE2S3.png)
  
 ## 4. Problemas y riesgos 
  
