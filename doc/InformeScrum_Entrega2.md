@@ -35,7 +35,7 @@
 - **Fecha de finalización:** 11/11/2026
 
 - **Objetivo del Sprint:**  Organización del trabajo de la entrega y revisión de la entrega anterior.
-- 
+
 El equipo se centró en primera instancia en organizar cómo se desarrollaría el trabajo durante la entrega, así como revisar los contenidos de la entrega anterior con el feedback recibido.
 También comenzaron con el con los contenidos a entregar.
 
@@ -83,6 +83,7 @@ También comenzaron con el con los contenidos a entregar.
 - **Fecha de finalización:** 20/11/2026
 
 - **Objetivo del Sprint:** Realización del diagrama de clases.
+
 Debido a falta de disponibilidad de parte del equipo, se decidió que durante este sprint se centraran en trabajar aquellos que tuvieran mayor disponibilidad en unificar las partes del diagrama de dominio ya realizadas, y que a partir del diagrama completo, crearan el diagrama de clases para que durante el siguiente sprint, el resto del equipo trabajase los otros 3 diagramas a realizar. 
 
 - **Tareas planificadas:**
@@ -131,6 +132,7 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
 - **Fecha de finalización:** 27/11/2026
 
 - **Objetivo del Sprint:**  Finalizar la entrega
+
 Terminar todos los diagramas restantes, así como volver a revisar la entrega anterior y finalizar el Informe Scrum.
 Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint anterior se ocuparon de finalizar las tareas restantes.
 
