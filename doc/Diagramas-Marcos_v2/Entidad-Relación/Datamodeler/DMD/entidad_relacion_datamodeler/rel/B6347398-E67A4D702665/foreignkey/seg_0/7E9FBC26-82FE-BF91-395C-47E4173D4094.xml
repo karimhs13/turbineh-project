@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="7E9FBC26-82FE-BF91-395C-47E4173D4094" containerWithKeyObject="4DD79326-D14A-CD09-0F77-701A3DD09DE3" localFKIndex="2F15FBF6-5DFC-D853-0D7E-C15178CE5AEB" name="fk_incidencia_cobro">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>FCD60FDA-9F52-5D20-7B1D-B85291DDE891</importedID>
+<referredTableLongName>COBRO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>A2695338-29A0-AFAA-4942-95CEEAA1B4CE</referredTableID>
+<keyObject>84E61AB9-6B6F-CF10-83EC-6ABDE1736AE9</keyObject>
+<referredKeyID>84E61AB9-6B6F-CF10-83EC-6ABDE1736AE9</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>id_cobro</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

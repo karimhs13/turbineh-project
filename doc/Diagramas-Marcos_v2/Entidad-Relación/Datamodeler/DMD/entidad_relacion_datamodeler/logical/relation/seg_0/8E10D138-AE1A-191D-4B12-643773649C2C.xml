@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_tarea_usuario" directorySegmentName="seg_0" id="8E10D138-AE1A-191D-4B12-643773649C2C">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>78C114FD-90FF-A481-536D-E388AF3AC72A</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<sourcePk>02EAD0DB-3BC5-74AB-0C03-E9695B1D1573</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>F3EA6289-38D2-53F4-30FF-324F369F4C99</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>FE1D1E81-C9C5-1237-F874-41D657BCB3D8</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
