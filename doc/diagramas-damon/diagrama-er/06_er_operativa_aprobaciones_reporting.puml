@@ -1,0 +1,206 @@
+@startuml 06_er_operativa_aprobaciones_reporting
+title Módulo 6 (E-R Físico): Operativa Diaria, Aprobaciones y Reporting — TurbineH
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam packageStyle rectangle
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam nodesep 50
+skinparam ranksep 50
+skinparam linetype polyline
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  HeaderBackgroundColor #E2E8F0
+  FontColor #0F172A
+  AttributeFontColor #1E293B
+}
+
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #CA8A04
+  FontSize 11
+}
+
+package "M6: Operativa Diaria, Aprobaciones y Reporting" as M6 {
+
+  entity solicitudes_aprobacion {
+    * id : UUID <<PK>>
+    --
+    * solicitante_usuario_id : UUID <<FK>>
+    * aprobador_asignado_id : UUID <<FK>>
+    factura_id : UUID <<FK>>
+    * tipo_operacion : VARCHAR(35)
+    * entidad_objetivo_tipo : VARCHAR(40)
+    * entidad_objetivo_id : UUID
+    importe_afectado : NUMERIC(14,2)
+    * estado : VARCHAR(20) <<IDX>>
+    * motivo_solicitud : TEXT
+    valor_previo_json : JSONB
+    valor_posterior_json : JSONB
+    comentario_resolucion : TEXT
+    * fecha_solicitud_utc : TIMESTAMPTZ
+    fecha_resolucion_utc : TIMESTAMPTZ
+  }
+
+  entity reasignaciones_aprobacion {
+    * id : UUID <<PK>>
+    --
+    * solicitud_aprobacion_id : UUID <<FK>>
+    * reasignado_por_usuario_id : UUID <<FK>>
+    * aprobador_anterior_id : UUID <<FK>>
+    * aprobador_nuevo_id : UUID <<FK>>
+    * fecha_reasignacion_utc : TIMESTAMPTZ
+    * motivo : TEXT
+    * es_suplencia_temporal : BOOLEAN
+  }
+
+  entity notificaciones_internas {
+    * id : UUID <<PK>>
+    --
+    usuario_destinatario_id : UUID <<FK>>
+    solicitud_aprobacion_id : UUID <<FK>>
+    * tipo_evento : VARCHAR(40)
+    * naturaleza : VARCHAR(15)
+    * prioridad : VARCHAR(15)
+    * estado : VARCHAR(20) <<IDX>>
+    * titulo : VARCHAR(180)
+    mensaje_motivo : TEXT
+    enlace_recurso : VARCHAR(255)
+    * bandeja_administracion : BOOLEAN
+    * fecha_creacion_utc : TIMESTAMPTZ
+    fecha_resolucion_utc : TIMESTAMPTZ
+  }
+
+  entity comentarios_internos {
+    * id : UUID <<PK>>
+    --
+    * autor_usuario_id : UUID <<FK>>
+    cliente_id : UUID <<FK>>
+    factura_id : UUID <<FK>>
+    incidencia_id : UUID <<FK>>
+    * contenido : TEXT
+    * restringido_admin : BOOLEAN
+    * fecha_creacion_utc : TIMESTAMPTZ
+  }
+
+  entity comentario_menciones {
+    * comentario_id : UUID <<PK,FK>>
+    * usuario_mencionado_id : UUID <<PK,FK>>
+    --
+    notificacion_id : UUID <<FK>>
+  }
+
+  entity documentos_adjuntos {
+    * id : UUID <<PK>>
+    --
+    * subido_por_usuario_id : UUID <<FK>>
+    cliente_id : UUID <<FK>>
+    factura_id : UUID <<FK>>
+    presupuesto_id : UUID <<FK>>
+    incidencia_id : UUID <<FK>>
+    * tipo_documento : VARCHAR(50)
+    * nombre_archivo : VARCHAR(255)
+    * tipo_mime : VARCHAR(100)
+    * tamano_bytes : BIGINT
+    * ruta_protegida : VARCHAR(255)
+    * fecha_subida_utc : TIMESTAMPTZ
+  }
+
+  entity vistas_guardadas {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    * nombre : VARCHAR(120)
+    * ambito_entidad : VARCHAR(30)
+    * filtros_json : JSONB
+    * es_acceso_rapido : BOOLEAN
+    * fecha_creacion_utc : TIMESTAMPTZ
+  }
+
+  entity objetivos_financieros {
+    * id : UUID <<PK>>
+    --
+    objetivo_anterior_id : UUID <<FK>>
+    * creado_por_usuario_id : UUID <<FK>>
+    * tipo_objetivo : VARCHAR(20)
+    * periodicidad : VARCHAR(15)
+    * codigo_periodo : VARCHAR(20)
+    * importe_objetivo : NUMERIC(14,2)
+    * divisa_base : CHAR(3)
+    * version : INTEGER
+    * vigente : BOOLEAN
+    motivo_cambio : TEXT
+    * fecha_registro_utc : TIMESTAMPTZ
+  }
+
+  entity informes_exportados {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    vista_guardada_id : UUID <<FK>>
+    * tipo_informe : VARCHAR(50)
+    * formato : VARCHAR(15)
+    * filtros_aplicados_json : JSONB
+    * registros_exportados : INTEGER
+    * estado : VARCHAR(30)
+    ruta_archivo_temporal : VARCHAR(255)
+    * fecha_generacion_utc : TIMESTAMPTZ
+    fecha_expiracion_temporal_utc : TIMESTAMPTZ
+  }
+
+  entity periodos_contables {
+    * id : UUID <<PK>>
+    --
+    cerrado_por_usuario_id : UUID <<FK>>
+    reabierto_por_usuario_id : UUID <<FK>>
+    * tipo_periodo : VARCHAR(15)
+    * codigo_periodo : VARCHAR(20) <<UQ>>
+    * fecha_inicio : DATE
+    * fecha_fin : DATE
+    * estado : VARCHAR(15)
+    fecha_cierre_utc : TIMESTAMPTZ
+    fecha_reapertura_utc : TIMESTAMPTZ
+    motivo_reapertura : TEXT
+  }
+
+  entity paquetes_gestoria {
+    * id : UUID <<PK>>
+    --
+    * periodo_contable_id : UUID <<FK>>
+    * generado_por_usuario_id : UUID <<FK>>
+    * version : INTEGER
+    * formato : VARCHAR(15)
+    * estado : VARCHAR(30)
+    * total_facturas_incluidas : INTEGER
+    ruta_archivo_protegida : VARCHAR(255)
+    * fecha_generacion_utc : TIMESTAMPTZ
+  }
+
+  solicitudes_aprobacion ||--o{ reasignaciones_aprobacion : "solicitud_aprobacion_id"
+  solicitudes_aprobacion |o--o{ notificaciones_internas : "solicitud_aprobacion_id"
+  comentarios_internos ||--o{ comentario_menciones : "comentario_id"
+  notificaciones_internas |o--o| comentario_menciones : "notificacion_id"
+  vistas_guardadas |o--o{ informes_exportados : "vista_guardada_id"
+  periodos_contables ||--o{ paquetes_gestoria : "periodo_contable_id"
+  objetivos_financieros |o--o| objetivos_financieros : "objetivo_anterior_id"
+
+  note bottom of notificaciones_internas
+    **RB-25 / FR-65 / Q-09 (Corrección Entrega 1):**
+    usuario_destinatario_id es nullable cuando
+    bandeja_administracion = TRUE (cobros ambiguos
+    entre carteras). Incluye enlace_recurso a CU-36.
+  end note
+}
+
+@enduml
