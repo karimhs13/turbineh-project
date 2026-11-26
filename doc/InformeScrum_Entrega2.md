@@ -19,8 +19,8 @@
 | Tareas | Sprint | Desarrollo |
 |--------|--------|------------|
 | Revisión entrega 1 | 1 y 3 |  |
-| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. |
-| Diagrama de clases refinado | 2 |  |
+| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. Todos los miembros del equipo consiguieron hacer su parte exitosamente, siendo Pablo Julián Campoy Fernández y Carolina Andújar Navarro quienes terminaron de unificarlos. |
+| Diagrama de clases refinado | 2 | Inicialmente, esta tarea estaba pensada para que trabajase en ella todo el equipo, sin embargo, varios miembros carecían de disponibilidad durante la duración del segundo sprint, concretando entre todos que lo mejor sería dividir el trabajo y que aquellos que estuviesen disponibles, trabajasen el diagrama de clases, mientras que el resto trabajarían el resto de diagramas durante el siguiente sprint. Los responsables de esta tarea acabaron siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco. Ellos dos consiguieron partiendo del diagrama de dominio adquirido crear el diagrama de clases completo con  |
 | Diagrama de arquitectura/componentes | 3 |  |
 | Diagrama de secuencia | 3 |  |
 | Diagrama de entidad/relación | 3 |  |
