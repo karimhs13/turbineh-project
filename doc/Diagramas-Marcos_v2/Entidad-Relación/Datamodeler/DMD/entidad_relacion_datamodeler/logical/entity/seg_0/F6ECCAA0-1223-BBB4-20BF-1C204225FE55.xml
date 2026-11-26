@@ -1,0 +1,87 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="F6ECCAA0-1223-BBB4-20BF-1C204225FE55" name="ROL">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>A123A86D-71D0-7253-A490-37F3DFAD682E</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id rol" id="3A3830BD-7C47-2E8B-8677-A085D8E88E73">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>B1304FD0-D446-EB47-C606-B1839A5597B0</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="F67F31D9-F507-044A-F165-F064103CA0D8">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>BD981281-D03B-6588-D70C-86E1379A8C5E</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>52DAEC34-9EB6-A219-BCF2-CDB45E77F42F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="descripcion" id="BADB7B2E-7F43-D363-01CE-2ED61B39B5C2">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>FECD44B0-3F21-B09C-5155-53C92859123F</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>59B8A372-0349-4B16-84B5-6267FD18EDA4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="641E42E6-B090-BA2C-01A8-BC4BB7873300" name="pk rol">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>825D1C75-06AA-6506-3B6C-64E7F32BF966</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>3A3830BD-7C47-2E8B-8677-A085D8E88E73</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="15A34795-CA17-5632-9B74-1404655A265C" name="uk rol nombre">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>8447CD8A-2380-9BA6-016E-437CDE1BD12F</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>F67F31D9-F507-044A-F165-F064103CA0D8</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

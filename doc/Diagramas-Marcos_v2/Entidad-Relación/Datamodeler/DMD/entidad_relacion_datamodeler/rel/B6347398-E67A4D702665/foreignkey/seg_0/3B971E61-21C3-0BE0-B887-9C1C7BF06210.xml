@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="3B971E61-21C3-0BE0-B887-9C1C7BF06210" containerWithKeyObject="405E3A9B-5713-1800-ECA2-854B84E22A7C" localFKIndex="DFFD6829-C82A-B435-DDE8-BD7A0B0B9BF2" name="fk_suscripcion_plan">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>F6F46773-3C90-C061-4F0A-C57C5C8E0536</importedID>
+<referredTableLongName>PLAN</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>983048F4-53A7-8031-10C2-72FB969578F5</referredTableID>
+<keyObject>08A8DA69-5425-6719-6C2F-CE073D10F00B</keyObject>
+<referredKeyID>08A8DA69-5425-6719-6C2F-CE073D10F00B</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_plan</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

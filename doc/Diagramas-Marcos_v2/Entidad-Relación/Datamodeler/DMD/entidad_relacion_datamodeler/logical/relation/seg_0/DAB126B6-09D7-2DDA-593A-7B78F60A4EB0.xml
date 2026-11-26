@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_auditoria_usuario" directorySegmentName="seg_0" id="DAB126B6-09D7-2DDA-593A-7B78F60A4EB0">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>DF208972-0B00-FD68-DE14-0E316793807B</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<sourcePk>02EAD0DB-3BC5-74AB-0C03-E9695B1D1573</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>F3EA6289-38D2-53F4-30FF-324F369F4C99</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>C4236E26-D52B-EC8C-7019-6598538A6160</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

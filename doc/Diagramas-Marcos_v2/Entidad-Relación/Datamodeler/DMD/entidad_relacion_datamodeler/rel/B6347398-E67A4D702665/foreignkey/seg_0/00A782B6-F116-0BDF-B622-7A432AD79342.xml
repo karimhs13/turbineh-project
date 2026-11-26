@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="00A782B6-F116-0BDF-B622-7A432AD79342" containerWithKeyObject="0363FA54-252A-D07E-85F5-5AE06135C102" localFKIndex="56E12D67-5E9B-BF8E-549F-F877EDEAE9DB" name="fk_factura_tarea">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>54D47E24-9AF9-521C-2A79-A40AA645F5AE</importedID>
+<referredTableLongName>TAREA_PROGRAMADA</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>B4A240F4-1E35-7369-A6C8-03F51FA46E20</referredTableID>
+<keyObject>3DF2461C-A138-205A-C126-9B42B4C86C09</keyObject>
+<referredKeyID>3DF2461C-A138-205A-C126-9B42B4C86C09</referredKeyID>
+<mandatory>false</mandatory>
+<refColNames>id_tarea</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

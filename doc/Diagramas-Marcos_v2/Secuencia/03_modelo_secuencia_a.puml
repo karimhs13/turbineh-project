@@ -1,0 +1,74 @@
+@startuml
+autonumber
+skinparam sequenceMessageAlign center
+
+actor "Planificador (Cron)" as Cron
+participant ": TareaProgramada" as Tarea
+participant ": Suscripcion" as Susc
+participant ": IEstrategiaProrrateo" as Strat
+participant ": FacturacionFacade" as Facade
+participant ": FacturaBuilder" as Builder
+participant ": SerieFacturacion" as Serie
+participant "f : Factura" as Fact
+participant ": BorradorState" as Borrador
+participant ": GeneradorPdfLegal" as GenPDF
+participant ": GestorEventosDominio" as Bus
+participant ": ServicioAuditoria" as Audit
+participant ": MotorNotificaciones" as Notif
+
+Cron -> Tarea : ejecutarCicloFacturacion()
+activate Tarea
+
+Tarea -> Susc : calcularCuotaPeriodo(fechaCorte)
+activate Susc
+Susc -> Strat : calcularImporteProporcional(base, inicio, fin)
+activate Strat
+Strat --> Susc : importeCalculado
+deactivate Strat
+Susc --> Tarea : importeCalculado
+deactivate Susc
+
+Tarea -> Facade : crearYEmitirDesdeSuscripcion(Susc)
+activate Facade
+
+Facade -> Builder : reset()
+Facade -> Builder : setCliente(Susc.cliente)
+Facade -> Builder : addLinea(desc, 1, importeCalculado, iva)
+Facade -> Builder : build()
+activate Builder
+create Fact
+Builder --> Fact : <<create>> (estado = BorradorState)
+Builder --> Facade : f
+deactivate Builder
+
+Facade -> Fact : emitir(Serie)
+activate Fact
+Fact -> Borrador : emitir(f, Serie)
+activate Borrador
+Borrador -> Serie : asignarSiguienteNumero()
+activate Serie
+Serie --> Borrador : "F2026-00042"
+deactivate Serie
+Borrador -> Fact : setNumeroCorrelativo("F2026-00042")
+Borrador -> Fact : setEstado(new EmitidaState())
+deactivate Borrador
+deactivate Fact
+
+Facade -> GenPDF : generar(f)
+activate GenPDF
+GenPDF -> GenPDF : validarDatosFiscales(f)
+GenPDF -> GenPDF : renderizarContenido(f)
+GenPDF -> GenPDF : calcularHashSHA256(bytes)
+GenPDF --> Facade : docLegalPDF
+deactivate GenPDF
+
+Facade -> Bus : publicar(EventoFacturaEmitida)
+activate Bus
+Bus ->> Audit : actualizar(EventoFacturaEmitida)
+Bus ->> Notif : actualizar(EventoFacturaEmitida)
+deactivate Bus
+
+Facade --> Tarea : f
+deactivate Facade
+deactivate Tarea
+@enduml
