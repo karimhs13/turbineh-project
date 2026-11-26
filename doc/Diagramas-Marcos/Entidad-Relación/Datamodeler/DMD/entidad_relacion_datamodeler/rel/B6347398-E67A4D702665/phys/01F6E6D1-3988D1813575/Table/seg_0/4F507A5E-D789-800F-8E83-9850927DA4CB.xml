@@ -1,0 +1,53 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="PLAN_TARIFA" directorySegmentName="seg_0" id="4F507A5E-D789-800F-8E83-9850927DA4CB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="fecha_inicio_vigencia" id="39FA4AD5-E39C-936A-F35A-919F4B3A72F5">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_tarifa" id="6496F7F2-0270-8216-6A55-A991D658C469">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_plan" id="6EA70792-A3A7-D55E-A86E-D7B5D36C7D05">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="fecha_fin_vigencia" id="FEF51132-04FD-DFEE-F652-D820568FC6F2">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_plantar_plan" id="3F702D31-5E8E-74CD-C35F-7DF658AF9E07">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_plantar_tarifa" id="AB3CC336-8E0D-4188-FC80-95736A3BFDA1">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="pk_plan_tarifa" id="3B572148-3B3F-FA15-20F3-C6039F290D42">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

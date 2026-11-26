@@ -1,0 +1,178 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="FACTURA" directorySegmentName="seg_0" id="0363FA54-252A-D07E-85F5-5AE06135C102">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="id_suscripcion" id="0E092C67-E7C8-732F-A73B-D68385F6084D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="importe_total" id="182752B4-B7DC-EACA-1603-530F9A0584FB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="fecha_vencimiento" id="18E47601-74EF-EC69-50D6-760C6C69905D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="base_imponible" id="2AD0EE8F-190B-9858-8E7B-F1750066B14A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="fecha_emision" id="32607C9D-65FC-42F7-A609-7AD84809FE2A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="divisa" id="378A100A-FA51-A59A-2CB6-1D89063B7921">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<defaultValue>&apos;EUR&apos;</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="id_serie" id="37F65F8F-DD5B-CD0D-CA89-1A7D43155739">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_categoria" id="3949D65F-1560-8F34-1B34-655C5642919D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_tarea_origen" id="558AB550-51E8-48D4-A9A7-ABB5D0EB39B4">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="total_impuestos" id="5ED3B78A-4F91-4943-6755-B88028410018">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_config" id="6651358C-9748-22DD-2465-853F6874E4E4">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<defaultValue>1</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="id_cliente" id="70334D9C-93A0-8A09-207C-73CCDE6C8C9F">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_presupuesto_origen" id="A4A0EC56-4416-3607-408B-3FBA76D28807">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_factura" id="A94B6CFD-82C7-1453-45B2-D8D15965D86A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="numero_correlativo" id="BDABBEF3-9EE7-0342-F48D-00ED04842A9D">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_factura_rectificada" id="D09FB2E4-55D8-B0BD-C17A-A5E867B9EE69">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="estado" id="F1944A2C-7796-41F1-BA01-750149405143">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_cliente" id="10540471-705D-D2AB-0598-D7CA7036F664">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_config" id="38E85E84-FB52-872B-B8BC-C42827B06A54">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_suscripcion" id="3D7117A5-E39B-F862-9BD1-81846DDA2A08">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_presupuesto" id="5511A433-CB48-B5B0-E8AE-133C1DF85F92">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_tarea" id="56E12D67-5E9B-BF8E-549F-F877EDEAE9DB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_serie" id="57769759-1544-0330-D5C8-C929C1C5C8CB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_rectificada" id="6C613BA6-AEFA-F5BE-3D1B-636B7FFC5CF5">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_factura_categoria" id="BEE88635-7527-D8A4-7710-93C94DD52C28">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="pk_factura" id="E72B6077-DCB0-FFE8-2D47-2039E5AD2A8A">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="ck_factura_estado" id="41A64928-8009-BB2E-6DB9-8585D04334CB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+</tableCheckConstraints>
+<uniqueKeys>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="uk_factura_rectificada" id="4ACE23AD-B7BE-501B-41E7-8B73BE3F41CF">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</UniqueKey>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="uk_factura_presupuesto" id="4DAB4345-1D21-72C2-7D16-5C135B68183C">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</UniqueKey>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="uk_factura_numero" id="E72FD141-E5B0-D6FF-0240-B85A42F7F695">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:36 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</UniqueKey>
+</uniqueKeys>
+</TableProxyOraclev20c>
