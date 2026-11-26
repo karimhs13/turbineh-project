@@ -4,7 +4,7 @@ Fecha: 19 de octubre de 2026. Por decisión del equipo en esta revisión, estos 
 
 | ID de reserva | Tema | Fuente | Condiciones para revisar después | Antecedente |
 |---|---|---|---|---|
-| AMP-01 | WhatsApp complementario | A/p. 4 y 10; A/p. 13, consentimiento | Activación del canal, proveedor simulado, número adecuado y consentimiento; no sustituye el email base. | RF-CFG-01; ampliación de canal |
+| AMP-01 | Proveedor real de WhatsApp | A/p. 4 y 10; A/p. 13, consentimiento | La simulación tras rebote forma parte de FR-59 actualizado. Solo la integración con un proveedor real queda como ampliación. | RF-CFG-01; ampliación de canal |
 | AMP-02 | Importación de facturas históricas | A/p. 6, migración futura | Separar migración de emisión: conservar número y documento original sin consumir numeración ni enviar correos automáticamente. | RF-FAC-09 |
 | AMP-03 | Presupuestos y conversión a factura | A/p. 9-10 | Conservar identidad e histórico de presupuesto y factura y registrar evidencia de aceptación. | Sin ID anterior |
 | AMP-04 | Etiquetas, filtros guardados, favoritos y recientes | A/p. 6, 9 y 11 | Son mejoras organizativas; no sustituyen estados de deuda ni autorización. | Parte opcional de RF-CLI-09 |

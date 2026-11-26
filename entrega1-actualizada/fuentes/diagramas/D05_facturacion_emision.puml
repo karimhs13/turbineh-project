@@ -1,0 +1,63 @@
+@startuml D05_facturacion_emision
+title M4a · Facturación: creación, emisión y envío
+left to right direction
+skinparam actorStyle awesome
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam dpi 110
+skinparam roundCorner 14
+skinparam ranksep 28
+skinparam nodesep 18
+skinparam ArrowColor #2B5C8A
+skinparam ArrowFontColor #1F3B57
+skinparam ArrowFontSize 11
+skinparam ActorBorderColor #2B5C8A
+skinparam ActorFontColor #1F3B57
+skinparam UsecaseBackgroundColor #DCEBFA
+skinparam UsecaseBorderColor #2B5C8A
+skinparam UsecaseFontColor #1F3B57
+skinparam UsecaseFontSize 12
+skinparam RectangleBackgroundColor #F7FAFD
+skinparam RectangleBorderColor #2B5C8A
+skinparam RectangleFontColor #1F3B57
+skinparam NoteBackgroundColor #FFF8DC
+skinparam NoteBorderColor #C9A227
+skinparam NoteFontColor #1F3B57
+skinparam LegendBackgroundColor #FFF8DC
+skinparam LegendBorderColor #C9A227
+skinparam LegendFontColor #1F3B57
+skinparam TitleFontColor #1F3B57
+skinparam TitleFontSize 18
+actor "Personal operativo\n(Lector)" as Lector #9FD8CB
+actor "Planificador\ndel sistema" as Plan #E3E3E3
+actor "Servicio de\nmensajería" as Msg #FFE9A8
+rectangle "Facturación: creación, emisión y envío" {
+  usecase "CU-20\nCrear factura puntual" as CU20
+  usecase "CU-21\nValidar y\nprevisualizar factura" as CU21
+  usecase "CU-22\nEmitir factura" as CU22
+  usecase "CU-23\nEnviar factura al\ncliente" as CU23
+  usecase "CU-24\nGestionar fallo de\nentrega" as CU24
+  usecase "CU-25\nGenerar facturas\nrecurrentes del mes" as CU25
+  usecase "CU-29\nConsultar factura y\ndescargar PDF" as CU29
+  usecase "CU-26\nSolicitar aprobación" as CU26
+}
+Lector --> CU20
+Lector --> CU22
+Lector --> CU24
+Lector --> CU29
+Lector --> CU26
+CU25 <-- Plan
+CU23 --> Msg
+CU20 ..> CU21 : <<include>>
+CU22 ..> CU21 : <<include>>
+CU22 ..> CU23 : <<include>>
+CU25 ..> CU22 : <<include>>
+CU24 ..> CU23 : <<extend>>
+CU26 ..> CU22 : <<extend>>
+legend bottom
+  <b>Notación</b>: línea continua = asociación; discontinua = «include» / «extend».
+  CU-xx = identificador en casos-uso-especificacion.md
+  CU-23 envía la factura mediante el actor Servicio de mensajería; CU-26 amplía la
+  emisión cuando el importe supera el umbral (RB-07, RB-16).
+endlegend
+@enduml
