@@ -1,5 +1,5 @@
 -- Generado por Oracle SQL Developer Data Modeler 24.3.1.351.0831
---   en:        2026-11-25 12:15:24 CET
+--   en:        2026-11-26 10:04:53 CET
 --   sitio:      Oracle Database 21c
 --   tipo:      Oracle Database 21c
 
@@ -134,6 +134,7 @@ ALTER TABLE CONCILIACION_PAGO
 CREATE TABLE CONFIGURACION_EMISOR 
     ( 
      id_config                NUMBER (1)  NOT NULL , 
+     id_usuario_modificacion  NUMBER (10) , 
      nif_emisor               VARCHAR2 (20)  NOT NULL , 
      razon_social_emisor      VARCHAR2 (150)  NOT NULL , 
      moneda_base              CHAR (3) DEFAULT 'EUR'  NOT NULL , 
@@ -190,11 +191,13 @@ CREATE TABLE FACTURA
     ( 
      id_factura             NUMBER (10)  NOT NULL , 
      id_cliente             NUMBER (10)  NOT NULL , 
+     id_config              NUMBER (1) DEFAULT 1  NOT NULL , 
      id_suscripcion         NUMBER (10) , 
      id_serie               NUMBER (10) , 
      id_categoria           NUMBER (10) , 
      id_presupuesto_origen  NUMBER (10) , 
      id_factura_rectificada NUMBER (10) , 
+     id_tarea_origen        NUMBER (10) , 
      numero_correlativo     VARCHAR2 (35) , 
      estado                 VARCHAR2 (20)  NOT NULL , 
      fecha_emision          DATE  NOT NULL , 
@@ -478,11 +481,12 @@ ALTER TABLE SUSCRIPCION
 
 CREATE TABLE TAREA_PROGRAMADA 
     ( 
-     id_tarea         NUMBER (10)  NOT NULL , 
-     nombre           VARCHAR2 (80)  NOT NULL , 
-     expresion_cron   VARCHAR2 (40)  NOT NULL , 
-     ultima_ejecucion TIMESTAMP , 
-     estado           VARCHAR2 (20)  NOT NULL 
+     id_tarea               NUMBER (10)  NOT NULL , 
+     id_usuario_responsable NUMBER (10)  NOT NULL , 
+     nombre                 VARCHAR2 (80)  NOT NULL , 
+     expresion_cron         VARCHAR2 (40)  NOT NULL , 
+     ultima_ejecucion       TIMESTAMP , 
+     estado                 VARCHAR2 (20)  NOT NULL 
     ) 
     LOGGING 
 ;
@@ -665,6 +669,18 @@ ALTER TABLE CONCILIACION_PAGO
     NOT DEFERRABLE 
 ;
 
+ALTER TABLE CONFIGURACION_EMISOR 
+    ADD CONSTRAINT fk_config_usuario FOREIGN KEY 
+    ( 
+     id_usuario_modificacion
+    ) 
+    REFERENCES USUARIO 
+    ( 
+     id_usuario
+    ) 
+    NOT DEFERRABLE 
+;
+
 ALTER TABLE CONTACTO_CLIENTE 
     ADD CONSTRAINT fk_contacto_cliente FOREIGN KEY 
     ( 
@@ -714,6 +730,18 @@ ALTER TABLE FACTURA
 ;
 
 ALTER TABLE FACTURA 
+    ADD CONSTRAINT fk_factura_config FOREIGN KEY 
+    ( 
+     id_config
+    ) 
+    REFERENCES CONFIGURACION_EMISOR 
+    ( 
+     id_config
+    ) 
+    NOT DEFERRABLE 
+;
+
+ALTER TABLE FACTURA 
     ADD CONSTRAINT fk_factura_presupuesto FOREIGN KEY 
     ( 
      id_presupuesto_origen
@@ -757,6 +785,18 @@ ALTER TABLE FACTURA
     REFERENCES SUSCRIPCION 
     ( 
      id_suscripcion
+    ) 
+    NOT DEFERRABLE 
+;
+
+ALTER TABLE FACTURA 
+    ADD CONSTRAINT fk_factura_tarea FOREIGN KEY 
+    ( 
+     id_tarea_origen
+    ) 
+    REFERENCES TAREA_PROGRAMADA 
+    ( 
+     id_tarea
     ) 
     NOT DEFERRABLE 
 ;
@@ -917,6 +957,18 @@ ALTER TABLE SUSCRIPCION
     NOT DEFERRABLE 
 ;
 
+ALTER TABLE TAREA_PROGRAMADA 
+    ADD CONSTRAINT fk_tarea_usuario FOREIGN KEY 
+    ( 
+     id_usuario_responsable
+    ) 
+    REFERENCES USUARIO 
+    ( 
+     id_usuario
+    ) 
+    NOT DEFERRABLE 
+;
+
 ALTER TABLE USUARIO_ROL 
     ADD CONSTRAINT fk_usurol_rol FOREIGN KEY 
     ( 
@@ -947,7 +999,7 @@ ALTER TABLE USUARIO_ROL
 -- 
 -- CREATE TABLE                            28
 -- CREATE INDEX                             0
--- ALTER TABLE                             98
+-- ALTER TABLE                            102
 -- CREATE VIEW                              0
 -- ALTER VIEW                               0
 -- CREATE PACKAGE                           0

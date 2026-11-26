@@ -19,7 +19,7 @@ package "P1: Seguridad y Auditoría" {
     * email : VARCHAR2(120) <<UK>>
     * password_hash : VARCHAR2(255)
     * activo : NUMBER(1)
-    fecha_creacion : TIMESTAMP
+    * fecha_creacion : TIMESTAMP
   }
 
   entity "ROL" as rol {
@@ -33,14 +33,14 @@ package "P1: Seguridad y Auditoría" {
     * id_permiso : NUMBER(10) <<PK>>
     --
     * codigo : VARCHAR2(60) <<UK>>
-    modulo : VARCHAR2(50)
+    * modulo : VARCHAR2(50)
   }
 
   entity "USUARIO_ROL" as usuario_rol {
     * id_usuario : NUMBER(10) <<PK,FK>>
     * id_rol : NUMBER(10) <<PK,FK>>
     --
-    fecha_asignacion : DATE
+    * fecha_asignacion : DATE
   }
 
   entity "ROL_PERMISO" as rol_permiso {
@@ -69,8 +69,8 @@ package "P2: Clientes y Estructura Comercial" {
     --
     * nif_cif : VARCHAR2(20) <<UK>>
     * razon_social : VARCHAR2(150)
-    direccion_fiscal : VARCHAR2(250)
-    pais_iso : CHAR(2)
+    * direccion_fiscal : VARCHAR2(250)
+    * pais_iso : CHAR(2)
     * estado_cliente : VARCHAR2(20)
   }
 
@@ -81,7 +81,7 @@ package "P2: Clientes y Estructura Comercial" {
     * nombre : VARCHAR2(100)
     * email : VARCHAR2(120)
     telefono : VARCHAR2(25)
-    es_principal : NUMBER(1)
+    * es_principal : NUMBER(1)
   }
 
   entity "SEGMENTO" as segmento {
@@ -95,7 +95,7 @@ package "P2: Clientes y Estructura Comercial" {
     * id_cliente : NUMBER(10) <<PK,FK>>
     * id_segmento : NUMBER(10) <<PK,FK>>
     --
-    fecha_inclusion : DATE
+    * fecha_inclusion : DATE
   }
 }
 
@@ -109,7 +109,7 @@ package "P3: Suscripciones, Planes y Tarifas" {
     * codigo_plan : VARCHAR2(30) <<UK>>
     * nombre : VARCHAR2(100)
     * periodicidad : VARCHAR2(20)
-    activo : NUMBER(1)
+    * activo : NUMBER(1)
   }
 
   entity "TARIFA" as tarifa {
@@ -141,7 +141,7 @@ package "P3: Suscripciones, Planes y Tarifas" {
 }
 
 ' ==========================================================
-' 4. FACTURACIÓN Y DOCUMENTOS CONTABLES (TU PARTE)
+' 4. FACTURACIÓN Y DOCUMENTOS CONTABLES
 ' ==========================================================
 package "P4: Facturación y Documentos Contables" {
   entity "SERIE_FACTURACION" as serie {
@@ -150,14 +150,14 @@ package "P4: Facturación y Documentos Contables" {
     * prefijo : VARCHAR2(15)
     * anio_fiscal : NUMBER(4)
     * ultimo_correlativo : NUMBER(10)
-    activa : NUMBER(1)
+    * activa : NUMBER(1)
   }
 
   entity "CATEGORIA_FACTURA" as cat_factura {
     * id_categoria : NUMBER(10) <<PK>>
     --
     * nombre : VARCHAR2(60) <<UK>>
-    activa : NUMBER(1)
+    * activa : NUMBER(1)
   }
 
   entity "CONCEPTO_CATALOGO" as concepto {
@@ -167,7 +167,7 @@ package "P4: Facturación y Documentos Contables" {
     * descripcion : VARCHAR2(200)
     * precio_defecto : NUMBER(12,2)
     * impuesto_defecto : NUMBER(5,2)
-    activo : NUMBER(1)
+    * activo : NUMBER(1)
   }
 
   entity "PRESUPUESTO" as presupuesto {
@@ -185,11 +185,13 @@ package "P4: Facturación y Documentos Contables" {
     * id_factura : NUMBER(10) <<PK>>
     --
     * id_cliente : NUMBER(10) <<FK>>
+    * id_config : NUMBER(1) <<FK>>
     id_suscripcion : NUMBER(10) <<FK>>
     id_serie : NUMBER(10) <<FK>>
     id_categoria : NUMBER(10) <<FK>>
-    id_presupuesto_origen : NUMBER(10) <<FK>>
-    id_factura_rectificada : NUMBER(10) <<FK>>
+    id_presupuesto_origen : NUMBER(10) <<FK,UK>>
+    id_factura_rectificada : NUMBER(10) <<FK,UK>>
+    id_tarea_origen : NUMBER(10) <<FK>>
     numero_correlativo : VARCHAR2(35) <<UK>>
     * estado : VARCHAR2(20)
     * fecha_emision : DATE
@@ -255,7 +257,7 @@ package "P5: Pagos, Conciliación e Incidencias" {
     id_cobro : NUMBER(10) <<FK>>
     * motivo : VARCHAR2(200)
     * estado : VARCHAR2(25)
-    es_incobrable : NUMBER(1)
+    * es_incobrable : NUMBER(1)
   }
 }
 
@@ -282,6 +284,7 @@ package "P7: Configuración y Automatización" {
   entity "CONFIGURACION_EMISOR" as config {
     * id_config : NUMBER(1) <<PK>>
     --
+    id_usuario_modificacion : NUMBER(10) <<FK>>
     * nif_emisor : VARCHAR2(20)
     * razon_social_emisor : VARCHAR2(150)
     * moneda_base : CHAR(3)
@@ -291,6 +294,7 @@ package "P7: Configuración y Automatización" {
   entity "TAREA_PROGRAMADA" as tarea {
     * id_tarea : NUMBER(10) <<PK>>
     --
+    * id_usuario_responsable : NUMBER(10) <<FK>>
     * nombre : VARCHAR2(80) <<UK>>
     * expresion_cron : VARCHAR2(40)
     ultima_ejecucion : TIMESTAMP
@@ -329,11 +333,13 @@ plan ||--o{ suscripcion
 
 cliente ||--o{ presupuesto
 cliente ||--o{ factura
+config ||--o{ factura : emite
 suscripcion |o--o{ factura
 serie |o--o{ factura
 cat_factura |o--o{ factura
 presupuesto |o--o| factura
 factura |o--o| factura : rectifica
+tarea |o--o{ factura : genera_lote
 factura ||--|{ linea_factura
 concepto |o--o{ linea_factura
 factura ||--o| doc_pdf
@@ -348,6 +354,8 @@ usuario ||--o{ aprobacion : solicita
 usuario |o--o{ aprobacion : resuelve
 factura |o--o{ aprobacion
 
+usuario |o--o{ config : actualiza
+usuario ||--o{ tarea : gestiona
 cliente ||--o{ notificacion
 factura |o--o{ notificacion
 @enduml
