@@ -251,6 +251,8 @@ endlegend
 <a id="d03"></a>
 ## Diagrama 3. M2 · Clientes y contactos
 
+CU-09 permite varios contactos activos y asigna el rol de cada uno dentro de la empresa.
+
 **Casos de uso representados:** CU-05, CU-06, CU-07, CU-08, CU-09, CU-10, CU-11, CU-12, CU-13
 
 ```plantuml
@@ -396,6 +398,8 @@ endlegend
 <a id="d05"></a>
 ## Diagrama 5. M4a · Facturación: creación, emisión y envío
 
+CU-23 y CU-24 distinguen la entrega del PDF del aviso complementario por WhatsApp simulado tras un rebote. Se conserva el resultado de cada destinatario.
+
 **Casos de uso representados:** CU-20, CU-21, CU-22, CU-23, CU-24, CU-25, CU-29, CU-26
 
 ```plantuml
@@ -538,6 +542,8 @@ endlegend
 <a id="d07"></a>
 ## Diagrama 7. M5 · Cobros y recordatorios
 
+CU-35 deriva una coincidencia ambigua a CU-36 y genera una alerta interna de CU-39. El movimiento sigue pendiente hasta su revisión.
+
 **Casos de uso representados:** CU-33, CU-34, CU-35, CU-36, CU-37, CU-26
 
 ```plantuml
@@ -608,6 +614,8 @@ endlegend
 
 <a id="d08"></a>
 ## Diagrama 8. M6 · Trabajo diario
+
+La bandeja de CU-39 da acceso al movimiento pendiente de conciliación. El destino entre distintas carteras se recoge en Q-09.
 
 **Casos de uso representados:** CU-38, CU-39, CU-40, CU-34
 
@@ -798,6 +806,8 @@ endlegend
 
 <a id="d11"></a>
 ## Diagrama 11. M8b · Integración por API y privacidad
+
+CU-54 requiere una solicitud documentada y acota los datos a anonimizar. La baja comercial de CU-17 mantiene el recobro de deuda pendiente.
 
 **Casos de uso representados:** CU-52, CU-53, CU-54
 

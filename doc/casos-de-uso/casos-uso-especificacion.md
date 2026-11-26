@@ -744,7 +744,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 1. **Actor:** abre la ficha del cliente y elige añadir una persona de contacto.
 2. **Actor:** introduce nombre, correo, teléfono, idioma y rol (contratación, facturación o impagos).
 3. **Sistema:** valida los datos.
-4. **Sistema:** asocia el contacto al cliente.
+4. **Sistema:** asocia el contacto al cliente con su función para esa empresa. Puede haber varios contactos de facturación activos, cada uno con su idioma, teléfono y consentimiento aplicable al aviso complementario.
 5. **Sistema:** muestra la lista actualizada de contactos.
 
 ---
@@ -1350,7 +1350,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 4. **Actor:** confirma la baja.
 5. **Sistema:** deja al cliente en estado Baja solicitada y elimina la recurrencia futura desde la fecha efectiva.
 6. **Sistema:** mantiene el seguimiento de cobro de las facturas pendientes.
-7. **Sistema:** al cumplirse la fecha efectiva y saldarse las facturas, completa la baja definitiva y deja al cliente Inactivo.
+7. **Sistema:** al cumplirse la fecha efectiva y saldarse las facturas, completa la baja definitiva y deja al cliente Inactivo. La anonimización se tramita por separado en CU-54 si existe una solicitud documentada.
 
 ---
 
@@ -1829,20 +1829,21 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 2. **Sistema:** compone el mensaje con la plantilla y el idioma del contacto, adjuntando el PDF.
 3. **Servicio de mensajería:** entrega el mensaje al destinatario.
 4. **Sistema:** registra el intento con el canal, el destinatario, la fecha y el resultado, guardando de forma fija la dirección y el contacto receptor.
-5. **Sistema:** marca la factura como Enviada.
+5. **Sistema:** registra la entrega del PDF por destinatario. Con todas las entregas confirmadas marca la factura como Enviada. Ante resultados mixtos mantiene el detalle individual y aplica el criterio global que se acuerde en Q-10.
 
 ---
 
 ### 4. Flujos alternativos
 
-#### FA-1 — Canal secundario
+#### FA-1 — Aviso por WhatsApp tras un fallo de correo
 
-**Se produce en:** paso 1 del flujo principal.  
-**Condición:** el cliente ha dado su consentimiento para un canal alternativo.
+**Se produce en:** FE-1, al confirmarse el fallo de correo para un destinatario.
 
-1. **Sistema:** usa el canal secundario simulado y registra el consentimiento aplicado.
+1. **Sistema:** abre CU-24 y comprueba el teléfono y el consentimiento registrado para WhatsApp del contacto afectado.
+2. **Servicio de mensajería:** si ambos son válidos, intenta entregar un aviso complementario por WhatsApp simulado.
+3. **Sistema:** registra destinatario, canal, fecha, resultado y consentimiento aplicado. Sin teléfono válido o consentimiento, omite el intento. La incidencia permanece abierta hasta resolver la entrega del PDF.
 
-**Continuación:** el caso de uso continúa en el paso 2 del flujo principal.
+**Continuación:** CU-24 gestiona únicamente los destinatarios afectados.
 
 #### FA-2 — Reintento manual
 
@@ -1912,7 +1913,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 1. **Sistema:** crea automáticamente una incidencia en la bandeja del responsable del cliente y suspende los recordatorios automáticos hasta que se actualice el contacto.
 2. **Sistema:** notifica al responsable (CU-39).
 3. **Actor:** consulta el fallo y corrige el contacto de facturación (CU-09).
-4. **Actor:** reenvía la factura (CU-23).
+4. **Actor:** reenvía el mismo PDF únicamente a los destinatarios afectados (CU-23). El aviso complementario por WhatsApp se registra por separado y no cierra por sí solo la incidencia.
 5. **Sistema:** al confirmarse la entrega, cierra la incidencia y reanuda los recordatorios.
 
 ---
@@ -2608,7 +2609,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 **Se produce en:** paso 5 del flujo principal.  
 **Condición:** el servicio devuelve un rebote o un error.
 
-1. **Sistema:** no da el aviso por entregado, abre una incidencia al responsable y suspende los recordatorios hasta actualizar el contacto (CU-24).
+1. **Sistema:** registra el rebote por destinatario, abre una incidencia al responsable y pausa los recordatorios. Aplica una vez el aviso complementario por WhatsApp previsto en CU-23/FA-1 si se cumplen sus condiciones, sin iniciar una nueva cadena de reintentos (CU-24).
 
 **Resultado:** el recordatorio se reprograma cuando se corrija el contacto.
 
@@ -2767,7 +2768,8 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 **Se produce en:** paso 4 del flujo principal.  
 **Condición:** varios candidatos coinciden en importe o los datos son ambiguos.
 
-1. **Sistema:** no asigna el pago por azar y lo retiene en la bandeja de conciliación manual.
+1. **Sistema:** retiene el pago en la bandeja de conciliación manual y conserva el estado de las facturas candidatas.
+2. **Sistema:** genera una alerta interna (CU-39) con el motivo y acceso al movimiento en CU-36 para el responsable autorizado. Si los candidatos pertenecen a distintas carteras, el destinatario está pendiente de validación (Q-09).
 
 **Resultado:** el cobro queda pendiente de conciliación (CU-36).
 
@@ -2816,7 +2818,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 3. **Actor:** selecciona el cobro y la factura que corresponde.
 4. **Sistema:** muestra la diferencia de importe, si la hay.
 5. **Actor:** confirma la conciliación con un comentario.
-6. **Sistema:** asocia el cobro a la factura, detiene sus recordatorios y registra quién lo hizo, cuándo y por qué.
+6. **Sistema:** asocia el cobro a la factura y registra quién lo hizo, cuándo y por qué. Si el saldo queda saldado, detiene sus recordatorios. Al resolver la discrepancia, marca atendida la alerta vinculada al movimiento.
 
 ---
 
@@ -3018,7 +3020,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 
 ### 3. Flujo principal
 
-1. **Sistema:** ante un evento (pago recibido, factura vencida, rebote, aprobación, revisión anual o mención), notifica al responsable del cliente.
+1. **Sistema:** ante un evento (pago recibido, cobro retenido para revisión manual, factura vencida, rebote, aprobación, revisión anual o mención), notifica al responsable del cliente.
 2. **Actor:** abre su bandeja de notificaciones.
 3. **Sistema:** muestra las notificaciones filtradas por tipo, prioridad y estado.
 4. **Actor:** marca como Leídas las informativas y como Atendidas o Resueltas las que requieren acción.
@@ -4063,9 +4065,9 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 1. **Actor:** abre la ficha del cliente y elige anonimizar sus datos personales, adjuntando la solicitud.
 2. **Sistema:** muestra el alcance: qué campos de la ficha operativa se anonimizarán y qué registros contables se conservarán.
 3. **Actor:** confirma de forma explícita, al tratarse de una acción irreversible.
-4. **Sistema:** anonimiza los datos personales de la ficha operativa y de los contactos.
+4. **Sistema:** anonimiza los identificadores personales, nombre, correo y teléfono operativos comprendidos en la solicitud. Si el contacto representa a otras empresas, delimita los vínculos afectados antes de intervenir. Si hay deuda pendiente, aplica FE-1 y limita el acceso a los datos mínimos justificados de recobro.
 5. **Sistema:** conserva las facturas emitidas, los registros contables y los logs de auditoría.
-6. **Sistema:** registra la operación en la auditoría.
+6. **Sistema:** registra quién autorizó la operación, cuándo y qué alcance tuvo, sin copiar los datos suprimidos al nuevo asiento. Conserva intactos el PDF original, importes y datos fiscales de emisión. El plazo de conservación por clase de documento queda pendiente de validación.
 
 ---
 
