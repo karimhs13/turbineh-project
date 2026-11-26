@@ -99,15 +99,16 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
 | Diagrama de clases refinado | Los responsables de esta tarea consiguieron usar el diagrama de dominio unificado para poder crear un diagrama de clases refinado que representa todos los requisitos y casos de uso. |
 
 - **Reuniones realizadas:**
-####El grupo me tiene que explicar que pasó en esta reunión
 
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
-| 12/11/2026 | 8:45 am | 1h 45min |  |  |
+| 12/11/2026 | 8:45 am | 1h 45min | Carolina Andújar Pacheco, Pablo Julián Campoy Fernández, Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona | El equipo habló de los diagramas de dominio individuales encontrados, así como de problemas de disponibilidad durante el período de duración de dicho sprint. |
 
-- **Problemas encontrados:** 
+- **Problemas encontrados:**
+Problemas de disponibilidad de varios miembros del equipo durante la duración del sprint.
 
-- **Soluciones aplicadas:** 
+- **Soluciones aplicadas:**
+El resto de miembros se encargarían de finalizar el diagrama de clases para que en el siguiente sprint, los miembros que no hubiesen estado disponibles, se pudieran centrar en realizar los diagramas restantes.
  
 #### Estado del tablero en el Sprint Planning 
 
@@ -152,7 +153,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
-| 27/11/2026 | 8:45 am | 1h 45min |  |  |
+| 27/11/2026 | 8:45 am | 1h 45min | Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | Los miembros encargados de los diagramas restantes, se encargaron de poner en común todos los que habían realizado para llegar a un modelo final. El encargado del informe Scrum se encargó de finalizarlo. |
 
 - **Problemas encontrados:**
 
