@@ -154,7 +154,7 @@ fijan al emitir y no cambian aunque se modifique o anonimice la ficha
 del cliente. La baja del cliente no toca facturas emitidas: las
 pendientes siguen en recobro (CU-17).
 <b>Entrega por destinatario:</b> estado_entrega es independiente del cobro.
-Se registra PARCIAL si hay entregas y fallos confirmados (Q-10 pendiente).
+El estado de entrega se calcula sobre los destinatarios previstos del registro de envío: ENTREGADA cuando todos confirman el PDF; PARCIAL cuando al menos uno lo confirma pero no todos; FALLIDA cuando ninguno lo confirma y todos los intentos han terminado sin entrega; PENDIENTE cuando ninguno lo ha confirmado y queda algún intento sin resolver. El aviso de WhatsApp no cuenta como entrega del PDF.
 <b>Mensualidades:</b> periodo_facturado representa el mes de servicio.
 Unicidad por suscripción y periodo para la mensualidad ordinaria (CU-25).
 end note

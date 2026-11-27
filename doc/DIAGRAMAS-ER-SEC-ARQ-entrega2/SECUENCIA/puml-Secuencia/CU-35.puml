@@ -43,7 +43,7 @@ else Cobro nuevo
     alt Los candidatos tienen un único responsable
       M6 -> BD : Crea la alerta en la bandeja de ese responsable
     else Varias carteras o ningún candidato
-      M6 -> BD : Crea la alerta en la bandeja de administración\n(regla propuesta por el equipo)
+      M6 -> BD : Crea la alerta en la bandeja de administración\n(D2 resuelta: acceso autorizado y revisión manual auditada)
     end
   else El importe no coincide
     M5 -> BD : Registra el importe abonado y abre una incidencia por la diferencia\n(la factura NO se marca como pagada)

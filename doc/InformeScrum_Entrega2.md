@@ -16,13 +16,15 @@
 
 | Tareas | Sprint | Desarrollo |
 |--------|--------|------------|
-| Revisión entrega 1 | 1 y 3 | En una primera instancia, es decir, en el primer sprint, el equipo realizó una revisión general, encontrando cambios mínimos, sin embargo, tras recibir más feedback, el equipo decidió volver a revisar la entrega, consiguiendo detectar algunas cosas a cambiar. Estos cambios (4 en total) afectaban a 7 requisitos y 8 casos de uso, haciendo que tuviésemos que retocar un poco los diagramas ya trabajados anteriormente. |
+| Revisión entrega 1 | 1 y 3 | En el primer sprint hicimos una revisión general y decidimos retomarla al recibir más feedback. En esa segunda revisión concretamos cuatro puntos principales, que afectaban a 7 requisitos y 9 casos de uso. Después aclaramos FR-32 y CU-25 y cerramos Q-09 y Q-10 con criterios para alertas entre carteras y entrega a varios contactos. |
 | Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. Todos los miembros del equipo consiguieron hacer su parte exitosamente, siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco quienes terminaron de unificarlos en un diagrama con 45 clases, 1 clase abstracta y 61 relaciones. |
 | Diagrama de clases refinado | 2 | Inicialmente, esta tarea estaba pensada para que trabajase en ella todo el equipo, sin embargo, varios miembros carecían de disponibilidad durante la duración del segundo sprint, concretando entre todos que lo mejor sería dividir el trabajo y que aquellos que estuviesen disponibles, trabajasen el diagrama de clases, mientras que el resto trabajarían el resto de diagramas durante el siguiente sprint. Los responsables de esta tarea acabaron siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco. Ellos dos consiguieron partiendo del diagrama de dominio adquirido crear el diagrama de clases completo con 44 clases, 1 clase abstracta, 28 enumeraciones y 53 relaciones. Tras la revisión de la entrega anterior, se realizaron algunas modificaciones con las que quedaron 49 clases, 1 clase abstracta, 31 enumeraciones y 68 relaciones. |
-| Diagrama de arquitectura/componentes | 3 | Esta tarea fue realizada durante el tercer sprint por los miembros que no habían podido colaborar tanto en el sprint anterior: Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane y Jose Melero Carmona. Partiendo del diagrama de clases ya realizado, consiguieron definir un diagrama completo que se ajusta al diagrama de clases previamente definido. El sistema se organiza en cuatro capas (presentación, aplicación, dominio e infraestructura), con un control de acceso central por el que debe pasar toda petición antes de llegar a un módulo. |
-| Diagrama de secuencia | 3 | Esta tarea fue realizada durante el tercer sprint por los miembros que no habían podido colaborar tanto en el sprint anterior: Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane y Jose Melero Carmona. Partiendo del diagrama de clases y del diagrama de arquitectura ya realizados, consiguieron elaborar diez diagramas de secuencia: nueve que representan escenarios concretos y un ciclo completo que recorre el proceso desde el alta del cliente hasta el cobro de la factura. |
-| Diagrama de entidad/relación | 3 | Esta tarea fue realizada durante el tercer sprint por los miembros que no habían podido colaborar tanto en el sprint anterior: Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane y Jose Melero Carmona. Partiendo del diagrama de clases ya realizado, consiguieron elaborar un modelo físico de datos con 50 tablas y 70 relaciones que cubre los 54 casos de uso de la entrega anterior. Para ello, las asociaciones de muchos a muchos se resolvieron con tablas intermedias y la jerarquía de roles se unificó en una sola tabla. Además, se tuvieron en cuenta decisiones de diseño como la inmutabilidad de las facturas emitidas, la separación entre el estado de entrega y el estado de cobro, y una tabla propia para las solicitudes de anonimización. |
+| Diagramas de arquitectura, secuencia y E-R | 3 | El trabajo se paralelizó: se prepararon propuestas de los tres diagramas y después las comparamos entre sí y con el UML, los requisitos y los casos de uso para acordar versiones finales coherentes. La arquitectura se organiza en cuatro capas y siete módulos; las secuencias recogen diez diagramas (nueve escenarios y un ciclo completo); el E-R representa 50 tablas y 70 relaciones. |
 | Realización del informe Scrum | 1 y 3 | El responsable de esta tarea fue Joaquín Morillo Zamorano. Se consiguió documentar todo el proceso de trabajo del equipo, así como sus virtudes y errores. También se creó el tablero Kanban. |
+
+## Estado del product backlog y Sprint backlog
+
+**Tablero de Trello:** [Consultar el tablero](https://trello.com/b/cOaoGa0y)
  
 ## 3. Sprints realizados 
  
@@ -154,7 +156,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 | Diagrama de secuencia | Los responsables de esta tarea consiguieron, a partir del diagrama de clases, elaborar 10 diagramas de secuencia que representan los escenarios más relevantes del sistema y el flujo completo de facturación y cobro. |
 | Diagrama de entidad/relación | Los responsables de esta tarea consiguieron, a partir del diagrama de clases, elaborar un diagrama entidad/relación que representa el modelo físico de datos del sistema, con 50 tablas y 70 relaciones. |
 | Realización del informe Scrum | El informe recaba todo lo sucedido durante la entrega: el modo de trabajo del grupo, los problemas y soluciones hallados, las reuniones realizadas y el estado del tablero kanban. |
-| Revisión entrega 1 | El equipo encontró 4 cambios principales a realizar, modificando con ellos 7 requisitos y 8 casos de uso. |
+| Revisión entrega 1 | El equipo concretó cuatro puntos principales de feedback, que afectaban a 7 requisitos y 9 casos de uso. Después aclaró FR-32 y CU-25 sobre la generación de la factura y el envío pendiente, y cerró Q-09 y Q-10 con criterios definidos para esta entrega. |
 
 - **Reuniones realizadas:**
 
@@ -192,7 +194,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 • Qué se ha conseguido.
 
--> Se ha conseguido expandir nuestro proyecto, corrigiendo algunas fallas existentes en requisitos y casos de uso, así como construir diagramas de arquitectura o componentes, entidad-relación y secuencia que se adapten a dichos requisitos y casos de uso. Cumpliendo así las necesidades del cliente.
+-> Se revisaron los requisitos y casos de uso afectados por el feedback y se completaron los diagramas de arquitectura, secuencia y E-R para mantenerlos alineados con el UML.
 
 • Qué problemas se han encontrado.
 
@@ -206,7 +208,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 -> La centralización de diagramas, scripts y documentación en el repositorio de GitHub mantuvo la trazabilidad entre el modelo de datos, las clases y la arquitectura, permitiendo facilidad a la hora de trabajar.
 
--> Hacer todos, la visión global completa en PlantUML y Oracle SQL Data Modeler antes de unificar facilitó detectar incoherencias a tiempo (como tablas aisladas o relaciones N:M) y quedarnos con el diseño más sólido.
+-> Preparar propuestas en paralelo y compararlas con los requisitos, los casos de uso y el UML ayudó a detectar incoherencias y a acordar una versión final coherente.
 
 • Qué aspectos deberían mejorarse.
 

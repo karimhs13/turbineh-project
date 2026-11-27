@@ -11,7 +11,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 - **Actores humanos.** Siguen la jerarquía de la regla RB-01: *Personal operativo (Lector)* ← *Administrador* ← *Superadministrador*. Cada rol hereda todas las acciones del anterior, por lo que un caso asociado al Lector también lo puede ejecutar un Administrador o un Superadministrador, y solo se indica el actor mínimo necesario.
 - **Actores no humanos.** *Planificador del sistema* (procesos automáticos), *Servicio de mensajería* (correo y canal secundario simulado, A-12), *Pasarela de cobros* (eventos de cobro simulados, A-14), *Sistema externo* (consumidor de la API) y *Gestoría* (receptora de paquetes de exportación, A-06). El cliente de TurbineH no usa la aplicación: solo recibe comunicaciones.
 - **Alcance de los datos.** Un usuario operativo solo accede a los clientes que le han sido asignados (UR-02, FR-03, NFR-04); esta restricción se aplica en todos los casos y solo se repite donde es relevante.
-- **Estados de la factura** (FR-50, FR-61, FR-62, FR-71): Borrador, Pendiente de aprobación, Lista para emitir, Emitida, Enviada, Vencida, Pagada, Anulada, Rectificada, y los estados de bloqueo o excepción En disputa / Seguimiento pausado, Incobrable y Migrada. «Pagada» exige siempre un cobro verificado (RB-22).
+- **Estados de la factura** (FR-50, FR-61, FR-62, FR-71): Borrador, Pendiente de aprobación, Lista para emitir, Emitida, Vencida, Pagada, Anulada, Rectificada, y los estados de bloqueo o excepción En disputa / Seguimiento pausado, Incobrable y Migrada. «Pagada» exige siempre un cobro verificado (RB-22). El estado de entrega del PDF se registra aparte: Pendiente, Entregada, Parcial o Fallida.
 - **Relaciones entre casos.** `«include»` para fragmentos obligatorios reutilizados (validar, previsualizar, calcular prorrateo, emitir, enviar, detectar duplicados) y `«extend»` para comportamientos condicionales (aprobación, fallo de entrega, fusión de fichas, conciliación manual, comentarios y adjuntos, pausa de recordatorios).
 - **Auditoría.** Toda acción sensible queda registrada de forma inmutable (FR-75, RB-28); no se repite en cada caso.
 - **Requisitos no modelados.** FR-20 (validar la lógica económica mediante pruebas automatizadas) es una actividad de calidad y no una interacción de un actor con el sistema, por lo que no tiene caso de uso propio. Los requisitos de comportamiento transversal (FR-40 autoguardado de borradores, FR-42 confirmaciones y deshacer, FR-74 control de concurrencia, FR-81 acciones administrativas con confirmación) se recogen como flujos alternativos o de excepción de los casos a los que afectan.
@@ -1829,7 +1829,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 2. **Sistema:** compone el mensaje con la plantilla y el idioma del contacto, adjuntando el PDF.
 3. **Servicio de mensajería:** entrega el mensaje al destinatario.
 4. **Sistema:** registra el intento con el canal, el destinatario, la fecha y el resultado, guardando de forma fija la dirección y el contacto receptor.
-5. **Sistema:** registra la entrega del PDF por destinatario. Con todas las entregas confirmadas marca la factura como Enviada. Ante resultados mixtos mantiene el detalle individual y aplica el criterio global que se acuerde en Q-10.
+5. **Sistema:** calcula el estado de entrega a partir de los destinatarios previstos del registro de envío: ENTREGADA si todos confirman el PDF; PARCIAL si al menos uno confirma pero no todos; FALLIDA si ninguno confirma y todos los intentos han terminado sin entrega; PENDIENTE si ninguno confirma y queda algún intento sin resolver. Conserva el resultado individual de cada destinatario; el aviso de WhatsApp no cuenta como entrega del PDF.
 
 ---
 
@@ -2203,7 +2203,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 
 ### 2. Precondiciones
 
-- PRE-1. La factura está Emitida (o Enviada o Vencida).
+- PRE-1. La factura está Emitida o Vencida; su estado de entrega se gestiona por separado.
 - PRE-2. El periodo no está cerrado.
 
 ---
@@ -2771,7 +2771,7 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 **Condición:** varios candidatos coinciden en importe o los datos son ambiguos.
 
 1. **Sistema:** retiene el pago en la bandeja de conciliación manual y conserva el estado de las facturas candidatas.
-2. **Sistema:** genera una alerta interna (CU-39) con el motivo y acceso al movimiento en CU-36 para el responsable autorizado. Si los candidatos pertenecen a distintas carteras, el destinatario está pendiente de validación (Q-09).
+2. **Sistema:** genera una alerta interna (CU-39) enlazada al movimiento de CU-36. Si hay un responsable único, la envía a su bandeja; si los candidatos pertenecen a varias carteras o no hay responsable único, la envía a la bandeja de administración, accesible solo a roles administrativos autorizados. El cobro sigue pendiente de conciliación manual y se auditan el acceso y la asignación.
 
 **Resultado:** el cobro queda pendiente de conciliación (CU-36).
 

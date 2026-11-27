@@ -94,7 +94,7 @@ loop Para cada contacto de facturación\n(p. ej. Ana y Luis)
   end
 end
 M7 -> M4 : Actualiza el estado de entrega de la factura\n(Ana entregada y Luis rebotado: PARCIAL)
-note over M7, M4 : El resultado se registra por destinatario.\nQ-10: queda pendiente si una entrega del PDF basta para el estado global.
+note over M7, M4 : El estado de entrega se calcula sobre los destinatarios previstos del registro de envío: ENTREGADA cuando todos confirman el PDF; PARCIAL cuando al menos uno lo confirma pero no todos; FALLIDA cuando ninguno lo confirma y todos los intentos han terminado sin entrega; PENDIENTE cuando ninguno lo ha confirmado y queda algún intento sin resolver. El aviso de WhatsApp no cuenta como entrega del PDF.
 opt Un usuario corrige el contacto y reenvía (CU-24 y CU-23)
   U -> UI : Reenvía la factura al contacto que falló (Luis)
   UI -> M7 : reintentarEnvio(Luis)
@@ -122,7 +122,7 @@ else Varias facturas candidatas o sin referencia clara
   alt Los candidatos tienen un único responsable
     M6 -> M6 : Alerta en la bandeja de ese responsable
   else Varias carteras o ningún candidato
-    M6 -> M6 : Alerta en la bandeja de administración\n(regla propuesta por el equipo)
+    M6 -> M6 : Alerta en la bandeja de administración\n(D2 resuelta: acceso autorizado y revisión manual auditada)
   end
 else El importe no coincide
   M5 -> M5 : Registra el importe abonado y abre una incidencia por la diferencia

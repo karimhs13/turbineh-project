@@ -133,7 +133,7 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 - **Las alertas usan un conjunto cerrado de condiciones parametrizables**, sin motores de procesos ni IA (NFR-19, A-13).
 - **Los objetivos y el reporting son informativos**: no modifican nunca la facturación (A-03, NFR-18).
 - Las notificaciones internas se pueden recibir en tiempo real o en resumen diario (NFR-40).
-- **A quién llega una alerta (D2):** al responsable de la cartera si es uno solo; si hay varias carteras implicadas o ninguna, a la bandeja de administración. Estados leída, atendida y resuelta, y prioridad (CU-39).
+- **A quién llega una alerta (D2, Q-09 resuelta):** al responsable si hay uno único en una cartera; si hay varias carteras o no hay responsable único, a la bandeja de administración con acceso autorizado. El cobro se mantiene sin conciliar hasta revisión manual; acceso y asignación quedan auditados (CU-39).
 - **Cada alerta enlaza con lo que la originó (D6):** el movimiento de cobro dudoso o la incidencia de entrega, para saltar directamente a resolverlo.
 - **Prioriza:** seguridad, trazabilidad, usabilidad.
 - **Dependencias:** M1 (usuarios), M3, M4 y M5 (las operaciones sujetas a aprobación).
@@ -186,7 +186,7 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 
 - **El gestor de base de datos.** Nuestro E-R usa tipos de PostgreSQL y el de Marcos genera DDL de Oracle. Hay que fijar uno para la entrega.
 - **Cómo se comunican los módulos entre sí.** Nuestros diagramas usan llamadas directas entre módulos. Marcos propone un bus de eventos de dominio. Conviene decidir uno de los dos o documentar por qué se mezclan.
-- **Estados de factura.** El [UML revisado](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml) distingue el ciclo de la factura del resultado de entrega. El criterio global de entrega parcial sigue pendiente (Q-10).
+- **Estado global de entrega (Q-10 resuelta):** el UML y el E-R separan la entrega del ciclo de vida y cobro. La factura queda ENTREGADA solo cuando todos los destinatarios confirman el PDF; los resultados mixtos quedan PARCIALES.
 
 ## Trazabilidad
 | Caso de uso | Componentes que cooperan |

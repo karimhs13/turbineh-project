@@ -123,7 +123,7 @@ note right of REGISTRO_ENVIO
 <b>Varios destinatarios</b>
 Un registro por factura y destinatario; el resultado de cada intento
 vive en INTENTO_ENVIO. FACTURA.estado_entrega se calcula con el
-resultado de todos los destinatarios (ENTREGADA, PARCIAL o FALLIDA).
+resultado de todos los destinatarios (PENDIENTE, ENTREGADA, PARCIAL o FALLIDA), con el criterio acordado en Q-10.
 El aviso por WhatsApp no cuenta como entrega del PDF.
 end note
 @enduml

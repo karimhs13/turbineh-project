@@ -615,7 +615,7 @@ endlegend
 <a id="d08"></a>
 ## Diagrama 8. M6 · Trabajo diario
 
-La bandeja de CU-39 da acceso al movimiento pendiente de conciliación. El destino entre distintas carteras se recoge en Q-09.
+La bandeja de CU-39 da acceso al movimiento pendiente de conciliación. Si hay varias carteras o no existe un responsable único, la alerta se deriva a administración con acceso autorizado y revisión manual auditada.
 
 **Casos de uso representados:** CU-38, CU-39, CU-40, CU-34
 

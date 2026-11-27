@@ -12,4 +12,4 @@ El modelo conserva los siete módulos del UML refinado. La revisión incorpora l
 
 La separación de tablas intermedias y las restricciones de unicidad se detallan en el E‑R. El UML expresa las asociaciones y responsabilidades del dominio. Las secuencias resumen algunas llamadas con el nombre del módulo que las realiza.
 
-Las preguntas sobre alertas entre carteras y entrega parcial siguen pendientes de validación (Q-09 y Q-10). Se recogen en el [registro de cambios](../entrega2/cambios_entrega1.md).
+Q-09 y Q-10 quedaron resueltas por decisión del equipo; los criterios acordados están en el [registro de cambios](../entrega2/cambios_entrega1.md).

@@ -49,7 +49,7 @@ class NotificacionInterna {
 note right of NotificacionInterna
   CU-35 y CU-39: la alerta de un cobro dudoso enlaza
   con el movimiento pendiente de revisión.
-  Q-09: por validar el destinatario entre carteras.
+  Q-09 resuelta: La alerta va a la bandeja de administración cuando los candidatos pertenecen a varias carteras o no hay un responsable único. Solo acceden roles administrativos autorizados; el movimiento queda pendiente de conciliación manual y se auditan el acceso y la asignación.
 end note
 
 class ComentarioInterno {

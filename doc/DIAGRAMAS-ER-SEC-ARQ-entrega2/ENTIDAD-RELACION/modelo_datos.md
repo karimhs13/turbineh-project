@@ -115,7 +115,7 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 - estado IN ('BORRADOR','PENDIENTE_APROBACION','LISTA_PARA_EMITIR','EMITIDA','PAGADA','VENCIDA','ANULADA','RECTIFICADA','INCOBRABLE')
 - fecha_vencimiento se fija al emitir y no cambia si luego cambian las condiciones de la suscripción (CU-22, RB-03)
 - estado_entrega IN ('PENDIENTE','ENTREGADA','PARCIAL','FALLIDA'): es independiente de estado y lo recalcula el módulo 7 tras cada intento
-- Cuando se confirma una entrega del PDF y falla otra, se registra PARCIAL. La condición para considerar la factura notificada globalmente sigue pendiente (Q-10). Un aviso por WhatsApp se registra aparte.
+- El estado de entrega se calcula sobre los destinatarios previstos del registro de envío: ENTREGADA cuando todos confirman el PDF; PARCIAL cuando al menos uno lo confirma pero no todos; FALLIDA cuando ninguno lo confirma y todos los intentos han terminado sin entrega; PENDIENTE cuando ninguno lo ha confirmado y queda algún intento sin resolver. El aviso de WhatsApp no cuenta como entrega del PDF.
 - tipo IN ('RECURRENTE','PUNTUAL','MIGRADA')
 - UNIQUE (id_serie, numero_factura); el número se asigna al emitir (RB-14).
 - periodo_facturado identifica el mes de servicio. Unicidad por suscripción y periodo para la mensualidad ordinaria. Al reanudar el lote se omiten las ya emitidas y se recuperan las pendientes (CU-25).
@@ -282,11 +282,11 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 | CU-52 | (consulta, sin tablas propias) | Lectura de deuda por API sobre `FACTURA` y `EVENTO_COBRO`. |
 | CU-54 | `SOLICITUD_ANONIMIZACION`, `PERSONA_CONTACTO.fecha_anonimizacion`, `REGISTRO_AUDITORIA` | Anonimización de contactos, aparte de la baja (D3, D4, D5). |
 
-## Decisiones abiertas
-El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones pendientes de validación. Las principales para este modelo son las siguientes.
+## Decisiones del modelo y puntos abiertos
+El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones cerradas y los puntos que siguen abiertos. Las principales para este modelo son las siguientes.
 
-- **D1 / Q-10.** Criterio global de entrega si solo una parte de los destinatarios recibe el PDF.
-- **D2** Una alerta va al responsable si hay uno solo y a la bandeja de administración si no.
+- **D1 / Q-10 resuelta.** El estado global se calcula con todos los destinatarios del registro de envío según el criterio cerrado en la fila Q-10 del registro de cambios.
+- **D2 / Q-09 resuelta.** Una alerta va al responsable único de una cartera; si afecta a varias carteras o no hay responsable único, va a la bandeja de administración con acceso autorizado. El cobro requiere revisión manual y se auditan el acceso y la asignación.
 - **D3** Qué se anonimiza (solo datos personales de contactos; no los datos fiscales de la empresa ni las facturas) y que **no se fija ningún plazo legal de retención**: no figura en la documentación del cliente y no se ha inventado.
 - **D5** Alcance CLIENTE o PERSONA cuando un contacto comparte varias empresas.
 - **Relaciones del diagrama de dominio sin tabla propia:** 14 relaciones del diagrama de dominio no tienen todavía un equivalente explícito en este modelo. Está pendiente revisar con el equipo si alguna debe materializarse como clave foránea o tabla.
