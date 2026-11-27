@@ -1,0 +1,299 @@
+@startuml 07_automatizacion_comunicaciones_configuracion
+title Módulo 7: Automatización, Comunicaciones y Configuración Global — TurbineH
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam nodesep 55
+skinparam ranksep 55
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  HeaderBackgroundColor #E2E8F0
+  FontColor #0F172A
+  AttributeFontColor #1E293B
+}
+
+skinparam interface {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+  HeaderBackgroundColor #DBEAFE
+}
+
+skinparam enum {
+  BackgroundColor #FFFBEB
+  BorderColor #B45309
+  HeaderBackgroundColor #FEF3C7
+}
+
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #CA8A04
+  FontSize 11
+}
+
+package "M7: Automatización, Comunicaciones y Configuración Global" as M7 {
+
+  enum TipoCanalEnvio {
+    EMAIL
+    WHATSAPP_SIMULADO
+  }
+
+  enum TipoComunicacion {
+    ENVIO_FACTURA
+    RECORDATORIO_PREVIO
+    RECORDATORIO_VENCIMIENTO
+    RECORDATORIO_IMPAGO
+    AVISO_CONTINGENCIA_WHATSAPP
+    PRUEBA
+  }
+
+  enum EstadoEntrega {
+    EN_COLA
+    ENVIADO
+    ENTREGADO
+    REBOTADO
+    FALLIDO
+    OMITIDO_SIN_CONSENTIMIENTO
+  }
+
+  enum TipoProcesoAutomatico {
+    FACTURACION_MENSUAL
+    RECORDATORIOS_PAGO
+    CONCILIACION_COBROS
+    IMPORTACION_CLIENTES_CSV
+    MIGRACION_FACTURAS
+    LIMPIEZA_TEMPORALES
+  }
+
+  enum EstadoEjecucion {
+    PENDIENTE
+    PROCESANDO
+    COMPLETADO
+    COMPLETADO_CON_ERRORES
+    FALLIDO
+  }
+
+  enum EstadoCopiaSeguridad {
+    EN_PROGRESO
+    COMPLETADA
+    VERIFICADA
+    DANADA
+    RESTAURADA
+  }
+
+  interface CanalMensajeria {
+    + obtenerTipoCanal(): TipoCanalEnvio
+    + enviar(intento: IntentoEnvio, adjuntoPDF: Byte[]): EstadoEntrega
+    + enviarPrueba(destino: String, contenido: String): Boolean
+    + verificarDisponibilidad(): Boolean
+  }
+
+  class AdaptadorCorreo {
+    - servidorSMTP: String
+    - remitentePorDefecto: String
+    - activo: Boolean
+    --
+    + obtenerTipoCanal(): TipoCanalEnvio
+    + enviar(intento: IntentoEnvio, adjuntoPDF: Byte[]): EstadoEntrega
+    + enviarPrueba(destino: String, contenido: String): Boolean
+    + verificarDisponibilidad(): Boolean
+  }
+
+  class AdaptadorWhatsAppSimulado {
+    - endpointSimulado: String
+    - activo: Boolean
+    --
+    + obtenerTipoCanal(): TipoCanalEnvio
+    + enviar(intento: IntentoEnvio, adjuntoPDF: Byte[]): EstadoEntrega
+    + enviarPrueba(destino: String, contenido: String): Boolean
+    + verificarDisponibilidad(): Boolean
+  }
+
+  class IntentoEnvio {
+    - id: UUID
+    - canal: TipoCanalEnvio
+    - tipoComunicacion: TipoComunicacion
+    - nombreDestinatarioSnapshot: String
+    - destinoSnapshot: String
+    - estadoEntrega: EstadoEntrega
+    - esReintento: Boolean
+    - numeroIntento: Integer
+    - consentimientoVerificado: Boolean
+    - acreditaEntregaPDF: Boolean
+    - motivoFallo: String
+    - plantillaVersionUsada: Integer
+    - fechaProgramadaUTC: DateTime
+    - fechaEjecucionUTC: DateTime
+    --
+    + registrarResultado(estado: EstadoEntrega, motivo: String): void
+    + crearReintento(nuevoDestino: String): IntentoEnvio
+    + crearAvisoContingenciaWhatsApp(telefono: String, consentimiento: Boolean): IntentoEnvio
+  }
+
+  class PlantillaNotificacion {
+    - id: UUID
+    - codigoPlantilla: String
+    - tipoComunicacion: TipoComunicacion
+    - idioma: String
+    - asunto: String
+    - cuerpoConVariables: String
+    - version: Integer
+    - activa: Boolean
+    - fechaModificacionUTC: DateTime
+    --
+    + validarVariables(): List<String>
+    + renderizarPrevisualizacion(datos: Map): String
+    + restaurarVersion(): PlantillaNotificacion
+  }
+
+  class ReglaAlertaCorporativa {
+    - id: UUID
+    - codigoCondicion: String
+    - descripcion: String
+    - umbralImporte: Decimal
+    - umbralPorcentaje: Decimal
+    - diasMargen: Integer
+    - activa: Boolean
+    --
+    + evaluarCondicion(contexto: Map): Boolean
+    + previsualizarImpacto(): List<UUID>
+  }
+
+  class PreferenciaNotificacion {
+    - id: UUID
+    - tipoEvento: String
+    - canalEnAplicacion: Boolean
+    - canalEmail: Boolean
+    - frecuenciaEntrega: String
+  }
+
+  class CalendarioLaboral {
+    - id: UUID
+    - paisISO: String
+    - fechaFestivo: LocalDate
+    - descripcion: String
+    - recurrenteAnual: Boolean
+    --
+    + esDiaLaborable(fecha: LocalDate): Boolean
+    + obtenerSiguienteDiaLaborable(fecha: LocalDate): LocalDate
+  }
+
+  class EmpresaEmisora {
+    - id: UUID
+    - razonSocial: String
+    - identificadorFiscal: String
+    - direccionFiscal: String
+    - paisISO: String
+    - emailSoporte: String
+    - telefonoSoporte: String
+    - rutaLogoCorporativo: String
+    - divisaBaseReporting: String
+    - activa: Boolean
+  }
+
+  class ConfiguracionGlobal {
+    - id: UUID
+    - dominioCorporativoPermitido: String
+    - plazoPagoDefectoDias: Integer
+    - cadenciaRecordatoriosJSON: String
+    - umbralAprobacionImporte: Decimal
+    - umbralAprobacionDescuentoPct: Decimal
+    - porcentajeDesviacionFactura: Decimal
+    - expiracionSesionMinutos: Integer
+    - maxIntentosLoginFallidos: Integer
+    - diasRetencionTemporales: Integer
+    - version: Integer
+    - fechaActualizacionUTC: DateTime
+    --
+    + validarParametros(): Boolean
+    + aplicarAFuturo(): void
+  }
+
+  class EjecucionProcesoAutomatico {
+    - id: UUID
+    - tipoProceso: TipoProcesoAutomatico
+    - claveIdempotenciaLote: String
+    - estado: EstadoEjecucion
+    - totalProcesados: Integer
+    - totalExitosos: Integer
+    - totalFallidos: Integer
+    - resumenErroresJSON: String
+    - tiempoEjecucionMs: Long
+    - fechaInicioUTC: DateTime
+    - fechaFinUTC: DateTime
+    --
+    + reanudarTrasCaida(): void
+    + registrarFalloIndividual(entidadId: UUID, motivo: String): void
+  }
+
+  class CopiaSeguridad {
+    - id: UUID
+    - tipoCopia: String
+    - entornoDestino: String
+    - estado: EstadoCopiaSeguridad
+    - incluyeDocumentosPDF: Boolean
+    - rutaAlmacenamiento: String
+    - hashIntegridadSHA256: String
+    - tamanoBytes: Long
+    - fechaCreacionUTC: DateTime
+    - fechaVerificacionUTC: DateTime
+    --
+    + verificarIntegridad(): Boolean
+    + restaurarEn(entorno: String): Boolean
+  }
+
+  ' Realización de interfaces
+  CanalMensajeria <|.. AdaptadorCorreo
+  CanalMensajeria <|.. AdaptadorWhatsAppSimulado
+
+  ' Relaciones internas del Módulo 7
+  IntentoEnvio "0..*" --> "1" CanalMensajeria : enviadoMediante >
+  IntentoEnvio "0..*" --> "0..1" PlantillaNotificacion : usaPlantilla >
+  IntentoEnvio "0..*" --> "0..1" IntentoEnvio : reintentoOContingenciaDe (NFR-38) >
+  PlantillaNotificacion "0..1" --> "0..1" PlantillaNotificacion : versionAnterior (CU-48) >
+
+  EjecucionProcesoAutomatico "1" -- "0..*" IntentoEnvio : dispara >
+
+  ConfiguracionGlobal "1" -- "1..*" EmpresaEmisora : gestionaEmisora (A-02) >
+  ConfiguracionGlobal "1" -- "0..*" ReglaAlertaCorporativa : define (NFR-19) >
+  ConfiguracionGlobal "1" -- "0..*" CalendarioLaboral : consulta (RB-03) >
+
+  CanalMensajeria ..> TipoCanalEnvio
+  IntentoEnvio ..> TipoCanalEnvio
+  IntentoEnvio ..> TipoComunicacion
+  IntentoEnvio ..> EstadoEntrega
+  PlantillaNotificacion ..> TipoComunicacion
+  EjecucionProcesoAutomatico ..> TipoProcesoAutomatico
+  EjecucionProcesoAutomatico ..> EstadoEjecucion
+  CopiaSeguridad ..> EstadoCopiaSeguridad
+
+  note bottom of IntentoEnvio
+    **FR-59 / RB-09 / RB-13 / RB-20 / CU-23 / CU-24 / CU-33 (Corrección Entrega 1):**
+    Congela destinatario/dirección en cada intento. Tras un rebote de correo
+    intenta aviso complementario por WhatsApp simulado si hay teléfono válido
+    y consentimiento (una vez en recordatorios). acreditaEntregaPDF = false en
+    WhatsApp: no acredita entrega del PDF ni cierra la incidencia.
+    Un rebote individual no invalida entregas confirmadas a otros contactos (Q-10).
+  end note
+
+  note bottom of EjecucionProcesoAutomatico
+    **FR-35 / FR-43 / FR-78 / FR-91 / NFR-32 / NFR-47:**
+    Tolerante a fallos e idempotente ante caídas (Q-05):
+    aísla excepciones individuales sin detener el lote y
+    alimenta el panel de salud junto con CopiaSeguridad (CU-50).
+  end note
+}
+
+@enduml
