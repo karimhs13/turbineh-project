@@ -1,0 +1,87 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="39D3A8D7-440C-32D6-C10F-C57B41783A94" name="SEGMENTO">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>4CE55EB9-0EE1-E2ED-6A34-804E8156391A</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id segmento" id="FF1798A6-D115-63D2-805F-2D0632547CEB">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>16D19C52-C467-0887-4F95-6832F7F8ED89</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7F7B55AE-B810-38DC-8A97-F8D308658B8E</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="E51ACAF9-5FA5-073D-CA3E-A1CB6C450000">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>7143AB5D-0871-3C83-91C9-A5FE8CE81483</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6BD7CE24-F1FA-E9E2-72B6-7E2258525080</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="criterio" id="2F8463BC-5FEC-3BDB-A747-EF6FAF792D0E">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>0DC50842-2C8D-F363-CD83-0EB1D157805D</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>59B8A372-0349-4B16-84B5-6267FD18EDA4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="D218CF50-8E96-5E03-59E3-E3A64D1D5E1A" name="pk segmento">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>B291BF17-D718-3F60-89AD-07CC39F7EB89</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>FF1798A6-D115-63D2-805F-2D0632547CEB</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="7F435391-D5AF-3A30-5833-473E30E7D5A8" name="uk segmento nombre">
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 09:02:39 UTC</createdTime>
+<generatorID>E015A613-170F-7999-B2EF-961508B1C888</generatorID>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<engineerTo>
+<item key="B6347398-E829-9946-F65D-E67A4D702665" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>E51ACAF9-5FA5-073D-CA3E-A1CB6C450000</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

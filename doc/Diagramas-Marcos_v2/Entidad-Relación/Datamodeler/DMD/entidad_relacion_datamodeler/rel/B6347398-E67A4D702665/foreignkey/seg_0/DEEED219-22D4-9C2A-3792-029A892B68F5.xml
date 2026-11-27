@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="DEEED219-22D4-9C2A-3792-029A892B68F5" containerWithKeyObject="0363FA54-252A-D07E-85F5-5AE06135C102" localFKIndex="10540471-705D-D2AB-0598-D7CA7036F664" name="fk_factura_cliente">
+<sourceDDLFile>01_modelo_fisico_datamodeler.sql</sourceDDLFile>
+<createdBy>marco</createdBy>
+<createdTime>2026-11-26 08:27:37 UTC</createdTime>
+<ownerDesignName>entidad_relacion_datamodeler</ownerDesignName>
+<importedID>8244E13F-01A3-6EEE-FF45-81ADD306388A</importedID>
+<referredTableLongName>CLIENTE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>8E9C391D-85B5-839A-003B-D1A849678902</referredTableID>
+<keyObject>B1BA1A62-142E-D501-87DC-8E418F9B13EB</keyObject>
+<referredKeyID>B1BA1A62-142E-D501-87DC-8E418F9B13EB</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_cliente</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>
