@@ -1,7 +1,6 @@
 # Informe Scrum: Entrega 2
  
 ## 1. Identificación del equipo 
-####Falta elegir srum master
 
 | Nombre y apellidos | Rol | 
 |---|---| 
