@@ -1,4 +1,3 @@
-
 @startuml
 
 title Módulo 6 - Operativa Diaria, Aprobaciones y Reporting
@@ -7,6 +6,7 @@ class SolicitudAprobacion {
   - id: int
   - fechaSolicitud: DateTime
   - motivo: String
+  - tipoOperacion: String
   - estado: EstadoSolicitud
   - comentariosResolucion: String
   - fechaResolucion: DateTime
@@ -37,11 +37,20 @@ class NotificacionInterna {
   - fechaCreacion: DateTime
   - tipo: TipoNotificacion
   - canal: CanalNotificacion
-  - leida: boolean
+  - prioridad: Prioridad
+  - estado: EstadoNotificacion
+  - destinatarioTipo: String
 
   + enviarNotificacion(): void
   + marcarComoLeida(): void
+  + resolver(): void
 }
+
+note right of NotificacionInterna
+  CU-35 y CU-39: la alerta de un cobro dudoso enlaza
+  con el movimiento pendiente de revisión.
+  Q-09: por validar el destinatario entre carteras.
+end note
 
 class ComentarioInterno {
   - id: int
@@ -97,6 +106,19 @@ enum TipoCondicionAlerta {
 }
 
 ' Atributo de tipos de notificacion
+enum Prioridad {
+  BAJA
+  MEDIA
+  ALTA
+}
+
+enum EstadoNotificacion {
+  PENDIENTE
+  LEIDA
+  ATENDIDA
+  RESUELTA
+}
+
 enum TipoNotificacion {
   INFORMATIVA
   ALERTA
@@ -129,11 +151,11 @@ enum FormatoInforme {
 
 ' Relaciones internas del Módulo 6
 ReglaAlertaCorporativa "0..1" -- "0..*" NotificacionInterna : dispara
-ComentarioInterno "1" ..> "0..*" NotificacionInterna : genera aviso por mencion en
+ComentarioInterno "0..1" ..> "0..*" NotificacionInterna : genera aviso por mencion en
 
 note bottom of SolicitudAprobacion
-  El solicitante y el aprobador
-  deben ser usuarios diferentes.
+  Cada solicitud identifica una sola operacion.
+  Sin autoaprobacion por encima del umbral (RB-07).
 end note
 
 @enduml

@@ -31,6 +31,10 @@ else Con solicitud documentada
   M2 -> M2 : Delimita el vínculo afectado: los contactos del cliente\n(alcance CLIENTE) o todos los vínculos de la persona (alcance PERSONA)
   M2 -> M4 : ¿Hay facturas pendientes de cobro?
   M4 --> M2 : Sí o no
+  opt Hay facturas pendientes de cobro
+    M2 -> M2 : Identifica los datos mínimos justificados para el recobro
+    M2 --> UI : Advierte que esos datos se conservan para el seguimiento
+  end
   opt Alcance PERSONA
     M2 -> M6 : Avisa a los responsables de las empresas afectadas
   end
@@ -40,7 +44,7 @@ else Con solicitud documentada
   M2 -> BD : Solicitud CONFIRMADA (quién y cuándo)
   loop Para cada contacto afectado
     alt Solo trabaja para esta empresa (o alcance PERSONA)
-      M2 -> BD : Anonimiza nombre, email y teléfono
+      M2 -> BD : Anonimiza los datos personales incluidos en la solicitud\nconservando el mínimo de recobro cuando corresponda
       M2 -> M7 : Anonimiza el destinatario de sus envíos ya registrados\n(se conservan fecha, canal y resultado)
     else Tiene vínculos con otras empresas
       M2 -> BD : Desactiva solo este vínculo\n(los demás no se tocan)

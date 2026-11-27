@@ -1,4 +1,3 @@
-
 @startuml
 
 title Módulo 4 - Facturación y Documentos Contables
@@ -7,7 +6,10 @@ class Factura {
   - id: int
   - numeroFactura: String
   - fechaEmision: Date
+  - fechaVencimiento: Date
+  - periodoFacturado: Date
   - estado: EstadoFactura
+  - estadoEntrega: EstadoEntrega
   - tipo: TipoFactura
   - datosFiscalesEmision: String
   - categoria: String
@@ -93,8 +95,21 @@ class TasaCambioHistorica {
 ' Atributo de estados de la factura
 enum EstadoFactura {
   BORRADOR
+  PENDIENTE_APROBACION
+  LISTA_PARA_EMITIR
   EMITIDA
+  VENCIDA
+  PAGADA
   ANULADA
+  RECTIFICADA
+  INCOBRABLE
+}
+
+enum EstadoEntrega {
+  PENDIENTE
+  ENTREGADA
+  PARCIAL
+  FALLIDA
 }
 
 ' Atributo de tipos de factura
@@ -120,15 +135,13 @@ enum TipoRectificacion {
 }
 
 ' Relaciones internas del Módulo 4
-
 Factura "0..1" *-- "0..*" LineaFactura : desglosa
 Presupuesto "0..1" *-- "0..*" LineaFactura : detalla
 SerieNumeracion "0..1" -- "0..*" Factura : numera
 Factura "1" -- "0..*" FacturaRectificativa : es rectificada por
 Presupuesto "0..1" -- "0..1" Factura : se convierte en
 ConceptoCatalogo "0..1" -- "0..*" LineaFactura : sirve de base a
-TasaCambioHistorica "1" -- "0..*" Factura : fija conversion de
-
+TasaCambioHistorica "0..1" -- "0..*" Factura : fija conversion de
 
 note bottom of LineaFactura
   Cada linea pertenece a una Factura

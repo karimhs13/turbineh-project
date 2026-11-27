@@ -1998,9 +1998,11 @@ Este documento especifica, siguiendo la plantilla de la asignatura, los casos de
 #### FA-2 — Cliente sin contacto de facturación
 
 **Se produce en:** paso 4 del flujo principal.  
-**Condición:** el cliente no tiene un contacto válido.
+**Condición:** el cliente no tiene ningún canal de envío utilizable.
 
-1. **Sistema:** genera la factura, marca el envío como no posible y avisa al responsable.
+1. **Sistema:** genera y emite la factura, la registra con el estado de entrega pendiente y crea una incidencia para el responsable del cliente.
+2. **Sistema:** no intenta el envío por un canal cuyo destino no sea válido. Correo electrónico y WhatsApp se evalúan por separado; WhatsApp requiere, además, número válido y consentimiento registrado.
+3. **Sistema:** al registrar o corregir un contacto, permite reanudar el envío pendiente por el canal que ya sea utilizable y conserva el resultado de cada intento.
 
 **Continuación:** el caso de uso continúa en el paso 5 del flujo principal.
 

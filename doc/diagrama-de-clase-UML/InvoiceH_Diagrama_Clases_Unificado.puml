@@ -113,17 +113,48 @@ package "Módulo 2 - Clientes y Estructura Comercial" {
     + actualizarDatos(): void
   }
 
+  class AsignacionCliente {
+    - fechaAsignacion: DateTime
+  }
+
+  class ClienteContacto {
+    - rol: String
+    - idioma: String
+    - activo: boolean
+    - consentimientoWhatsApp: boolean
+    - fechaConsentimiento: DateTime
+    + registrarConsentimiento(): void
+  }
+
+  class SolicitudAnonimizacion {
+    - alcance: String
+    - documentoSolicitud: String
+    - estado: String
+    - fechaSolicitud: Date
+    - fechaConfirmacion: DateTime
+    - fechaEjecucion: DateTime
+    - camposAnonimizados: String
+    + confirmar(): void
+    + registrarEjecucion(): void
+  }
+
+  note right of SolicitudAnonimizacion
+    CU-54: solicitud documentada y confirmación del administrador.
+    Se delimita el vínculo si el contacto representa a varias empresas.
+    Se conserva el mínimo de datos justificado para recobrar deuda pendiente.
+    Se preservan el PDF original, los datos de emisión y la auditoría.
+  end note
+
   class PersonaContacto {
     - id: int
     - nombre: String
     - email: String
     - telefono: String
-    - rol: String
+    - telefonoValido: boolean
     - activo: boolean
-    - consentimiento: boolean
+    - fechaAnonimizacion: DateTime
 
     + actualizarContacto(): void
-    + registrarConsentimiento(): void
   }
 
   class EtiquetaOperativa {
@@ -155,14 +186,20 @@ package "Módulo 2 - Clientes y Estructura Comercial" {
 
   ' Atributo de estados del cliente
   enum EstadoCliente {
+    PENDIENTE_VALIDACION
     ACTIVO
+    BAJA_SOLICITADA
     INACTIVO
     BLOQUEADO
   }
 
   ' Relaciones internas del Módulo 2
   Cliente "1" *-- "1" DatosFiscales : posee
-  Cliente "1..*" -- "0..*" PersonaContacto : se comunica mediante
+  Cliente "1" -- "0..1" AsignacionCliente : asignacion principal
+  Cliente "1" -- "0..*" ClienteContacto : vincula
+  PersonaContacto "1" -- "0..*" ClienteContacto : representa
+  Cliente "1" -- "0..*" SolicitudAnonimizacion : es objeto de
+  PersonaContacto "0..1" -- "0..*" SolicitudAnonimizacion : puede ser objeto de
   Cliente "0..*" -- "0..*" EtiquetaOperativa : clasificado con
   Cliente "1" *-- "0..*" CentroCoste : estructura proyectos en
   Cliente "1" *-- "0..*" DocumentoAdjunto : adjunta
@@ -194,6 +231,7 @@ package "Módulo 3 - Suscripciones, Planes y Tarifas" {
     - id: int
     - fechaInicio: Date
     - fechaFin: Date
+    - fechaBajaEfectiva: Date
     - estado: EstadoSuscripcion
     - condicionesPago: String
     - prorrateoInicial: decimal
@@ -258,7 +296,10 @@ package "Módulo 4 - Facturación y Documentos Contables" {
     - id: int
     - numeroFactura: String
     - fechaEmision: Date
+    - fechaVencimiento: Date
+    - periodoFacturado: Date
     - estado: EstadoFactura
+    - estadoEntrega: EstadoEntrega
     - tipo: TipoFactura
     - datosFiscalesEmision: String
     - categoria: String
@@ -344,8 +385,21 @@ package "Módulo 4 - Facturación y Documentos Contables" {
   ' Atributo de estados de la factura
   enum EstadoFactura {
     BORRADOR
+    PENDIENTE_APROBACION
+    LISTA_PARA_EMITIR
     EMITIDA
+    VENCIDA
+    PAGADA
     ANULADA
+    RECTIFICADA
+    INCOBRABLE
+  }
+
+  enum EstadoEntrega {
+    PENDIENTE
+    ENTREGADA
+    PARCIAL
+    FALLIDA
   }
 
   ' Atributo de tipos de factura
@@ -377,7 +431,7 @@ package "Módulo 4 - Facturación y Documentos Contables" {
   Factura "1" -- "0..*" FacturaRectificativa : es rectificada por
   Presupuesto "0..1" -- "0..1" Factura : se convierte en
   ConceptoCatalogo "0..1" -- "0..*" LineaFactura : sirve de base a
-  TasaCambioHistorica "1" -- "0..*" Factura : fija conversion de
+  TasaCambioHistorica "0..1" -- "0..*" Factura : fija conversion de
 
   note bottom of LineaFactura
     Cada linea pertenece a una Factura
@@ -431,6 +485,8 @@ package "Módulo 5 - Pagos, Conciliación e Incidencias" {
     - motivo: String
     - fechaApertura: Date
     - fechaRevision: Date
+    - prioridad: Prioridad
+    - resolucion: String
     - estado: EstadoIncidencia
     - recordatoriosPausados: boolean
 
@@ -506,6 +562,7 @@ package "Módulo 6 - Operativa Diaria, Aprobaciones y Reporting" {
     - id: int
     - fechaSolicitud: DateTime
     - motivo: String
+    - tipoOperacion: String
     - estado: EstadoSolicitud
     - comentariosResolucion: String
     - fechaResolucion: DateTime
@@ -536,11 +593,20 @@ package "Módulo 6 - Operativa Diaria, Aprobaciones y Reporting" {
     - fechaCreacion: DateTime
     - tipo: TipoNotificacion
     - canal: CanalNotificacion
-    - leida: boolean
+    - prioridad: Prioridad
+    - estado: EstadoNotificacion
+    - destinatarioTipo: String
 
     + enviarNotificacion(): void
     + marcarComoLeida(): void
+    + resolver(): void
   }
+
+  note right of NotificacionInterna
+    CU-35 y CU-39: la alerta de un cobro dudoso enlaza
+    con el movimiento pendiente de revisión.
+    Q-09: por validar el destinatario entre carteras.
+  end note
 
   class ComentarioInterno {
     - id: int
@@ -596,6 +662,19 @@ package "Módulo 6 - Operativa Diaria, Aprobaciones y Reporting" {
   }
 
   ' Atributo de tipos de notificacion
+  enum Prioridad {
+    BAJA
+    MEDIA
+    ALTA
+  }
+
+  enum EstadoNotificacion {
+    PENDIENTE
+    LEIDA
+    ATENDIDA
+    RESUELTA
+  }
+
   enum TipoNotificacion {
     INFORMATIVA
     ALERTA
@@ -628,11 +707,11 @@ package "Módulo 6 - Operativa Diaria, Aprobaciones y Reporting" {
 
   ' Relaciones internas del Módulo 6
   ReglaAlertaCorporativa "0..1" -- "0..*" NotificacionInterna : dispara
-  ComentarioInterno "1" ..> "0..*" NotificacionInterna : genera aviso por mencion en
+  ComentarioInterno "0..1" ..> "0..*" NotificacionInterna : genera aviso por mencion en
 
   note bottom of SolicitudAprobacion
-    El solicitante y el aprobador
-    deben ser usuarios diferentes.
+    Cada solicitud identifica una sola operacion.
+    Sin autoaprobacion por encima del umbral (RB-07).
   end note
 }
 
@@ -691,6 +770,8 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
 
   class RegistroEnvio {
     - id: int
+    - nombreDestinatario: String
+    - claveAviso: String
     - destinatario: String
     - fechaEnvio: DateTime
     - canal: CanalEnvio
@@ -703,8 +784,30 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
     + consultarResultado(): String
   }
 
+  class IntentoEnvio {
+    - fechaIntento: DateTime
+    - tipoIntento: String
+    - canal: CanalEnvio
+    - destinoUsado: String
+    - resultado: String
+  }
+
+  note right of IntentoEnvio
+    CU-23 y CU-24: registrar cada intento por destinatario.
+    Tras un fallo de correo, WhatsApp exige teléfono válido
+    y consentimiento en el vínculo con el cliente.
+    Confirmar el aviso no acredita la entrega del PDF.
+  end note
+
+  class CopiaSeguridad {
+    - fechaGeneracion: DateTime
+    - rutaArchivo: String
+    - estado: String
+  }
+
   class PaqueteExportacionGestoria {
     - id: int
+    - version: int
     - fechaGeneracion: DateTime
     - periodoInicio: Date
     - periodoFin: Date
@@ -753,7 +856,7 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
   ' Atributo de canales de envio
   enum CanalEnvio {
     EMAIL
-    SMS
+    WHATSAPP
   }
 
   ' Atributo de estados del envio
@@ -774,13 +877,15 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
   enum EstadoExportacion {
     PENDIENTE
     GENERADO
-    EXPORTADO
+    DESCARGADO
     ERROR
   }
 
   ' Relaciones internas del Módulo 7
   PlantillaNotificacion "1" -- "0..*" RegistroEnvio : se genera a partir de
-  TareaBatch "1" -- "0..*" RegistroEnvio : desencadena ejecuciones masivas de
+  TareaBatch "1" -- "0..*" CopiaSeguridad : genera
+  RegistroEnvio "1" *-- "0..*" IntentoEnvio : conserva
+  TareaBatch "0..1" -- "0..*" RegistroEnvio : desencadena ejecuciones masivas de
   PeriodoContable "1" -- "0..*" PaqueteExportacionGestoria : agrupa datos contables de
   CalendarioLaboral "1" ..> "0..*" RegistroEnvio : ajusta fecha de envio segun
 }
@@ -798,10 +903,20 @@ SolicitudAprobacion "0..*" -- "0..1" Usuario : aprueba
 Usuario "1" -- "0..*" ComentarioInterno : redacta
 Usuario "1" -- "0..*" VistaGuardadaInforme : guarda
 Usuario "1" -- "0..*" ReglaAlertaCorporativa : configura
-Usuario "1" -- "0..*" NotificacionInterna : recibe
-Usuario "1" -- "0..*" PropuestaAjuste : evalua
+Usuario "0..1" -- "0..*" NotificacionInterna : recibe
+Usuario "0..1" -- "0..*" PropuestaAjuste : evalua
 Cliente "0..1" -- "0..*" ComentarioInterno : tiene comentarios
 Factura "0..1" -- "0..*" ComentarioInterno : tiene comentarios
 Factura "0..1" -- "0..*" RegistroEnvio : se comunica mediante
+PersonaContacto "0..1" -- "0..*" RegistroEnvio : destinatario
+Usuario "1" -- "0..*" AsignacionCliente : asume cartera
+Usuario "0..1" -- "0..*" SolicitudAnonimizacion : confirma
+Cliente "1" -- "0..*" IncidenciaFacturacion : tiene incidencias
+Usuario "0..1" -- "0..*" IncidenciaFacturacion : atiende
+Factura "0..1" -- "0..*" SolicitudAprobacion : es objeto de
+PropuestaAjuste "0..1" -- "0..*" SolicitudAprobacion : es objeto de
+ExpedienteIncobrable "0..1" -- "0..*" SolicitudAprobacion : es objeto de
+EventoCobro "0..1" -- "0..*" NotificacionInterna : origina
+IncidenciaFacturacion "0..1" -- "0..*" NotificacionInterna : origina
 
 @enduml

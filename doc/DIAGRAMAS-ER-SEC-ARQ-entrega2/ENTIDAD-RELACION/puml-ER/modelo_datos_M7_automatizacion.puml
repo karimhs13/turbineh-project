@@ -73,7 +73,7 @@ entity "INTENTO_ENVIO" as INTENTO_ENVIO {
   * tipo_intento : VARCHAR(10)
   * canal : VARCHAR(10)
   * destino_usado : VARCHAR(150)
-  * resultado : VARCHAR(12)
+  * resultado : VARCHAR(15)
     detalle_proveedor : VARCHAR(255)
 }
 entity "PAQUETE_EXPORTACION_GESTORIA" as PAQUETE_EXPORTACION_GESTORIA {

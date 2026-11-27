@@ -20,10 +20,21 @@ database "Base de datos" as BD
 
 U -> UI : Introduce correo y contraseña
 UI -> M1 : iniciarSesion(correo, contraseña)
-M1 -> BD : Busca el usuario
-BD --> M1 : Datos del usuario
-M1 -> M1 : Comprueba la contraseña\ny que la cuenta esté activa
-M1 -> BD : Crea la sesión
-M1 --> UI : Sesión iniciada con los permisos de su rol
-UI --> U : Muestra su pantalla de trabajo
+M1 -> M1 : Valida el dominio @turbineh.com
+alt Dominio corporativo
+  M1 -> BD : Busca el usuario
+  BD --> M1 : Datos del usuario
+  M1 -> M1 : Comprueba la contraseña y el estado de la cuenta
+  alt Credenciales válidas y cuenta activa
+    M1 -> BD : Crea la sesión
+    M1 --> UI : Sesión iniciada con los permisos del rol
+    UI --> U : Muestra su pantalla de trabajo
+  else Acceso denegado
+    M1 --> UI : Rechaza el inicio de sesión
+    UI --> U : Muestra un aviso genérico
+  end
+else Dominio ajeno
+  M1 --> UI : Rechaza el acceso sin crear sesión
+  UI --> U : Informa de que se requiere correo corporativo
+end
 @enduml

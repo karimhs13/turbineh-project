@@ -46,7 +46,7 @@ else Cobro nuevo
       M6 -> BD : Crea la alerta en la bandeja de administración\n(regla propuesta por el equipo)
     end
   else El importe no coincide
-    M5 -> BD : Abre una incidencia por la diferencia\n(la factura NO se marca como pagada)
+    M5 -> BD : Registra el importe abonado y abre una incidencia por la diferencia\n(la factura NO se marca como pagada)
   end
 end
 @enduml

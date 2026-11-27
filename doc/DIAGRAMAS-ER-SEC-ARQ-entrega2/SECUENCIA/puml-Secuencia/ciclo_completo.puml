@@ -37,16 +37,26 @@ M3 -> M2 : Comprueba que el cliente es válido
 M3 --> UI : Suscripción activa
 
 == 3. Facturación mensual automática (CU-25) ==
-M7 -> M4 : Cada mes lanza la facturación\ngenerarFacturasRecurrentes()
+M7 -> M4 : Lanza el lote del día 1 o reanuda un lote interrumpido\ngenerarFacturasRecurrentes()
 M4 -> M3 : Pide las suscripciones activas\n(sin baja efectiva)
 M3 --> M4 : Suscripciones a facturar
 loop Para cada suscripción activa
-  M4 -> M4 : Crea la factura y la valida
-  alt Factura válida
-    M4 -> M4 : La emite sin intervención manual\n(número, PDF y vencimiento)
-    M4 -> M7 : Pide enviar la factura al cliente
-  else Hay un problema (p. ej. sin contacto)
-    M4 -> M7 : Registra la excepción y avisa\nal responsable del cliente
+  M4 -> M4 : Busca la mensualidad por suscripción y periodo
+  alt Ya existe una mensualidad emitida
+    M4 -> M4 : Omite la emisión de esta suscripción
+  else Falta emitir la mensualidad
+    M4 -> M4 : Crea o recupera la factura pendiente y la valida
+    alt Factura válida
+      M4 -> M4 : La emite sin intervención manual\n(número, PDF y vencimiento)
+      alt Hay al menos un canal de envío utilizable
+        M4 -> M7 : Pide enviar por cada canal utilizable\n(email válido; WhatsApp con número válido y consentimiento)
+      else No hay canal de envío utilizable
+        M4 -> M4 : Deja la entrega pendiente y registra una incidencia
+        M4 -> M7 : Avisa al responsable del cliente
+      end
+    else Datos fiscales inconsistentes
+      M4 -> M7 : Registra la excepción y avisa\nal responsable del cliente
+    end
   end
 end
 M4 -> M7 : Registra el resultado del proceso
@@ -84,15 +94,19 @@ loop Para cada contacto de facturación\n(p. ej. Ana y Luis)
   end
 end
 M7 -> M4 : Actualiza el estado de entrega de la factura\n(Ana entregada y Luis rebotado: PARCIAL)
-note over M7, M4 : Regla propuesta por el equipo: ENTREGADA solo si todos los destinatarios reciben el PDF;\nPARCIAL si falla alguno; FALLIDA si no lo recibe ninguno. El cobro y el vencimiento no cambian.
+note over M7, M4 : El resultado se registra por destinatario.\nQ-10: queda pendiente si una entrega del PDF basta para el estado global.
 opt Un usuario corrige el contacto y reenvía (CU-24 y CU-23)
   U -> UI : Reenvía la factura al contacto que falló (Luis)
   UI -> M7 : reintentarEnvio(Luis)
   M7 -> PROV : Envía el mismo PDF, sin duplicar\nel documento ni su número
   PROV --> M7 : Respuesta del proveedor
   M7 -> M7 : Registra un nuevo intento solo para Luis\n(el resultado de Ana no cambia)
-  M7 -> M4 : Recalcula el estado de entrega\n(Ana y Luis entregados: ENTREGADA)
-  M7 -> M5 : Cierra la incidencia y reanuda\nlos recordatorios (CU-24)
+  alt Reenvío del PDF confirmado
+    M7 -> M4 : Recalcula el estado de entrega
+    M7 -> M5 : Cierra la incidencia de Luis y reanuda los avisos\nsi no quedan otras causas de pausa (CU-24)
+  else Nuevo rebote, error o entrega sin confirmar
+    M7 -> M5 : Mantiene la incidencia abierta y los avisos pausados
+  end
 end
 
 == 5. Cobro (CU-35) ==
@@ -111,6 +125,6 @@ else Varias facturas candidatas o sin referencia clara
     M6 -> M6 : Alerta en la bandeja de administración\n(regla propuesta por el equipo)
   end
 else El importe no coincide
-  M5 -> M5 : Abre una incidencia por la diferencia
+  M5 -> M5 : Registra el importe abonado y abre una incidencia por la diferencia
 end
 @enduml

@@ -57,6 +57,7 @@ entity "FACTURA" as FACTURA {
     numero_factura : VARCHAR(30)
     fecha_emision : DATE
     fecha_vencimiento : DATE
+    periodo_facturado : DATE
   * estado : VARCHAR(22)
   * estado_entrega : VARCHAR(10)
   * tipo : VARCHAR(15)
@@ -152,8 +153,9 @@ datos_fiscales_emision, importe_total y ruta_pdf (PDF original) se
 fijan al emitir y no cambian aunque se modifique o anonimice la ficha
 del cliente. La baja del cliente no toca facturas emitidas: las
 pendientes siguen en recobro (CU-17).
-<b>Entrega (regla propuesta):</b> estado_entrega es independiente del cobro.
-ENTREGADA solo si todos los destinatarios la reciben; PARCIAL si falla
-alguno; FALLIDA si no la recibe ninguno (RB-20).
+<b>Entrega por destinatario:</b> estado_entrega es independiente del cobro.
+Se registra PARCIAL si hay entregas y fallos confirmados (Q-10 pendiente).
+<b>Mensualidades:</b> periodo_facturado representa el mes de servicio.
+Unicidad por suscripción y periodo para la mensualidad ordinaria (CU-25).
 end note
 @enduml

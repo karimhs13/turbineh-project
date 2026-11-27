@@ -24,17 +24,48 @@ class DatosFiscales {
   + actualizarDatos(): void
 }
 
+class AsignacionCliente {
+  - fechaAsignacion: DateTime
+}
+
+class ClienteContacto {
+  - rol: String
+  - idioma: String
+  - activo: boolean
+  - consentimientoWhatsApp: boolean
+  - fechaConsentimiento: DateTime
+  + registrarConsentimiento(): void
+}
+
+class SolicitudAnonimizacion {
+  - alcance: String
+  - documentoSolicitud: String
+  - estado: String
+  - fechaSolicitud: Date
+  - fechaConfirmacion: DateTime
+  - fechaEjecucion: DateTime
+  - camposAnonimizados: String
+  + confirmar(): void
+  + registrarEjecucion(): void
+}
+
+note right of SolicitudAnonimizacion
+  CU-54: solicitud documentada y confirmación del administrador.
+  Se delimita el vínculo si el contacto representa a varias empresas.
+  Se conserva el mínimo de datos justificado para recobrar deuda pendiente.
+  Se preservan el PDF original, los datos de emisión y la auditoría.
+end note
+
 class PersonaContacto {
   - id: int
   - nombre: String
   - email: String
   - telefono: String
-  - rol: String
+  - telefonoValido: boolean
   - activo: boolean
-  - consentimiento: boolean
+  - fechaAnonimizacion: DateTime
 
   + actualizarContacto(): void
-  + registrarConsentimiento(): void
 }
 
 class EtiquetaOperativa {
@@ -66,17 +97,22 @@ class DocumentoAdjunto {
 
 ' Atributo de estados del cliente
 enum EstadoCliente {
+  PENDIENTE_VALIDACION
   ACTIVO
+  BAJA_SOLICITADA
   INACTIVO
   BLOQUEADO
 }
 
 ' Relaciones internas del Módulo 2
 Cliente "1" *-- "1" DatosFiscales : posee
-Cliente "1..*" -- "0..*" PersonaContacto : se comunica mediante
+Cliente "1" -- "0..1" AsignacionCliente : asignacion principal
+Cliente "1" -- "0..*" ClienteContacto : vincula
+PersonaContacto "1" -- "0..*" ClienteContacto : representa
+Cliente "1" -- "0..*" SolicitudAnonimizacion : es objeto de
+PersonaContacto "0..1" -- "0..*" SolicitudAnonimizacion : puede ser objeto de
 Cliente "0..*" -- "0..*" EtiquetaOperativa : clasificado con
 Cliente "1" *-- "0..*" CentroCoste : estructura proyectos en
 Cliente "1" *-- "0..*" DocumentoAdjunto : adjunta
 
 @enduml
-

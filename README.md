@@ -2,15 +2,19 @@
 
 Documentación del proyecto de facturación de TurbineH para Análisis y Diseño de Aplicaciones.
 
-La [Entrega 1 actualizada](entrega1-actualizada/informe/entrega1_actualizada.pdf) incorpora el feedback de Alejandro. Se incluyen las [fuentes](entrega1-actualizada/fuentes/) y el [registro de cambios para la Entrega 2](entrega2/cambios_entrega1.md).
+## Entregas
 
-Documentación de trabajo en `doc/`:
+- [Entrega 1 actualizada (PDF)](doc/entrega1-actualizada/informe/entrega1_actualizada.pdf)
+- [Fuentes de la Entrega 1](doc/entrega1-actualizada/fuentes/)
+- [Cambios de la Entrega 1 para la Entrega 2](doc/entrega2/cambios_entrega1.md)
+- [Arquitectura, modelo E-R y secuencias de la Entrega 2](doc/DIAGRAMAS-ER-SEC-ARQ-entrega2/)
+- [UML de clases de la Entrega 2](doc/diagrama-de-clase-UML/)
+- [Informe Scrum y tableros de la Entrega 2](doc/InformeScrum_Entrega2.md) · [tableros](doc/Tableros_Entrega2/)
 
-- `analisis/`: resúmenes y extracción de información del caso.
-- `casos-de-uso/`: especificaciones, código e imágenes de los diagramas de casos de uso.
-- `historico/`: documentos y versiones anteriores de requisitos.
-- `requisitos/`: versiones de los requisitos, incluida la versión actual.
-- `scrum/`: informes y tableros de las entregas.
-- `src/`: fuentes de los documentos y trabajo del Sprint 2.
+## Documentación de trabajo
 
-En `doc/` también están los PDF de requisitos, fuentes y ampliaciones futuras.
+- [Casos de uso](doc/casos-de-uso/)
+- [Requisitos actuales](doc/requisitos/Requisitos%20V4%20ACTUAL.md)
+- [Análisis](doc/analisis/)
+- [Histórico](doc/historico/)
+- [Fuentes y ampliaciones](doc/src/)

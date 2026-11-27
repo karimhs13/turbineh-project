@@ -1,7 +1,7 @@
 # Arquitectura y componentes
 
 ## Vista representada
-**Arquitectura lógica por capas, con siete módulos de negocio; no es una topología de despliegue.** `diagramas/arquitectura.puml` es la vista unificada, con las cuatro capas de izquierda a derecha. Además hay **un diagrama por módulo** (`diagramas/por_modulo/arquitectura_M1…M7.puml`) que muestra el componente del módulo, sus clases, los módulos de los que depende y la infraestructura que usa.
+**Arquitectura lógica por capas, con siete módulos de negocio; no es una topología de despliegue.** `puml-Arquitectura/arquitectura.puml` es la vista unificada, con las cuatro capas de izquierda a derecha. Además hay **un diagrama por módulo** (`puml-Arquitectura/arquitectura_M1…M7.puml`) que muestra el componente del módulo, sus clases, los módulos de los que depende y la infraestructura que usa.
 
 Cada módulo es el mismo paquete que aparece en el diagrama de clases y en el modelo de datos, y es el participante de los diagramas de secuencia.
 
@@ -186,7 +186,7 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 
 - **El gestor de base de datos.** Nuestro E-R usa tipos de PostgreSQL y el de Marcos genera DDL de Oracle. Hay que fijar uno para la entrega.
 - **Cómo se comunican los módulos entre sí.** Nuestros diagramas usan llamadas directas entre módulos. Marcos propone un bus de eventos de dominio. Conviene decidir uno de los dos o documentar por qué se mezclan.
-- **Estados de factura.** Resuelto en esta entrega: el diagrama de clases incluye ya Pendiente de aprobación, Lista para emitir, Pagada y Vencida (D7).
+- **Estados de factura.** El [UML revisado](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml) distingue el ciclo de la factura del resultado de entrega. El criterio global de entrega parcial sigue pendiente (Q-10).
 
 ## Trazabilidad
 | Caso de uso | Componentes que cooperan |

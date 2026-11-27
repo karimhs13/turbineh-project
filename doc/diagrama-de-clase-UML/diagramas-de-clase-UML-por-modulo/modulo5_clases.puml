@@ -1,4 +1,3 @@
-
 @startuml
 
 title Módulo 5 - Pagos, Conciliación e Incidencias
@@ -48,6 +47,8 @@ class IncidenciaFacturacion {
   - motivo: String
   - fechaApertura: Date
   - fechaRevision: Date
+  - prioridad: Prioridad
+  - resolucion: String
   - estado: EstadoIncidencia
   - recordatoriosPausados: boolean
 

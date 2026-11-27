@@ -5,9 +5,9 @@ Modelo físico entidad–relación (notación IE / patas de gallo) de **InvoiceH
 
 Se entrega en dos niveles de detalle, porque el modelo completo es demasiado grande para leerse en una página:
 
-- `diagramas/modelo_datos.puml`: modelo completo (50 tablas). Sirve de fuente única; está pensado para verse ampliado.
-- `diagramas/por_modulo/modelo_datos_M1…M7.puml`: **un diagrama por módulo**, con las tablas de otros módulos solo como referencia de sus claves. Es el que conviene insertar en el informe.
-- `diagramas/por_modulo/modelo_datos_vista_general.puml`: solo nombres de tabla y relaciones entre módulos.
+- `puml-ER/modelo_datos.puml`: modelo completo (50 tablas). Sirve de fuente única; está pensado para verse ampliado.
+- `puml-ER/modelo_datos_M1…M7.puml`: **un diagrama por módulo**, con las tablas de otros módulos solo como referencia de sus claves. Es el que conviene insertar en el informe.
+- `puml-ER/modelo_datos_vista_general.puml`: solo nombres de tabla y relaciones entre módulos.
 
 | Módulo | Tablas |
 |---|---|
@@ -26,7 +26,7 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 - **Estado de entrega separado del estado de cobro.** `FACTURA.estado` (ciclo de vida y cobro) y `FACTURA.estado_entrega` (ENTREGADA / PARCIAL / FALLIDA / PENDIENTE) son columnas independientes (decisión D1).
 - **La anonimización tiene su propia tabla** (`SOLICITUD_ANONIMIZACION`), separada de la baja del cliente, para guardar el documento de la solicitud, quién la confirma, cuándo se ejecuta y qué campos se trataron (decisiones D3 y D5).
 - **Las alertas se pueden dirigir a una persona o a la bandeja de administración**, y pueden enlazar con el cobro o la incidencia que las originó (`NOTIFICACION_INTERNA`, decisiones D2 y D6).
-- **Integridad referencial completa:** toda relación del diagrama es una clave foránea declarada; la opcionalidad de cada FK (`NOT NULL` o no) coincide con la cardinalidad mínima del lado padre, y la cardinalidad máxima del lado hijo se refleja en un `UNIQUE` cuando es 1 o 0..1. El script generador comprueba ambas cosas al producir los diagramas.
+- **Integridad referencial completa:** toda relación del diagrama es una clave foránea declarada; la opcionalidad de cada FK (`NOT NULL` o no) coincide con la cardinalidad mínima del lado padre, y la cardinalidad máxima del lado hijo se refleja en un `UNIQUE` cuando es 1 o 0..1.
 
 ## Reglas y restricciones
 **La notación gráfica no valida automáticamente las restricciones.** Las que no se dibujan son estas (las columnas `NOT NULL` y `UNIQUE` sí aparecen en los diagramas con ● y UK):
@@ -112,12 +112,13 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 - estado IN ('BORRADOR','ENVIADO','ACEPTADO','RECHAZADO','CADUCADO')
 
 **`FACTURA`**
-- estado IN ('BORRADOR','PENDIENTE_APROBACION','LISTA_PARA_EMITIR','EMITIDA','PAGADA','VENCIDA','ANULADA')
+- estado IN ('BORRADOR','PENDIENTE_APROBACION','LISTA_PARA_EMITIR','EMITIDA','PAGADA','VENCIDA','ANULADA','RECTIFICADA','INCOBRABLE')
 - fecha_vencimiento se fija al emitir y no cambia si luego cambian las condiciones de la suscripción (CU-22, RB-03)
 - estado_entrega IN ('PENDIENTE','ENTREGADA','PARCIAL','FALLIDA'): es independiente de estado y lo recalcula el módulo 7 tras cada intento
-- ENTREGADA = todos los destinatarios de facturación con resultado ENTREGADO; PARCIAL = al menos uno entregado y otro REBOTADO o ERROR; FALLIDA = ninguno entregado; la factura solo figura como notificada si ENTREGADA (RB-20)
+- Cuando se confirma una entrega del PDF y falla otra, se registra PARCIAL. La condición para considerar la factura notificada globalmente sigue pendiente (Q-10). Un aviso por WhatsApp se registra aparte.
 - tipo IN ('RECURRENTE','PUNTUAL','MIGRADA')
-- UNIQUE (id_serie, numero_factura); el número se asigna al emitir (RB-14)
+- UNIQUE (id_serie, numero_factura); el número se asigna al emitir (RB-14).
+- periodo_facturado identifica el mes de servicio. Unicidad por suscripción y periodo para la mensualidad ordinaria. Al reanudar el lote se omiten las ya emitidas y se recuperan las pendientes (CU-25).
 
 **`LINEA_FACTURA`**
 - CHECK: exactamente una de id_factura / id_presupuesto no es NULL
@@ -240,17 +241,17 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 
 **M3 · Suscripciones, Planes y Tarifas**
 - HISTORICO_TARIFA: la cardinalidad 1..* se cumple creando la primera fila al activar la suscripción (no es exigible con FK).
-- PROPUESTA_AJUSTE.id_usuario_evaluador admite NULL (el diagrama de clases indica «1»): una propuesta pendiente aún no tiene evaluador.
+- PROPUESTA_AJUSTE.id_usuario_evaluador admite NULL: una propuesta pendiente aún no tiene evaluador.
 
 **M4 · Facturación y Documentos Contables**
-- FACTURA.id_tasa_cambio admite NULL (el diagrama de clases indica «1»): las facturas en la divisa base no necesitan tasa de cambio.
+- FACTURA.id_tasa_cambio admite NULL: las facturas en la divisa base no necesitan tasa de cambio.
 - FACTURA.numero_factura e id_serie son NULL mientras la factura está en BORRADOR; se asignan al emitir (RB-14).
 
 **M6 · Operativa Diaria, Aprobaciones y Reporting**
-- NOTIFICACION_INTERNA.id_comentario admite NULL (el diagrama de clases indica «1»): las notificaciones disparadas por una regla de alerta no proceden de un comentario.
+- NOTIFICACION_INTERNA.id_comentario admite NULL: las notificaciones disparadas por una regla de alerta no proceden de un comentario.
 
 **M7 · Automatización, Comunicaciones y Configuración Global**
-- REGISTRO_ENVIO.id_tarea admite NULL (el diagrama de clases indica «1»): los envíos individuales (p. ej. CU-23) no pertenecen a una tarea batch.
+- REGISTRO_ENVIO.id_tarea admite NULL: los envíos individuales (p. ej. CU-23) no pertenecen a una tarea batch.
 - CALENDARIO_LABORAL → REGISTRO_ENVIO es una dependencia de cálculo (línea discontinua en el diagrama de clases): no genera FK.
 
 ## Trazabilidad
@@ -282,9 +283,9 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 | CU-54 | `SOLICITUD_ANONIMIZACION`, `PERSONA_CONTACTO.fecha_anonimizacion`, `REGISTRO_AUDITORIA` | Anonimización de contactos, aparte de la baja (D3, D4, D5). |
 
 ## Decisiones abiertas
-Las decisiones propias del equipo (D1 a D6) están desarrolladas en `decisiones_de_diseno.md`, con su origen, la solución adoptada y qué debe validar Alejandro. Las que afectan a este modelo y siguen **pendientes de validación**:
+El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones pendientes de validación. Las principales para este modelo son las siguientes.
 
-- **D1** El estado de entrega de una factura con varios destinatarios (ENTREGADA solo si todos la reciben).
+- **D1 / Q-10.** Criterio global de entrega si solo una parte de los destinatarios recibe el PDF.
 - **D2** Una alerta va al responsable si hay uno solo y a la bandeja de administración si no.
 - **D3** Qué se anonimiza (solo datos personales de contactos; no los datos fiscales de la empresa ni las facturas) y que **no se fija ningún plazo legal de retención**: no figura en la documentación del cliente y no se ha inventado.
 - **D5** Alcance CLIENTE o PERSONA cuando un contacto comparte varias empresas.
