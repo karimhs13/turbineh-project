@@ -190,17 +190,17 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
  
 ## 5. Valoración final 
 
-• Qué se ha conseguido.\
+• Qué se ha conseguido.
 
 -> Se ha conseguido expandir nuestro proyecto, corrigiendo algunas fallas existentes en requisitos y casos de uso, así como construir diagramas de arquitectura o componentes, entidad-relación y secuencia que se adapten a dichos requisitos y casos de uso. Cumpliendo así las necesidades del cliente.
 
-• Qué problemas se han encontrado.\
+• Qué problemas se han encontrado.
 
 -> Falta de disponibilidad debido a causas mayores por parte de algunos miembros.
 
 -> Recibimiento tardío de feedback del cliente, lo que hizo que se tuviese que modificar gran parte del trabajo ya hecho.
 
-• Qué aspectos han funcionado bien.\
+• Qué aspectos han funcionado bien.
 
 -> Repartir el sistema en 7 módulos bien delimitados (con fachadas e interfaces claras) nos permitió avanzar en paralelo sin pisarnos entidades ni lógica de negocio.
 
@@ -208,11 +208,11 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 -> Hacer todos, la visión global completa en PlantUML y Oracle SQL Data Modeler antes de unificar facilitó detectar incoherencias a tiempo (como tablas aisladas o relaciones N:M) y quedarnos con el diseño más sólido.
 
-• Qué aspectos deberían mejorarse.\
+• Qué aspectos deberían mejorarse.
 
 -> Unificar desde el principio las convenciones de nombres y herramientas de exportación para reducir ajustes de última hora antes de entregar.
 
-• Qué acciones se aplicarán en el siguiente Sprint o entrega.\
+• Qué acciones se aplicarán en el siguiente Sprint o entrega.
 
 -> Se intentará realizar modificaciones a las anteriores entregas de forma definitiva antes de continuar desarrollando el proyecto.
 
