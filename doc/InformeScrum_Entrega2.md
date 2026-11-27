@@ -1,4 +1,4 @@
-# Informe Scrum: Entrega 1 
+# Informe Scrum: Entrega 2
  
 ## 1. Identificación del equipo 
 ####Falta elegir srum master
@@ -18,12 +18,12 @@
 
 | Tareas | Sprint | Desarrollo |
 |--------|--------|------------|
-| Revisión entrega 1 | 1 y 3 |  |
-| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. Todos los miembros del equipo consiguieron hacer su parte exitosamente, siendo Pablo Julián Campoy Fernández y Carolina Andújar Navarro quienes terminaron de unificarlos en un diagrama con 45 clases, 1 clase abstracta y 61 relaciones. |
+| Revisión entrega 1 | 1 y 3 | En una primera instancia, es decir, en el primer sprint, el equipo realizó una revisión general, encontrando cambios mínimos, sin embargo, tras recibir más feedback, el equipo decidió volver a revisar la entrega, consiguiendo detectar algunas cosas a cambiar. Estos cambios (4 en total) afectaban a 7 requisitos y 8 casos de uso, haciendo que tuviésemos que retocar un poco los diagramas ya trabajados anteriormente. |
+| Diagrama de dominio | 1 | El compañero Pablo Julián Campoy pensó que sería más eficiente dividir el diagrama de clases en 7 para repartir el trabajo, pero como el diagrama de clases tiene muchos elementos, se decidió hacer uno de dominio abstracto sin atributos ni funciones para que fuese más sencilla la unificación, y que a partir de ella se pudiese construir el diagrama de clases sobre una base sólida. Todos los miembros del equipo consiguieron hacer su parte exitosamente, siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco quienes terminaron de unificarlos en un diagrama con 45 clases, 1 clase abstracta y 61 relaciones. |
 | Diagrama de clases refinado | 2 | Inicialmente, esta tarea estaba pensada para que trabajase en ella todo el equipo, sin embargo, varios miembros carecían de disponibilidad durante la duración del segundo sprint, concretando entre todos que lo mejor sería dividir el trabajo y que aquellos que estuviesen disponibles, trabajasen el diagrama de clases, mientras que el resto trabajarían el resto de diagramas durante el siguiente sprint. Los responsables de esta tarea acabaron siendo Pablo Julián Campoy Fernández y Carolina Andújar Pacheco. Ellos dos consiguieron partiendo del diagrama de dominio adquirido crear el diagrama de clases completo con 44 clases, 1 clase abstracta, 28 enumeraciones y 53 relaciones. |
-| Diagrama de arquitectura/componentes | 3 |  |
-| Diagrama de secuencia | 3 |  |
-| Diagrama de entidad/relación | 3 |  |
+| Diagrama de arquitectura/componentes | 3 | Esta tarea fue realizada durante el tercer sprint por los miembros que no habían podido colaborar tanto en el sprint anterior: Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane y Jose Melero Carmona. Partiendo del diagrama de clases ya realizado, consiguieron definir un diagrama completo que se ajusta al diagrama de clases previamente definido. El sistema se organiza en cuatro capas (presentación, aplicación, dominio e infraestructura), con un control de acceso central por el que debe pasar toda petición antes de llegar a un módulo. |
+| Diagrama de secuencia | 3 | Esta tarea fue realizada durante el tercer sprint por los miembros que no habían podido colaborar tanto en el sprint anterior: Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane y Jose Melero Carmona. Partiendo del diagrama de clases y del diagrama de arquitectura ya realizados, consiguieron elaborar diez diagramas de secuencia: nueve que representan escenarios concretos y un ciclo completo que recorre el proceso desde el alta del cliente hasta el cobro de la factura. |
+| Diagrama de entidad/relación | 3 | Esta tarea fue realizada durante el tercer sprint por los miembros que no habían podido colaborar tanto en el sprint anterior: Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane y Jose Melero Carmona. Partiendo del diagrama de clases ya realizado, consiguieron elaborar un modelo físico de datos con 50 tablas y 70 relaciones que cubre los 54 casos de uso de la entrega anterior. Para ello, las asociaciones de muchos a muchos se resolvieron con tablas intermedias y la jerarquía de roles se unificó en una sola tabla. Además, se tuvieron en cuenta decisiones de diseño como la inmutabilidad de las facturas emitidas, la separación entre el estado de entrega y el estado de cobro, y una tabla propia para las solicitudes de anonimización. |
 | Realización del informe Scrum | 1 y 3 | El responsable de esta tarea fue Joaquín Morillo Zamorano. Se consiguió documentar todo el proceso de trabajo del equipo, así como sus virtudes y errores. También se creó el tablero Kanban. |
  
 ## 3. Sprints realizados 
@@ -150,24 +150,25 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 
 | Tarea | Resultado |
 |-------|-----------|
-| Diagrama de arquitectura/componentes |  |
-| Diagrama de secuencia |  |
-| Diagrama de entidad/relación |  |
+| Diagrama de arquitectura/componentes | Los responsables de esta tarea consiguieron, a partir del diagrama de clases, elaborar un diagrama de arquitectura por capas con siete módulos de negocio que representa la estructura lógica del sistema y la relación entre sus componentes. |
+| Diagrama de secuencia | Los responsables de esta tarea consiguieron, a partir del diagrama de clases, elaborar 10 diagramas de secuencia que representan los escenarios más relevantes del sistema y el flujo completo de facturación y cobro. |
+| Diagrama de entidad/relación | Los responsables de esta tarea consiguieron, a partir del diagrama de clases, elaborar un diagrama entidad/relación que representa el modelo físico de datos del sistema, con 50 tablas y 70 relaciones. |
 | Realización del informe Scrum | El informe recaba todo lo sucedido durante la entrega: el modo de trabajo del grupo, los problemas y soluciones hallados, las reuniones realizadas y el estado del tablero kanban. |
-| Revisión entrega 1 |  |
+| Revisión entrega 1 | El equipo encontró 4 cambios principales a realizar, modificando con ellos 7 requisitos y 8 casos de uso. |
 
 - **Reuniones realizadas:**
-####Todavía no está hecha
 
 | Fecha | Hora | Duración | Miembros | Temas abordados |
 |-------|------|----------|----------|-----------------|
-| 27/11/2026 | 8:45 am | 1h 45min | Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | Los miembros encargados de los diagramas restantes, se encargaron de poner en común todos los que habían realizado para llegar a un modelo final. El encargado del informe Scrum se encargó de finalizarlo. |
+| 27/11/2026 | 8:45 am | 1h 45min | Marcos Fernández Marrero, Karim Hamdouchi, Damon Leonardo Keane, Jose Melero Carmona, Joaquín Morillo Zamorano | Los miembros encargados de los diagramas restantes, se encargaron de poner en común todos los que habían realizado para llegar a un modelo final. Se hizo una segunda revisión del contenido de la entrega anterior llegando a encontrar aspectos a cambiar. El encargado del informe Scrum se encargó de finalizarlo. |
 
 - **Problemas encontrados:**
 
+-> Encuentro tardío de cambios a realizar en requisitos y casos de uso.
 
 - **Soluciones aplicadas:** 
 
+-> Cambios pertinentes aplicados a los diagramas a los cuales afectaban con efectividad y rapidez por parte del equipo.
 
 #### Estado del tablero en el Sprint Planning 
  
@@ -185,7 +186,7 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
 | 2 | Falta de disponibilidad algunos miembros del equipo para trabajar. | Solucionado: Los miembros disponibles trabajarían en el diagrama de clases y el de dominio dejando el resto al resto de miembros en el siguiente sprint. |
 | 2 | Ambigüedad de tipos de clases. | Solucionado: Clases declaradas como abstractas para mayor facilidad de modificación y reubicación. |
 | 2 | Dificultad de decisión de tipos de relaciones. | Solucionado: Revisión amplia de la documentación presente de requisitos y casos de uso para salir de dudas. |
-| 3 |  |  |
+| 3 | Encuentro tardío de cambios a realizar en requisitos y casos de uso. | Solucionado: Cambios pertinentes aplicados a los diagramas a los cuales afectaban con efectividad y rapidez por parte del equipo. |
  
 ## 5. Valoración final 
 
