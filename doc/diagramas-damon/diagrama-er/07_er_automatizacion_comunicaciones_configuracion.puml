@@ -1,0 +1,196 @@
+@startuml 07_er_automatizacion_comunicaciones_configuracion
+title Módulo 7 (E-R Físico): Automatización, Comunicaciones y Configuración Global — TurbineH
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam packageStyle rectangle
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam nodesep 50
+skinparam ranksep 50
+skinparam linetype polyline
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  HeaderBackgroundColor #E2E8F0
+  FontColor #0F172A
+  AttributeFontColor #1E293B
+}
+
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #CA8A04
+  FontSize 11
+}
+
+package "M7: Automatización, Comunicaciones y Configuración Global" as M7 {
+
+  entity canales_mensajeria {
+    * id : UUID <<PK>>
+    --
+    * tipo_canal : VARCHAR(30) <<UQ>>
+    * proveedor : VARCHAR(80)
+    * configuracion_json : JSONB
+    * activo : BOOLEAN
+    * estado_salud : VARCHAR(20)
+  }
+
+  entity plantillas_notificacion {
+    * id : UUID <<PK>>
+    --
+    version_anterior_id : UUID <<FK>>
+    * codigo_plantilla : VARCHAR(60)
+    * tipo_comunicacion : VARCHAR(35)
+    * idioma : VARCHAR(10)
+    * asunto : VARCHAR(200)
+    * cuerpo_con_variables : TEXT
+    * version : INTEGER
+    * activa : BOOLEAN
+    * fecha_modificacion_utc : TIMESTAMPTZ
+  }
+
+  entity ejecuciones_proceso_automatico {
+    * id : UUID <<PK>>
+    --
+    * tipo_proceso : VARCHAR(35)
+    * clave_idempotencia_lote : VARCHAR(120) <<UQ>>
+    * estado : VARCHAR(30) <<IDX>>
+    * total_procesados : INTEGER
+    * total_exitosos : INTEGER
+    * total_fallidos : INTEGER
+    resumen_errores_json : JSONB
+    tiempo_ejecucion_ms : BIGINT
+    * fecha_inicio_utc : TIMESTAMPTZ
+    fecha_fin_utc : TIMESTAMPTZ
+  }
+
+  entity intentos_envio {
+    * id : UUID <<PK>>
+    --
+    factura_id : UUID <<FK>>
+    vinculo_contacto_id : UUID <<FK>>
+    * canal_id : UUID <<FK>>
+    plantilla_id : UUID <<FK>>
+    intento_origen_id : UUID <<FK>>
+    ejecucion_id : UUID <<FK>>
+    incidencia_rebote_id : UUID <<FK>>
+    * canal_tipo : VARCHAR(30)
+    * tipo_comunicacion : VARCHAR(35)
+    * nombre_destinatario_snapshot : VARCHAR(150)
+    * destino_snapshot : VARCHAR(180)
+    * estado_entrega : VARCHAR(35) <<IDX>>
+    * es_reintento : BOOLEAN
+    * numero_intento : INTEGER
+    * consentimiento_verificado : BOOLEAN
+    * acredita_entrega_pdf : BOOLEAN
+    motivo_fallo : TEXT
+    plantilla_version_usada : INTEGER
+    fecha_programada_utc : TIMESTAMPTZ
+    fecha_ejecucion_utc : TIMESTAMPTZ
+  }
+
+  entity configuracion_global {
+    * id : UUID <<PK>>
+    --
+    * dominio_corporativo_permitido : VARCHAR(100)
+    * plazo_pago_defecto_dias : INTEGER
+    * cadencia_recordatorios_json : JSONB
+    * umbral_aprobacion_importe : NUMERIC(14,2)
+    * umbral_aprobacion_descuento_pct : NUMERIC(5,2)
+    * porcentaje_desviacion_factura : NUMERIC(5,2)
+    * expiracion_sesion_minutos : INTEGER
+    * max_intentos_login_fallidos : INTEGER
+    * dias_retencion_temporales : INTEGER
+    * version : INTEGER
+    * fecha_actualizacion_utc : TIMESTAMPTZ
+  }
+
+  entity empresas_emisoras {
+    * id : UUID <<PK>>
+    --
+    * configuracion_global_id : UUID <<FK>>
+    * razon_social : VARCHAR(200)
+    * identificador_fiscal : VARCHAR(50) <<UQ>>
+    * direccion_fiscal : TEXT
+    * pais_iso : CHAR(2)
+    * email_soporte : VARCHAR(180)
+    telefono_soporte : VARCHAR(40)
+    ruta_logo_corporativo : VARCHAR(255)
+    * divisa_base_reporting : CHAR(3)
+    * activa : BOOLEAN
+  }
+
+  entity reglas_alerta_corporativa {
+    * id : UUID <<PK>>
+    --
+    * configuracion_global_id : UUID <<FK>>
+    * codigo_condicion : VARCHAR(60) <<UQ>>
+    descripcion : TEXT
+    umbral_importe : NUMERIC(14,2)
+    umbral_porcentaje : NUMERIC(5,2)
+    dias_margen : INTEGER
+    * activa : BOOLEAN
+  }
+
+  entity preferencias_notificacion {
+    * id : UUID <<PK>>
+    --
+    * usuario_id : UUID <<FK>>
+    * tipo_evento : VARCHAR(40)
+    * canal_en_aplicacion : BOOLEAN
+    * canal_email : BOOLEAN
+    * frecuencia_entrega : VARCHAR(20)
+  }
+
+  entity calendario_laboral {
+    * id : UUID <<PK>>
+    --
+    * configuracion_global_id : UUID <<FK>>
+    * pais_iso : CHAR(2)
+    * fecha_festivo : DATE
+    descripcion : VARCHAR(150)
+    * recurrente_anual : BOOLEAN
+  }
+
+  entity copias_seguridad {
+    * id : UUID <<PK>>
+    --
+    gestionada_por_usuario_id : UUID <<FK>>
+    * tipo_copia : VARCHAR(20)
+    * entorno_destino : VARCHAR(20)
+    * estado : VARCHAR(20)
+    * incluye_documentos_pdf : BOOLEAN
+    * ruta_almacenamiento : VARCHAR(255)
+    * hash_integridad_sha256 : CHAR(64)
+    * tamano_bytes : BIGINT
+    * fecha_creacion_utc : TIMESTAMPTZ
+    fecha_verificacion_utc : TIMESTAMPTZ
+  }
+
+  canales_mensajeria ||--o{ intentos_envio : "canal_id"
+  plantillas_notificacion |o--o{ intentos_envio : "plantilla_id"
+  intentos_envio |o--o{ intentos_envio : "intento_origen_id (NFR-38)"
+  plantillas_notificacion |o--o| plantillas_notificacion : "version_anterior_id"
+  ejecuciones_proceso_automatico |o--o{ intentos_envio : "ejecucion_id"
+  configuracion_global ||--|{ empresas_emisoras : "configuracion_global_id"
+  configuracion_global ||--o{ reglas_alerta_corporativa : "configuracion_global_id"
+  configuracion_global ||--o{ calendario_laboral : "configuracion_global_id"
+
+  note bottom of intentos_envio
+    **FR-59 / RB-09 / RB-13 / RB-20 / Q-10 (Corrección Entrega 1):**
+    Registro individual por destinatario e intento (snapshot de destino).
+    Tras rebote intenta WhatsApp simulado si consentimiento_verificado = TRUE
+    y teléfono válido. En WhatsApp acredita_entrega_pdf = FALSE.
+  end note
+}
+
+@enduml

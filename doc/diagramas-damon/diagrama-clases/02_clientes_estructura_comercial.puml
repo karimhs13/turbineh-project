@@ -1,0 +1,197 @@
+@startuml 02_clientes_estructura_comercial
+title Módulo 2: Clientes y Estructura Comercial — TurbineH
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam nodesep 55
+skinparam ranksep 55
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #475569
+  FontColor #0F172A
+  FontStyle bold
+}
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #334155
+  HeaderBackgroundColor #E2E8F0
+  FontColor #0F172A
+  AttributeFontColor #1E293B
+}
+
+skinparam enum {
+  BackgroundColor #FFFBEB
+  BorderColor #B45309
+  HeaderBackgroundColor #FEF3C7
+}
+
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #CA8A04
+  FontSize 11
+}
+
+package "M2: Clientes y Estructura Comercial" as M2 {
+
+  enum EstadoCliente {
+    PENDIENTE_VALIDACION
+    ACTIVO
+    PAUSADO
+    BAJA_SOLICITADA
+    INACTIVO
+    ANONIMIZADO
+  }
+
+  enum RolContacto {
+    CONTRATACION
+    FACTURACION
+    IMPAGOS
+  }
+
+  enum EstadoSolicitudRGPD {
+    REGISTRADA
+    EN_REVISION
+    EJECUTADA
+    CANCELADA
+  }
+
+  class Cliente {
+    - id: UUID
+    - nombreComercial: String
+    - sector: String
+    - ubicacion: String
+    - estado: EstadoCliente
+    - divisaPorDefecto: String
+    - plazoPagoPactadoDias: Integer
+    - idiomaPreferido: String
+    - datosMinimosRecobro: Boolean
+    - versionConcurrencia: Integer
+    - fechaAltaUTC: DateTime
+    - fechaModificacionUTC: DateTime
+    --
+    + validarDatosSuficientesFacturacion(): Boolean
+    + cambiarEstado(nuevoEstado: EstadoCliente, motivo: String): void
+    + obtenerContactosFacturacionActivos(): List<VinculoContactoCliente>
+    + reactivarFicha(): void
+    + fusionarCon(clienteOrigen: Cliente): void
+    + anonimizarDatosOperativos(solicitud: SolicitudAnonimizacion): void
+  }
+
+  class DatosFiscalesCliente {
+    - id: UUID
+    - razonSocial: String
+    - tipoIdentificadorFiscal: String
+    - identificadorFiscal: String
+    - paisISO: String
+    - direccionLinea1: String
+    - direccionLinea2: String
+    - ciudad: String
+    - codigoPostal: String
+    - regionEstado: String
+    - impuestoPorDefecto: String
+    - validado: Boolean
+    --
+    + estaCompletoParaFacturar(): Boolean
+    + coincideIdentificadorFiscal(identificador: String, paisISO: String): Boolean
+  }
+
+  class PersonaContacto {
+    - id: UUID
+    - nombreCompleto: String
+    - email: String
+    - telefono: String
+    - idiomaPreferido: String
+    - activoGlobal: Boolean
+    - anonimizado: Boolean
+    - fechaAltaUTC: DateTime
+    --
+    + tieneTelefonoValido(): Boolean
+    + estaCompartidoConOtrasEmpresas(cliente: Cliente): Boolean
+    + anonimizarSiSinVinculosActivos(): void
+  }
+
+  class VinculoContactoCliente {
+    - id: UUID
+    - rolEnEmpresa: RolContacto
+    - activo: Boolean
+    - idiomaComunicacion: String
+    - consentimientoWhatsApp: Boolean
+    - fechaConsentimientoWhatsAppUTC: DateTime
+    - fechaInicioUTC: DateTime
+    - fechaDesactivacionUTC: DateTime
+    --
+    + puedeRecibirFacturas(): Boolean
+    + puedeRecibirAvisoWhatsApp(): Boolean
+    + registrarConsentimientoWhatsApp(otorgado: Boolean): void
+    + desactivar(): void
+  }
+
+  class EtiquetaOperativa {
+    - id: UUID
+    - nombre: String
+    - colorHex: String
+    - descripcion: String
+    - activa: Boolean
+  }
+
+  class HistorialFusionCliente {
+    - id: UUID
+    - fechaFusionUTC: DateTime
+    - detalleCamposConservados: String
+    - motivo: String
+  }
+
+  class SolicitudAnonimizacion {
+    - id: UUID
+    - estado: EstadoSolicitudRGPD
+    - referenciaDocumentoLegal: String
+    - alcanceCampos: String
+    - teniaDeudaPendiente: Boolean
+    - politicaRetencionDocumental: String
+    - fechaSolicitudUTC: DateTime
+    - fechaEjecucionUTC: DateTime
+    --
+    + calcularAlcance(): String
+    + ejecutarAnonimizacion(): void
+  }
+
+  ' Relaciones internas del Módulo 2
+  Cliente "1" *-- "1" DatosFiscalesCliente : posee (FR-46) >
+  Cliente "1" *-- "1..*" VinculoContactoCliente : vincula >
+  PersonaContacto "1" -- "0..*" VinculoContactoCliente : participaEn (A-10) >
+
+  Cliente "0..*" -- "0..*" EtiquetaOperativa : clasificadoCon (RB-31) >
+
+  HistorialFusionCliente "0..*" --> "1" Cliente : clienteDestino >
+  HistorialFusionCliente "0..*" --> "1" Cliente : clienteOrigen >
+
+  Cliente "1" -- "0..*" SolicitudAnonimizacion : tramita >
+
+  Cliente ..> EstadoCliente
+  VinculoContactoCliente ..> RolContacto
+  SolicitudAnonimizacion ..> EstadoSolicitudRGPD
+
+  note bottom of VinculoContactoCliente
+    **FR-45 / FR-59 / RB-05 / RB-09 (Corrección Entrega 1):**
+    El rol se asigna por empresa (N:M sin duplicar contacto).
+    Admite varios contactos de facturación activos (Q-10).
+    Impide desactivar el único contacto de facturación activo.
+    Registra consentimiento explícito para aviso por WhatsApp.
+  end note
+
+  note bottom of SolicitudAnonimizacion
+    **RB-10 / CU-17 / CU-54 (Corrección Entrega 1):**
+    Separa baja comercial (BAJA_SOLICITADA -> INACTIVO) de
+    supresión RGPD documentada. Anonimiza datos personales
+    operativos respetando vínculos ajenos y recobro mínimo
+    sin alterar facturas emitidas ni auditoría (RB-28).
+  end note
+}
+
+@enduml
