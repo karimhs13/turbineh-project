@@ -106,8 +106,10 @@ Debido a falta de disponibilidad de parte del equipo, se decidió que durante es
 
 - **Problemas encontrados:**
 
--> Problemas de disponibilidad de varios miembros del equipo durante la duración del sprint.\
+-> Problemas de disponibilidad de varios miembros del equipo durante la duración del sprint.
+
 -> Complicaciones a la hora de decidir el tipo de algunas clases del diagrama de clases (interfaz o clase)
+
 -> Dificultad de decisión de tipo de relaciones (1 a 1, 1 a muchos...)
 
 - **Soluciones aplicadas:**
