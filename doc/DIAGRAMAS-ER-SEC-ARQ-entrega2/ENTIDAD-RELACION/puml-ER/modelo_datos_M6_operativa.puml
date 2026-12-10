@@ -12,98 +12,98 @@ skinparam defaultFontSize 12
 
 title InvoiceH · Modelo de datos físico (ER)\nMódulo 6: Operativa Diaria, Aprobaciones y Reporting
 entity "SOLICITUD_APROBACION" as SOLICITUD_APROBACION {
-  * id_solicitud : INTEGER <<PK>>
+  * id_solicitud : NUMBER(10) <<PK>>
   --
-  * id_usuario_solicitante : INTEGER <<FK>>
-    id_usuario_aprobador : INTEGER <<FK>>
-  * tipo_operacion : VARCHAR(15)
-    id_factura : INTEGER <<FK>>
-    id_propuesta : INTEGER <<FK>>
-    id_expediente : INTEGER <<FK>>
-  * fecha_solicitud : TIMESTAMPTZ
-  * motivo : VARCHAR(500)
-  * estado : VARCHAR(15)
-    comentarios_resolucion : VARCHAR(500)
-    fecha_resolucion : TIMESTAMPTZ
+  * id_usuario_solicitante : NUMBER(10) <<FK>>
+    id_usuario_aprobador : NUMBER(10) <<FK>>
+  * tipo_operacion : VARCHAR2(15)
+    id_factura : NUMBER(10) <<FK>>
+    id_propuesta : NUMBER(10) <<FK>>
+    id_expediente : NUMBER(10) <<FK>>
+  * fecha_solicitud : TIMESTAMP WITH TIME ZONE
+  * motivo : VARCHAR2(500)
+  * estado : VARCHAR2(15)
+    comentarios_resolucion : VARCHAR2(500)
+    fecha_resolucion : TIMESTAMP WITH TIME ZONE
 }
 entity "REGLA_ALERTA_CORPORATIVA" as REGLA_ALERTA_CORPORATIVA {
-  * id_regla : INTEGER <<PK>>
+  * id_regla : NUMBER(10) <<PK>>
   --
-  * id_usuario : INTEGER <<FK>>
-  * nombre : VARCHAR(100)
-    descripcion : VARCHAR(255)
-  * tipo_condicion : VARCHAR(25)
-    umbral : NUMERIC(10,2)
-  * activa : BOOLEAN
+  * id_usuario : NUMBER(10) <<FK>>
+  * nombre : VARCHAR2(100)
+    descripcion : VARCHAR2(255)
+  * tipo_condicion : VARCHAR2(25)
+    umbral : NUMBER(10,2)
+  * activa : NUMBER(1)
 }
 entity "COMENTARIO_INTERNO" as COMENTARIO_INTERNO {
-  * id_comentario : INTEGER <<PK>>
+  * id_comentario : NUMBER(10) <<PK>>
   --
-  * id_usuario : INTEGER <<FK>>
-    id_cliente : INTEGER <<FK>>
-    id_factura : INTEGER <<FK>>
-    id_incidencia : INTEGER <<FK>>
-  * contenido : VARCHAR(1000)
-  * fecha_creacion : TIMESTAMPTZ
-  * tipo : VARCHAR(15)
-  * restringido : BOOLEAN
+  * id_usuario : NUMBER(10) <<FK>>
+    id_cliente : NUMBER(10) <<FK>>
+    id_factura : NUMBER(10) <<FK>>
+    id_incidencia : NUMBER(10) <<FK>>
+  * contenido : VARCHAR2(1000)
+  * fecha_creacion : TIMESTAMP WITH TIME ZONE
+  * tipo : VARCHAR2(15)
+  * restringido : NUMBER(1)
 }
 entity "NOTIFICACION_INTERNA" as NOTIFICACION_INTERNA {
-  * id_notificacion : INTEGER <<PK>>
+  * id_notificacion : NUMBER(10) <<PK>>
   --
-    id_usuario : INTEGER <<FK>>
-    id_regla : INTEGER <<FK>>
-    id_comentario : INTEGER <<FK>>
-    id_evento : INTEGER <<FK>>
-    id_incidencia : INTEGER <<FK>>
-  * destinatario_tipo : VARCHAR(15)
-  * titulo : VARCHAR(150)
-  * mensaje : VARCHAR(500)
-  * fecha_creacion : TIMESTAMPTZ
-  * tipo : VARCHAR(15)
-  * prioridad : VARCHAR(10)
-  * canal : VARCHAR(15)
-  * estado : VARCHAR(10)
+    id_usuario : NUMBER(10) <<FK>>
+    id_regla : NUMBER(10) <<FK>>
+    id_comentario : NUMBER(10) <<FK>>
+    id_evento : NUMBER(10) <<FK>>
+    id_incidencia : NUMBER(10) <<FK>>
+  * destinatario_tipo : VARCHAR2(15)
+  * titulo : VARCHAR2(150)
+  * mensaje : VARCHAR2(500)
+  * fecha_creacion : TIMESTAMP WITH TIME ZONE
+  * tipo : VARCHAR2(15)
+  * prioridad : VARCHAR2(10)
+  * canal : VARCHAR2(15)
+  * estado : VARCHAR2(10)
 }
 entity "OBJETIVO_FINANCIERO" as OBJETIVO_FINANCIERO {
-  * id_objetivo : INTEGER <<PK>>
+  * id_objetivo : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(100)
-  * tipo : VARCHAR(15)
-  * periodo : VARCHAR(20)
-  * importe_objetivo : NUMERIC(14,2)
+  * nombre : VARCHAR2(100)
+  * tipo : VARCHAR2(15)
+  * periodo : VARCHAR2(20)
+  * importe_objetivo : NUMBER(14,2)
   * fecha_inicio : DATE
   * fecha_fin : DATE
 }
 entity "VISTA_GUARDADA_INFORME" as VISTA_GUARDADA_INFORME {
-  * id_vista : INTEGER <<PK>>
+  * id_vista : NUMBER(10) <<PK>>
   --
-  * id_usuario : INTEGER <<FK>>
-  * nombre : VARCHAR(100)
-  * filtros : TEXT
-  * fecha_creacion : TIMESTAMPTZ
-  * formato_exportacion : VARCHAR(5)
+  * id_usuario : NUMBER(10) <<FK>>
+  * nombre : VARCHAR2(100)
+  * filtros : CLOB
+  * fecha_creacion : TIMESTAMP WITH TIME ZONE
+  * formato_exportacion : VARCHAR2(5)
 }
 entity "CLIENTE (M2)" as CLIENTE {
-  * id_cliente : INTEGER <<PK>>
+  * id_cliente : NUMBER(10) <<PK>>
 }
 entity "EVENTO_COBRO (M5)" as EVENTO_COBRO {
-  * id_evento : INTEGER <<PK>>
+  * id_evento : NUMBER(10) <<PK>>
 }
 entity "EXPEDIENTE_INCOBRABLE (M5)" as EXPEDIENTE_INCOBRABLE {
-  * id_expediente : INTEGER <<PK>>
+  * id_expediente : NUMBER(10) <<PK>>
 }
 entity "FACTURA (M4)" as FACTURA {
-  * id_factura : INTEGER <<PK>>
+  * id_factura : NUMBER(10) <<PK>>
 }
 entity "INCIDENCIA_FACTURACION (M5)" as INCIDENCIA_FACTURACION {
-  * id_incidencia : INTEGER <<PK>>
+  * id_incidencia : NUMBER(10) <<PK>>
 }
 entity "PROPUESTA_AJUSTE (M3)" as PROPUESTA_AJUSTE {
-  * id_propuesta : INTEGER <<PK>>
+  * id_propuesta : NUMBER(10) <<PK>>
 }
 entity "USUARIO (M1)" as USUARIO {
-  * id_usuario : INTEGER <<PK>>
+  * id_usuario : NUMBER(10) <<PK>>
 }
 USUARIO ||--o{ SOLICITUD_APROBACION : "solicita"
 USUARIO |o--o{ SOLICITUD_APROBACION : "aprueba"

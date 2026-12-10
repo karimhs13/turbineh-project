@@ -12,105 +12,105 @@ skinparam defaultFontSize 12
 
 title InvoiceH · Modelo de datos físico (ER)\nMódulo 7: Automatización, Comunicaciones y Configuración Global
 entity "CONFIGURACION_EMISOR" as CONFIGURACION_EMISOR {
-  * id_emisor : INTEGER <<PK>>
+  * id_emisor : NUMBER(10) <<PK>>
   --
-  * nombre_empresa : VARCHAR(150)
-  * identificacion_fiscal : VARCHAR(40)
-  * direccion_fiscal : VARCHAR(300)
+  * nombre_empresa : VARCHAR2(150)
+  * identificacion_fiscal : VARCHAR2(40)
+  * direccion_fiscal : VARCHAR2(300)
   * divisa_base : CHAR(3)
-  * email_contacto : VARCHAR(150)
-    parametros_globales : TEXT
+  * email_contacto : VARCHAR2(150)
+    parametros_globales : CLOB
 }
 entity "PERIODO_CONTABLE" as PERIODO_CONTABLE {
-  * id_periodo : INTEGER <<PK>>
+  * id_periodo : NUMBER(10) <<PK>>
   --
   * fecha_inicio : DATE
   * fecha_fin : DATE
-  * estado : VARCHAR(10)
-    fecha_cierre : TIMESTAMPTZ
+  * estado : VARCHAR2(10)
+    fecha_cierre : TIMESTAMP WITH TIME ZONE
 }
 entity "TAREA_BATCH" as TAREA_BATCH {
-  * id_tarea : INTEGER <<PK>>
+  * id_tarea : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(100)
-  * tipo_proceso : VARCHAR(50)
-    fecha_inicio : TIMESTAMPTZ
-    fecha_fin : TIMESTAMPTZ
-  * estado : VARCHAR(15)
-  * numero_reintentos : SMALLINT
-  * clave_idempotencia : VARCHAR(100) <<UK>>
+  * nombre : VARCHAR2(100)
+  * tipo_proceso : VARCHAR2(50)
+    fecha_inicio : TIMESTAMP WITH TIME ZONE
+    fecha_fin : TIMESTAMP WITH TIME ZONE
+  * estado : VARCHAR2(15)
+  * numero_reintentos : NUMBER(5)
+  * clave_idempotencia : VARCHAR2(100) <<UK>>
 }
 entity "PLANTILLA_NOTIFICACION" as PLANTILLA_NOTIFICACION {
-  * id_plantilla : INTEGER <<PK>>
+  * id_plantilla : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(100)
-  * asunto : VARCHAR(200)
-  * contenido : TEXT
-  * tipo : VARCHAR(15)
-  * activa : BOOLEAN
+  * nombre : VARCHAR2(100)
+  * asunto : VARCHAR2(200)
+  * contenido : CLOB
+  * tipo : VARCHAR2(15)
+  * activa : NUMBER(1)
 }
 entity "REGISTRO_ENVIO" as REGISTRO_ENVIO {
-  * id_envio : INTEGER <<PK>>
+  * id_envio : NUMBER(10) <<PK>>
   --
-  * id_plantilla : INTEGER <<FK>>
-    id_tarea : INTEGER <<FK>>
-    id_factura : INTEGER <<FK>>
-    id_persona_contacto : INTEGER <<FK>>
-    nombre_destinatario : VARCHAR(100)
-  * destinatario : VARCHAR(150)
-  * clave_aviso : VARCHAR(120) <<UK>>
-    fecha_envio : TIMESTAMPTZ
-  * canal : VARCHAR(10)
-  * estado : VARCHAR(12)
-  * numero_intentos : SMALLINT
-    resultado_entrega : VARCHAR(255)
+  * id_plantilla : NUMBER(10) <<FK>>
+    id_tarea : NUMBER(10) <<FK>>
+    id_factura : NUMBER(10) <<FK>>
+    id_persona_contacto : NUMBER(10) <<FK>>
+    nombre_destinatario : VARCHAR2(100)
+  * destinatario : VARCHAR2(150)
+  * clave_aviso : VARCHAR2(120) <<UK>>
+    fecha_envio : TIMESTAMP WITH TIME ZONE
+  * canal : VARCHAR2(10)
+  * estado : VARCHAR2(12)
+  * numero_intentos : NUMBER(5)
+    resultado_entrega : VARCHAR2(255)
 }
 entity "INTENTO_ENVIO" as INTENTO_ENVIO {
-  * id_intento : INTEGER <<PK>>
+  * id_intento : NUMBER(10) <<PK>>
   --
-  * id_envio : INTEGER <<FK>>
-  * fecha_intento : TIMESTAMPTZ
-  * tipo_intento : VARCHAR(10)
-  * canal : VARCHAR(10)
-  * destino_usado : VARCHAR(150)
-  * resultado : VARCHAR(15)
-    detalle_proveedor : VARCHAR(255)
+  * id_envio : NUMBER(10) <<FK>>
+  * fecha_intento : TIMESTAMP WITH TIME ZONE
+  * tipo_intento : VARCHAR2(10)
+  * canal : VARCHAR2(10)
+  * destino_usado : VARCHAR2(150)
+  * resultado : VARCHAR2(15)
+    detalle_proveedor : VARCHAR2(255)
 }
 entity "PAQUETE_EXPORTACION_GESTORIA" as PAQUETE_EXPORTACION_GESTORIA {
-  * id_paquete : INTEGER <<PK>>
+  * id_paquete : NUMBER(10) <<PK>>
   --
-  * id_periodo : INTEGER <<FK>>
-  * version : SMALLINT
-  * fecha_generacion : TIMESTAMPTZ
+  * id_periodo : NUMBER(10) <<FK>>
+  * version : NUMBER(5)
+  * fecha_generacion : TIMESTAMP WITH TIME ZONE
   * periodo_inicio : DATE
   * periodo_fin : DATE
-  * formato : VARCHAR(5)
-    ruta_archivo : VARCHAR(300)
-  * estado : VARCHAR(12)
+  * formato : VARCHAR2(5)
+    ruta_archivo : VARCHAR2(300)
+  * estado : VARCHAR2(12)
 }
 entity "COPIA_SEGURIDAD" as COPIA_SEGURIDAD {
-  * id_copia : INTEGER <<PK>>
+  * id_copia : NUMBER(10) <<PK>>
   --
-  * id_tarea : INTEGER <<FK>>
-  * fecha_hora : TIMESTAMPTZ
-  * contenido : VARCHAR(10)
-  * estado : VARCHAR(10)
-    ruta_almacen : VARCHAR(300)
-    fecha_restauracion : TIMESTAMPTZ
+  * id_tarea : NUMBER(10) <<FK>>
+  * fecha_hora : TIMESTAMP WITH TIME ZONE
+  * contenido : VARCHAR2(10)
+  * estado : VARCHAR2(10)
+    ruta_almacen : VARCHAR2(300)
+    fecha_restauracion : TIMESTAMP WITH TIME ZONE
 }
 entity "CALENDARIO_LABORAL" as CALENDARIO_LABORAL {
-  * id_calendario : INTEGER <<PK>>
+  * id_calendario : NUMBER(10) <<PK>>
   --
-  * anio : SMALLINT
-  * pais : VARCHAR(60)
-    festivos : TEXT
-    dias_no_laborables : TEXT
+  * anio : NUMBER(5)
+  * pais : VARCHAR2(60)
+    festivos : CLOB
+    dias_no_laborables : CLOB
 }
 entity "FACTURA (M4)" as FACTURA {
-  * id_factura : INTEGER <<PK>>
+  * id_factura : NUMBER(10) <<PK>>
 }
 entity "PERSONA_CONTACTO (M2)" as PERSONA_CONTACTO {
-  * id_persona_contacto : INTEGER <<PK>>
+  * id_persona_contacto : NUMBER(10) <<PK>>
 }
 PLANTILLA_NOTIFICACION ||--o{ REGISTRO_ENVIO : "se genera a partir de"
 TAREA_BATCH |o--o{ REGISTRO_ENVIO : "desencadena ejecuciones masivas de"
