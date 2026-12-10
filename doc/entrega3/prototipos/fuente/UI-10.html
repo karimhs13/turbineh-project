@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-10 Detalle de factura y entrega</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / facturas / detalle</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a class="activo">Clientes</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Personal operativo<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+          <p class="sub" style="margin-bottom:6px"><span class="enlace">Clientes</span> / <span class="enlace">Empresa A</span> / Factura</p>
+          <div class="fila" style="justify-content:space-between;align-items:flex-start">
+            <div>
+              <h1>Factura <span class="ph w120" style="height:16px"></span></h1>
+              <div class="fila" style="gap:8px">Estado <span class="estado">Emitida</span> <span class="m">1</span> Entrega <span class="estado aviso">Parcial</span> <span class="m">2</span></div>
+            </div>
+            <div class="fila"><span class="btn">Descargar PDF original</span> <span class="m">3</span></div>
+          </div>
+          <div class="fila" style="gap:40px;margin:14px 0 4px;font-size:14px">
+            <span>Emitida el <span class="ph w80"></span></span><span>Vence el <span class="ph w80"></span></span><span>Total <span class="ph w80"></span></span><span>Pendiente de cobro <span class="ph w80"></span></span>
+          </div>
+
+          <div class="mensaje aviso" style="margin-top:14px"><strong>Incidencia abierta: fallo de entrega a Luis</strong>Los recordatorios automáticos de esta factura están pausados hasta que se resuelva la entrega. <span class="m">4</span></div>
+
+          <div class="pestanas"><span class="activa">Envíos</span><span>Cobros</span><span>Comentarios</span></div>
+          <table>
+            <tr><th>Destinatario</th><th>Tipo</th><th>Canal</th><th>Destino usado</th><th>Fecha</th><th>Resultado</th><th></th></tr>
+            <tr><td>Ana (facturación)</td><td>Envío original</td><td>Correo</td><td><span class="ph w120"></span></td><td><span class="ph w60"></span></td><td><span class="estado">Entregado</span></td><td></td></tr>
+            <tr class="sel"><td>Luis (facturación)</td><td>Envío original</td><td>Correo</td><td><span class="ph w120"></span></td><td><span class="ph w60"></span></td><td><span class="estado aviso">Rebotado</span></td><td><span class="btn peq">Corregir contacto</span> <span class="m">5</span></td></tr>
+            <tr class="sel"><td>Luis (facturación)</td><td>Aviso</td><td>WhatsApp (simulado)</td><td><span class="ph w80"></span></td><td><span class="ph w60"></span></td><td><span class="estado hueco">Aviso enviado</span> <span class="m">6</span></td><td></td></tr>
+          </table>
+          <div class="fila" style="margin-top:14px">
+            <span class="btn primario">Reenviar solo a Luis</span> <span class="m">7</span>
+            <span class="btn">Enviar a otro contacto de facturación</span> <span class="m">8</span>
+          </div>
+          <p class="ayuda">Se reenvía el mismo PDF, con el mismo número. El nuevo intento aparece como «Reintento».</p>
+
+          <div class="col2" style="margin-top:16px">
+            <div class="caja">
+              <h3>Estado de entrega <span class="m">9</span></h3>
+              <table>
+                <tr><td><span class="estado">Entregada</span></td><td>Todos los destinatarios han recibido el PDF.</td></tr>
+                <tr><td><span class="estado aviso">Parcial</span></td><td>Al menos uno lo ha recibido, pero no todos.</td></tr>
+                <tr><td><span class="estado aviso">Fallida</span></td><td>Ninguno lo ha recibido y no quedan intentos.</td></tr>
+                <tr><td><span class="estado hueco">Pendiente</span></td><td>Ninguno lo ha recibido y queda algún intento.</td></tr>
+              </table>
+            </div>
+            <div class="caja">
+              <h3>Si no queda ningún contacto válido</h3>
+              <div class="mensaje aviso" style="margin:0"><strong>Esta factura no se ha podido notificar</strong>Añade un contacto de facturación válido en la ficha del cliente. Mientras tanto aparece en tu pantalla de trabajo diario. <span class="m">10</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Estado de la factura en su ciclo de vida. Una factura emitida no se edita; solo se corrige con una rectificativa. <span class="ref">CU-29, RB-15</span></li>
+      <li>Estado de entrega, independiente del cobro y del vencimiento. Criterio decidido por el equipo (D1, Q-10), pendiente de validar con el cliente. <span class="ref">CU-23 paso 5</span></li>
+      <li>Se descarga el PDF tal como se emitió, desde la aplicación autenticada. <span class="ref">CU-29 pasos 3–5, FE-2, NFR-37</span></li>
+      <li>Fallo de entrega: incidencia abierta y recordatorios pausados. <span class="ref">CU-24 paso 1, RB-20</span></li>
+      <li>Corregir el contacto abre su edición en UI-04. <span class="ref">CU-24 paso 3, CU-09</span></li>
+      <li>El aviso por WhatsApp simulado tiene su propio resultado y no acredita la entrega del PDF ni cierra la incidencia. Solo se envía con teléfono válido y consentimiento. <span class="ref">CU-23 FA-1, CU-24 paso 4, FR-59</span></li>
+      <li>El reenvío afecta solo a quien falló; el resultado de Ana se conserva. <span class="ref">CU-23 FA-2, CU-24 paso 4, NFR-38</span></li>
+      <li>Otro contacto de facturación activo como destinatario. <span class="ref">CU-24 FA-1</span></li>
+      <li>Leyenda de los cuatro estados de entrega. <span class="ref">CU-23 paso 5</span></li>
+      <li>Sin contactos válidos, la factura sigue sin notificar y se destaca en UI-02. <span class="ref">CU-24 FE-1</span></li>
+    </ol>
+    <p>Cuando se confirma la entrega del reintento, la incidencia se cierra y se reanudan los recordatorios. <span class="ref">CU-24 paso 5</span></p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-10</dd></div>
+      <div><dt>Pantalla</dt><dd>Detalle de factura y entrega (PDF, estado de entrega, reenvío)</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-29, CU-23, CU-24</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector)</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>
