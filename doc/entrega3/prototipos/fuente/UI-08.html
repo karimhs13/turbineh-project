@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-08 Nueva factura: validar, previsualizar y emitir</title>
+<link rel="stylesheet" href="bocetos.css">
+<style>
+  .vista { border: 1.5px solid var(--alambre); height: 170px; padding: 10px; display: grid; gap: 8px; align-content: start; }
+  .estados-emision { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / clientes / ficha / nueva-factura</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a class="activo">Clientes</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Personal operativo<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+          <p class="sub" style="margin-bottom:6px"><span class="enlace">Clientes</span> / <span class="enlace">Empresa A</span> / Nueva factura puntual</p>
+          <div class="fila" style="justify-content:space-between">
+            <h1>Nueva factura puntual <span class="estado">Borrador</span></h1>
+            <span class="ayuda" style="font-size:13px">Borrador guardado automáticamente hace unos segundos <span class="m">1</span></span>
+          </div>
+          <div class="pasos"><span class="hecho">Preparar borrador</span><span class="actual">Validar y previsualizar</span><span>Emitir</span></div>
+
+          <div class="col-main">
+            <div>
+              <div class="fila" style="gap:16px;align-items:flex-start">
+                <div class="campo"><label>Cliente</label><div class="input" style="width:200px">Empresa A</div></div>
+                <div class="campo"><label>Divisa</label><div class="input" style="width:90px">EUR</div></div>
+                <div class="campo"><label>Categoría</label><div class="input" style="width:150px">Seleccionar</div></div>
+                <div class="campo"><label>Centro de coste (opcional)</label><div class="input" style="width:170px">Seleccionar</div></div>
+                <div class="campo"><label>Vencimiento</label><div class="input" style="width:120px">dd/mm/aaaa</div><div class="ayuda">Según condiciones de pago</div></div>
+              </div>
+              <div class="fila" style="justify-content:space-between;margin:4px 0 6px"><h3 style="margin:0">Líneas <span class="m">2</span></h3><div class="fila" style="gap:8px"><span class="btn peq">Añadir desde el catálogo</span><span class="btn peq">Añadir línea</span></div></div>
+              <table>
+                <tr><th>Concepto</th><th>Cantidad</th><th>Precio unitario</th><th>Descuento</th><th>Impuesto</th><th>Subtotal</th></tr>
+                <tr><td><span class="ph w160"></span></td><td>1</td><td><span class="ph w60"></span></td><td>0 %</td><td>IVA</td><td><span class="ph w60"></span></td></tr>
+                <tr><td><span class="ph w120"></span></td><td>2</td><td><span class="ph w60"></span></td><td class="input error" style="height:auto;border-width:1.5px">25 %</td><td>IVA</td><td><span class="ph w60"></span></td></tr>
+              </table>
+              <div style="text-align:right;margin-top:10px;line-height:1.8">Base imponible <span class="ph w80"></span><br>Impuestos <span class="ph w80"></span><br><strong>Total</strong> <span class="ph w80" style="height:14px"></span></div>
+              <div class="fila" style="margin-top:4px"><span>Número de factura: <strong>se asigna al emitir</strong> <span class="m">3</span></span></div>
+            </div>
+
+            <aside>
+              <div class="caja marcada">
+                <h3>Validación <span class="m">4</span></h3>
+                <div class="mensaje aviso"><strong>Faltan datos fiscales del cliente</strong>Completa la dirección fiscal en la ficha para poder emitir. <span class="enlace">Ir a datos fiscales</span></div>
+                <div class="mensaje aviso"><strong>El importe está muy por encima de lo habitual en este cliente</strong>Puedes continuar si es un trabajo puntual. <span class="m">5</span>
+                  <div class="check" style="margin-top:6px"><i></i> Confirmo que el importe es correcto</div></div>
+                <div class="mensaje"><strong>Esta factura necesita aprobación</strong>Tiene un descuento extraordinario. Quedará Pendiente de aprobación y no consumirá número hasta que se apruebe. <span class="m">6</span></div>
+              </div>
+              <div class="caja"><h3>Vista previa</h3><div class="vista"><span class="ph w120"></span><span class="ph w220"></span><span class="ph w160"></span><span class="ph w220"></span><span class="ph w80"></span></div></div>
+              <div class="fila" style="margin-top:14px"><span class="btn primario">Solicitar aprobación</span><span class="btn">Guardar borrador</span></div>
+              <p class="ayuda">Sin aprobación pendiente, el botón principal es «Emitir factura».</p>
+            </aside>
+          </div>
+
+          <hr class="sep">
+          <div class="estados-emision">
+            <div class="velo">
+              <div class="modal">
+                <p class="variante" style="margin-top:0">Confirmación al pulsar «Emitir factura» <span class="m">7</span></p>
+                <h3>¿Emitir la factura?</h3>
+                <p style="margin:0 0 12px">La emisión no se puede deshacer. Se asignará el número de la serie, se generará el PDF y se enviará a los contactos de facturación.</p>
+                <div class="fila"><span class="btn primario">Emitir factura</span><span class="btn">Volver al borrador</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="variante">Tras confirmar <span class="m">8</span></p>
+              <div class="fila" style="margin-bottom:12px"><span class="btn off">Procesando…</span></div>
+              <p class="variante">Si el periodo está cerrado <span class="m">9</span></p>
+              <div class="mensaje aviso"><strong>No se puede emitir en un periodo cerrado</strong>La factura sigue en borrador. Solo un superadministrador puede reabrir el periodo.</div>
+              <p class="variante">Si falla la generación del PDF</p>
+              <div class="mensaje aviso"><strong>No se ha podido generar el PDF</strong>La factura no se ha emitido y no ha consumido número. Vuelve a intentarlo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Autoguardado del borrador; si se cierra sin guardar, se recupera al volver. <span class="ref">CU-20 FA-4, FR-40, NFR-49</span></li>
+      <li>Líneas con concepto (también del catálogo), cantidad, precio, descuento e impuesto; los totales se calculan con precisión decimal fija. Un campo no válido se marca sin borrar lo escrito. <span class="ref">CU-20 pasos 3–4, FA-1, FE-1</span></li>
+      <li>El borrador no tiene número: se asigna al emitir. <span class="ref">CU-20 paso 7, RB-14</span></li>
+      <li>Validación de datos fiscales, contacto de facturación, impuesto y divisa. Si falta un dato fiscal, se bloquea la emisión y se dice qué dato falta. <span class="ref">CU-21 FE-1</span></li>
+      <li>Importe fuera del patrón del cliente: aviso que no bloquea, con confirmación consciente. <span class="ref">CU-21 FA-1</span></li>
+      <li>Si requiere aprobación, queda Pendiente de aprobación sin consumir número y se solicita la aprobación (UI-09). <span class="ref">CU-22 FA-1, CU-26</span></li>
+      <li>Confirmación explícita por ser irreversible. <span class="ref">CU-22 pasos 4–5, FR-42</span></li>
+      <li>El botón se desactiva y muestra «Procesando…»: una doble pulsación emite una sola factura. Al terminar se abre UI-10. <span class="ref">CU-22 FA-3, NFR-24</span></li>
+      <li>Periodo cerrado y fallo del PDF. <span class="ref">CU-22 FE-1, FE-2, RB-08</span></li>
+    </ol>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-08</dd></div>
+      <div><dt>Pantalla</dt><dd>Nueva factura: validar, previsualizar y emitir</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-20, CU-21, CU-22</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector)</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

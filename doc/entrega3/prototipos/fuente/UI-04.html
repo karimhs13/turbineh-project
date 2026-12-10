@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-04 Ficha del cliente</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / clientes / ficha</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a class="activo">Clientes</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Personal operativo<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+          <p class="sub" style="margin-bottom:6px"><span class="enlace">Clientes</span> / Empresa A</p>
+          <div class="fila" style="justify-content:space-between;align-items:flex-start">
+            <div>
+              <h1>Empresa A <span class="estado">Activo</span> <span class="m">1</span></h1>
+              <div class="fila" style="gap:6px"><span class="estado hueco">estratégico</span><span class="estado hueco">beta</span><span class="enlace" style="font-size:13px">Editar etiquetas</span> <span class="m">2</span></div>
+            </div>
+            <div class="caja" style="min-width:220px;text-align:right">
+              <div style="font-size:13px">Saldo pendiente <span class="m">3</span></div>
+              <div style="font-size:22px;font-weight:700"><span class="ph w120" style="height:16px"></span></div>
+            </div>
+          </div>
+          <div class="fila" style="margin-top:14px">
+            <span class="btn">Editar ficha</span>
+            <span class="btn primario">Nueva factura puntual</span>
+            <span class="btn">Registrar baja</span>
+            <span class="btn">Anonimizar datos personales</span> <span class="m">4</span>
+          </div>
+          <div class="mensaje" style="margin-top:14px"><strong>Tienes cambios sin guardar en esta ficha</strong>Se guardaron automáticamente como borrador. <span class="enlace">Recuperar</span> o <span class="enlace">descartar</span>. <span class="m">5</span></div>
+
+          <div class="col-main">
+            <div>
+              <div class="pestanas"><span>Datos comerciales y fiscales</span><span class="activa">Contactos</span><span>Suscripción</span><span>Facturas</span><span>Historial</span> <span class="m">6</span></div>
+              <div class="fila" style="justify-content:space-between;margin-bottom:8px">
+                <h3 style="margin:0">Personas de contacto</h3>
+                <div class="fila" style="gap:8px"><span class="btn peq">Vincular contacto existente</span><span class="btn peq primario">Añadir contacto</span> <span class="m">7</span></div>
+              </div>
+              <table>
+                <tr><th>Nombre</th><th>Rol en esta empresa</th><th>Correo y teléfono</th><th>Idioma</th><th>Aviso WhatsApp</th><th>Estado</th><th></th></tr>
+                <tr><td>Ana</td><td>Facturación</td><td><span class="ph w80"></span><br><span class="ph w60"></span></td><td>ES</td><td>Con consentimiento</td><td><span class="estado">Activo</span></td><td><span class="btn peq">Editar</span></td></tr>
+                <tr class="sel"><td>Luis</td><td>Facturación</td><td><span class="ph w80"></span><br><span class="ph w60"></span></td><td>ES</td><td>Sin consentimiento</td><td><span class="estado">Activo</span></td><td><span class="btn peq">Desactivar</span></td></tr>
+                <tr><td><span class="ph w60"></span></td><td>Impagos</td><td><span class="ph w80"></span></td><td>EN</td><td>Sin teléfono válido</td><td><span class="estado hueco">Inactivo</span></td><td></td></tr>
+              </table>
+              <div class="mensaje aviso" style="margin-top:12px"><strong>No se puede desactivar el único contacto de facturación</strong>Añade otro contacto de facturación activo y vuelve a intentarlo. <span class="m">8</span></div>
+              <p class="ayuda">Se muestra si se intenta desactivar a la última persona de facturación de un cliente activo.</p>
+            </div>
+
+            <aside>
+              <div class="caja marcada">
+                <h3>Comentarios internos <span class="m">9</span></h3>
+                <div class="input area">Escribe un comentario. Usa @ para mencionar.</div>
+                <div class="check" style="margin:8px 0"><i></i> Nota restringida (solo administración)</div>
+                <div class="fila" style="gap:8px"><span class="btn peq primario">Publicar comentario</span><span class="btn peq">Adjuntar archivo</span></div>
+                <div class="item" style="margin-top:10px"><span class="txt"><span class="ph w80"></span> hace 2 días<br><span class="ph w220"></span></span></div>
+                <div class="item"><span class="txt"><span class="ph w80"></span> hace 5 días<br><span class="ph w160"></span><br>Adjunto: <span class="ph w80"></span></span></div>
+              </div>
+              <div class="mensaje aviso"><strong>No se puede adjuntar este archivo</strong>El formato o el tamaño no están permitidos. <span class="m">10</span></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Estado del cliente: Pendiente de validación, Activo, Baja solicitada, Inactivo o Bloqueado. <span class="ref">CU-12, modelo de datos M2</span></li>
+      <li>Etiquetas libres; no cambian el estado contable. <span class="ref">CU-08 FA-1, RB-31</span></li>
+      <li>Saldo pendiente y facturas con su estado. <span class="ref">CU-12 paso 3</span></li>
+      <li>Acciones: editar (CU-08), nueva factura puntual (UI-08, CU-20), baja y anonimización (UI-07, CU-17 y CU-54). «Anonimizar» solo aparece a Administradores. <span class="ref">CU-54</span></li>
+      <li>Borrador recuperado tras cerrar la edición sin guardar. <span class="ref">CU-08 FA-2, FR-40</span></li>
+      <li>Pestañas de la ficha: datos, contactos, suscripción (UI-06), facturas (abren UI-10) e historial de facturación y movimientos. <span class="ref">CU-12</span></li>
+      <li>Alta o vínculo de contactos, con su rol por empresa, idioma, teléfono y consentimiento del aviso. <span class="ref">CU-09, FR-45, A-10</span></li>
+      <li>Último contacto de facturación de un cliente activo: no se desactiva. <span class="ref">CU-09 FE-1, RB-05</span></li>
+      <li>Comentario interno con menciones; nota restringida solo para roles administrativos. Nunca se envía al cliente. <span class="ref">CU-13, RB-32</span></li>
+      <li>Adjunto rechazado por formato o tamaño. <span class="ref">CU-13 FE-1</span></li>
+    </ol>
+    <p>Si el cliente no está en la cartera del usuario, no se abre la ficha: se deniega el acceso y queda registrado. <span class="ref">CU-12 FE-1</span></p>
+    <p>Si otra persona cambió la ficha mientras se editaba, se avisa y se muestran las diferencias sin sobrescribir. <span class="ref">CU-08 FE-1</span></p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-04</dd></div>
+      <div><dt>Pantalla</dt><dd>Ficha del cliente (datos, contactos, historial, comentarios)</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-12, CU-08, CU-09, CU-13</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector)</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

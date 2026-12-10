@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-11 Cobros y conciliación manual</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / cobros</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a>Clientes</a>
+        <a class="activo">Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Personal operativo<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+          <h1>Cobros</h1>
+          <p class="sub">Los cobros que llegan con una coincidencia clara se concilian solos. Aquí quedan los que necesitan tu revisión. <span class="m">1</span></p>
+          <div class="pestanas"><span class="activa">Pendientes de conciliar</span><span>Conciliaciones hechas</span><span>Registro de eventos</span> <span class="m">2</span></div>
+
+          <div class="col2" style="grid-template-columns: 1fr 1.25fr">
+            <div>
+              <table>
+                <tr><th>Fecha</th><th>Importe</th><th>Referencia</th><th>Motivo de la retención</th></tr>
+                <tr class="sel"><td><span class="ph w60"></span></td><td><span class="ph w60"></span></td><td>Sin referencia</td><td>Varias facturas candidatas</td></tr>
+                <tr><td><span class="ph w60"></span></td><td><span class="ph w60"></span></td><td><span class="ph w80"></span></td><td>Importe distinto al de la factura</td></tr>
+                <tr><td><span class="ph w60"></span></td><td><span class="ph w60"></span></td><td><span class="ph w80"></span></td><td>Referencia ambigua</td></tr>
+              </table>
+              <div class="mensaje" style="margin-top:12px"><strong>Llegaste aquí desde una alerta</strong>El movimiento de la alerta está seleccionado. <span class="m">3</span></div>
+            </div>
+
+            <div class="caja marcada">
+              <h3>Movimiento seleccionado</h3>
+              <div class="fila" style="gap:24px;font-size:14px;margin-bottom:10px"><span>Fecha <span class="ph w60"></span></span><span>Importe <span class="ph w60"></span></span><span>Origen <span class="ph w80"></span></span></div>
+              <label>Facturas candidatas <span class="m">4</span></label>
+              <table>
+                <tr><th></th><th>Factura</th><th>Cliente</th><th>Pendiente</th><th>Estado</th></tr>
+                <tr class="sel"><td><div class="check radio"><i class="si"></i></div></td><td><span class="ph w80"></span></td><td><span class="ph w80"></span></td><td><span class="ph w60"></span></td><td><span class="estado">Emitida</span></td></tr>
+                <tr><td><div class="check radio"><i></i></div></td><td><span class="ph w80"></span></td><td><span class="ph w80"></span></td><td><span class="ph w60"></span></td><td><span class="estado">Vencida</span></td></tr>
+                <tr><td><div class="check radio"><i></i></div></td><td><span class="ph w80"></span></td><td><span class="ph w80"></span></td><td><span class="ph w60"></span></td><td><span class="estado">Pagada</span></td></tr>
+              </table>
+              <div class="mensaje" style="margin-top:10px"><strong>Diferencia de importe</strong>El cobro es inferior al pendiente. Se registrará como cobro parcial y la factura no pasará a Pagada. <span class="m">5</span></div>
+              <div class="campo"><label>Comentario (obligatorio)</label><div class="input area">Por qué asocias este cobro a esta factura</div></div>
+              <div class="fila"><span class="btn primario">Conciliar cobro</span><span class="btn">Cancelar</span> <span class="m">6</span></div>
+              <hr class="sep">
+              <p class="variante">Si eliges una factura ya saldada</p>
+              <div class="mensaje aviso"><strong>Esta factura ya está pagada con otro cobro</strong>Elige otra factura o cancela. <span class="m">7</span></div>
+            </div>
+          </div>
+
+          <div class="col2" style="margin-top:16px">
+            <div class="caja">
+              <p class="variante" style="margin-top:0">Pestaña «Conciliaciones hechas»</p>
+              <div class="item"><span class="txt"><span class="ph w80"></span> conciliado con <span class="ph w80"></span><br><span class="ayuda">Manual, con usuario, fecha y comentario</span></span><span class="btn peq">Revertir</span> <span class="m">8</span></div>
+              <div class="campo" style="margin-top:8px"><label>Motivo de la reversión</label><div class="input">Obligatorio</div></div>
+            </div>
+            <div class="caja">
+              <p class="variante" style="margin-top:0">Otros casos</p>
+              <div class="item"><span class="txt">Pago recibido por una vía no integrada</span><span class="btn peq">Registrar con justificante</span> <span class="m">9</span></div>
+              <div class="item"><span class="txt">Registro de eventos: evento de cobro duplicado ignorado</span> <span class="m">10</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Un cobro inequívoco (referencia, importe completo, divisa y fecha) concilia solo y marca la factura como Pagada; no pasa por esta pantalla. <span class="ref">CU-35 pasos 4–5, FR-63</span></li>
+      <li>Bandeja de conciliación manual, historial de conciliaciones y registro de eventos. <span class="ref">CU-36, NFR-39</span></li>
+      <li>Desde la alerta del cobro retenido se llega con el movimiento ya seleccionado. <span class="ref">CU-35 FE-1, FR-65, CU-39</span></li>
+      <li>El sistema sugiere facturas candidatas, que conservan su estado hasta que se concilie. <span class="ref">CU-36 paso 2, CU-35 FE-1</span></li>
+      <li>Diferencia de importe: cobro parcial; la factura no pasa a Pagada. En la conciliación automática, la diferencia abre una incidencia. <span class="ref">CU-36 paso 4 y FA-2, CU-35 FA-2, RB-22</span></li>
+      <li>Al conciliar se registra quién, cuándo y por qué; si queda saldada, se detienen los recordatorios y la alerta pasa a atendida. <span class="ref">CU-36 pasos 5–6</span></li>
+      <li>Factura ya saldada por otro cobro: no se duplica la conciliación. <span class="ref">CU-36 FE-1</span></li>
+      <li>Revertir pide motivo y no borra el historial. <span class="ref">CU-36 FA-1, NFR-39</span></li>
+      <li>Corrección manual del estado de cobro, con justificante. <span class="ref">CU-36 FA-3</span></li>
+      <li>Un evento ya procesado se ignora y queda constancia. <span class="ref">CU-35 FA-1</span></li>
+    </ol>
+    <p>Los cobros retenidos que afectan a varias carteras, o sin responsable único, aparecen en la bandeja de administración, visible solo para administradores. <span class="ref">CU-35 FE-1, D2</span></p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-11</dd></div>
+      <div><dt>Pantalla</dt><dd>Cobros y conciliación manual</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-35, CU-36</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector); CU-35 lo inicia la Pasarela de cobros</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

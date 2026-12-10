@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-01 Inicio de sesión y recuperación de contraseña</title>
+<link rel="stylesheet" href="bocetos.css">
+<style>
+  .acceso { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; min-height: 600px; }
+  .acceso > section { padding: 26px 26px 30px; border-right: 1px dashed var(--alambre); }
+  .acceso > section:last-child { border-right: 0; }
+  .acceso .marca { padding: 0 0 18px; }
+  .acceso .btn { width: 100%; justify-content: center; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / acceso</span></div>
+    <div class="acceso">
+
+      <section>
+        <p class="variante">A. Iniciar sesión</p>
+        <div class="marca">Turbine</div>
+        <h1>Iniciar sesión</h1>
+        <p class="sub">Usa tu cuenta corporativa.</p>
+        <div class="mensaje"><strong>Tu sesión se ha cerrado por inactividad</strong>Vuelve a iniciar sesión para continuar. <span class="m">4</span></div>
+        <div class="campo"><label>Correo corporativo <span class="m">1</span></label><div class="input">nombre@turbineh.com</div></div>
+        <div class="campo"><label>Contraseña</label><div class="input">••••••••</div></div>
+        <span class="btn primario">Iniciar sesión</span>
+        <p><span class="enlace">¿Has olvidado tu contraseña?</span> <span class="m">5</span></p>
+        <hr class="sep">
+        <p class="variante">Errores posibles en esta pantalla</p>
+        <div class="mensaje aviso"><strong>Solo se admiten cuentas corporativas</strong>Escribe un correo que termine en @turbineh.com. <span class="m">2</span></div>
+        <div class="mensaje aviso"><strong>Correo o contraseña incorrectos</strong>Revisa los datos e inténtalo de nuevo. <span class="m">3</span></div>
+      </section>
+
+      <section>
+        <p class="variante">B. Recuperar contraseña</p>
+        <div class="marca">Turbine</div>
+        <h1>Recuperar contraseña</h1>
+        <p class="sub">Te enviaremos un enlace temporal para crear una contraseña nueva.</p>
+        <div class="campo"><label>Correo corporativo</label><div class="input">nombre@turbineh.com</div></div>
+        <span class="btn primario">Enviar enlace</span>
+        <p><span class="enlace">Volver a iniciar sesión</span></p>
+        <hr class="sep">
+        <p class="variante">Después de enviar</p>
+        <div class="mensaje"><strong>Revisa tu correo</strong>Si el correo corresponde a una cuenta, recibirás un enlace para restablecer la contraseña. <span class="m">6</span></div>
+      </section>
+
+      <section>
+        <p class="variante">C. Crear contraseña nueva (desde el enlace)</p>
+        <div class="marca">Turbine</div>
+        <h1>Contraseña nueva</h1>
+        <p class="sub">Al guardarla se cerrarán tus sesiones abiertas.</p>
+        <div class="campo"><label>Contraseña nueva</label><div class="input">••••••••</div></div>
+        <div class="campo"><label>Repite la contraseña</label><div class="input">••••••••</div></div>
+        <span class="btn primario">Guardar contraseña</span>
+        <hr class="sep">
+        <p class="variante">Si el enlace ya no es válido</p>
+        <div class="mensaje aviso"><strong>Este enlace ha caducado</strong>Pide uno nuevo para restablecer la contraseña. <span class="m">7</span></div>
+        <span class="btn">Pedir un enlace nuevo</span>
+        <hr class="sep">
+        <p class="variante">Al terminar</p>
+        <div class="mensaje"><strong>Contraseña actualizada</strong>Ya puedes iniciar sesión con la contraseña nueva.</div>
+      </section>
+
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Solo se aceptan correos del dominio @turbineh.com. <span class="ref">CU-01 paso 2, FR-01</span></li>
+      <li>Correo fuera del dominio: se rechaza sin crear sesión. <span class="ref">CU-01 FE-1</span></li>
+      <li>Mensaje genérico, sin decir qué dato falla. Tras el máximo de intentos, la cuenta se bloquea temporalmente y queda registrado. Una cuenta desactivada recibe el mismo rechazo. <span class="ref">CU-01 FE-2, FE-3</span></li>
+      <li>Aviso de sesión caducada por inactividad; tras entrar se vuelve a la pantalla de trabajo diario. <span class="ref">CU-01 FA-2</span></li>
+      <li>Acceso a la recuperación de contraseña. <span class="ref">CU-02</span></li>
+      <li>Mismo mensaje neutro exista o no la cuenta, para no revelar qué cuentas hay. <span class="ref">CU-02 FE-1, NFR-04</span></li>
+      <li>Enlace caducado: se ofrece pedir otro. Al guardar, se invalidan el enlace y las sesiones anteriores. <span class="ref">CU-02 FA-1, paso 5</span></li>
+    </ol>
+    <p>Éxito en A: se abre UI-02 con el rol del usuario. <span class="ref">CU-01 paso 4</span></p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-01</dd></div>
+      <div><dt>Pantalla</dt><dd>Inicio de sesión y recuperación de contraseña</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-01, CU-02</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector) y, por herencia, Administrador y Superadministrador</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>
