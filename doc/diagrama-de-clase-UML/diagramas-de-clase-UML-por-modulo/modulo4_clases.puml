@@ -9,6 +9,7 @@ class Factura {
   - fechaVencimiento: Date
   - periodoFacturado: Date
   - estado: EstadoFactura
+  - estadoActual: EstadoCicloFactura
   - estadoEntrega: EstadoEntrega
   - tipo: TipoFactura
   - datosFiscalesEmision: String
@@ -20,6 +21,18 @@ class Factura {
   + emitirFactura(): void
   + calcularTotal(): decimal
   + generarPDF(): void
+  + marcarPagada(conciliacion: ConciliacionPago): void
+  + recalcularEstadoEntrega(): void
+  + editarLineas(): void
+  + requiereAprobacion(): boolean
+  + solicitarEmision(): void
+  + aprobar(): void
+  + rechazar(motivo: String): void
+  + marcarVencida(): void
+  + rectificar(): void
+  + anular(): void
+  + declararIncobrable(): void
+  ~ cambiarEstado(nuevo: EstadoCicloFactura): void
 }
 
 class LineaFactura {
@@ -147,5 +160,49 @@ note bottom of LineaFactura
   Cada linea pertenece a una Factura
   o a un Presupuesto, nunca a ambos.
 end note
+
+' PD-01 State (Entrega 3): el ciclo de vida de Factura delega en su estado
+abstract class EstadoCicloFactura {
+  + {abstract} codigo(): EstadoFactura
+  + editarLineas(f: Factura): void
+  + solicitarEmision(f: Factura): void
+  + aprobar(f: Factura): void
+  + rechazar(f: Factura, motivo: String): void
+  + emitir(f: Factura): void
+  + marcarPagada(f: Factura, conciliacion: ConciliacionPago): void
+  + marcarVencida(f: Factura): void
+  + rectificar(f: Factura): void
+  + anular(f: Factura): void
+  + declararIncobrable(f: Factura): void
+}
+class Borrador
+class PendienteAprobacion
+class ListaParaEmitir
+class Emitida
+class Vencida
+class Pagada
+class Anulada
+class Rectificada
+class Incobrable
+
+note right of EstadoCicloFactura
+  PD-01 State (Entrega 3). Por defecto cada operación
+  rechaza la transición; cada estado redefine solo las
+  que admite (ver PatronesDiseno.md). EstadoFactura
+  se conserva como código persistido: el E-R no cambia.
+end note
+
+' Relaciones del patrón State (Entrega 3)
+Factura o--> "1" EstadoCicloFactura : estadoActual
+EstadoCicloFactura <|-- Borrador
+EstadoCicloFactura <|-- PendienteAprobacion
+EstadoCicloFactura <|-- ListaParaEmitir
+EstadoCicloFactura <|-- Emitida
+EstadoCicloFactura <|-- Vencida
+EstadoCicloFactura <|-- Pagada
+EstadoCicloFactura <|-- Anulada
+EstadoCicloFactura <|-- Rectificada
+EstadoCicloFactura <|-- Incobrable
+EstadoCicloFactura ..> EstadoFactura : codigo()
 
 @enduml
