@@ -5,7 +5,7 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 **Fecha prevista:** 11/12/2026
 
 ## Organización
-- `report/`: documentos Markdown y sus versiones PDF finales (el PDF del informe Scrum es obligatorio según §4.6 de la guía).
+- `report/`: documentos Markdown y sus versiones PDF finales (el PDF del informe Scrum es obligatorio según §4.6 de la guía). Los PDF se generan con [`doc/src/exportar_pdf.py`](../src/exportar_pdf.py) (requiere la librería `markdown` de Python y Google Chrome): `python exportar_pdf.py InformeScrum` regenera solo el informe Scrum.
 - `diagrams/`: diagramas exportados (PNG o SVG).
 - `sources/`: fuentes PlantUML (`.puml`).
 - `prototipos/`: bocetos exportados (`UI-xx.png`) y su fuente editable (HTML).
