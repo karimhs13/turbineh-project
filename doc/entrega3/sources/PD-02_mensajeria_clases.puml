@@ -1,0 +1,75 @@
+@startuml PD-02_mensajeria_clases
+!pragma layout smetana
+title PD-02 Adapter (2): adaptador de mensajería, correo y WhatsApp simulado (A-12)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+
+package "Módulo 7 - Automatización y Comunicaciones" {
+  class RegistroEnvio <<Cliente>> {
+    - destinatario: String
+    - canal: CanalEnvio
+    - estado: EstadoEnvio
+    + registrarIntento(): void
+    + actualizarEstado(): void
+  }
+  class IntentoEnvio {
+    - tipoIntento: String
+    - canal: CanalEnvio
+    - destinoUsado: String
+    - resultado: String
+  }
+  enum CanalEnvio {
+    EMAIL
+    WHATSAPP
+  }
+  enum EstadoEnvio {
+    PENDIENTE
+    ENVIADO
+    ENTREGADO
+    FALLIDO
+  }
+}
+
+package "Infraestructura: Adaptador de mensajería" {
+  interface CanalMensajeria <<Objetivo>> {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+  class AdaptadorCorreo <<Adaptador>> {
+    - servicio: ServicioCorreoSimulado
+    + canal(): CanalEnvio
+    + enviar(...): EstadoEnvio
+  }
+  class AdaptadorWhatsAppSimulado <<Adaptador>> {
+    - servicio: ServicioWhatsAppSimulado
+    + canal(): CanalEnvio
+    + enviar(...): EstadoEnvio
+  }
+}
+
+package "Proveedores (externos, simulados)" {
+  class ServicioCorreoSimulado <<Adaptado>> {
+    interfaz y códigos de respuesta propios
+  }
+  class ServicioWhatsAppSimulado <<Adaptado>> {
+    interfaz y códigos de respuesta propios
+  }
+}
+
+RegistroEnvio "1" *-- "1..*" IntentoEnvio
+RegistroEnvio ..> CanalMensajeria : enviar()
+CanalMensajeria <|.. AdaptadorCorreo
+CanalMensajeria <|.. AdaptadorWhatsAppSimulado
+AdaptadorCorreo --> ServicioCorreoSimulado : adapta
+AdaptadorWhatsAppSimulado --> ServicioWhatsAppSimulado : adapta
+
+note bottom of CanalMensajeria
+  enviar() traduce la respuesta propia de cada
+  proveedor a EstadoEnvio. El código original del
+  proveedor se guarda en IntentoEnvio.resultado.
+  Un aviso por WhatsApp ENVIADO no acredita
+  la entrega del PDF.
+end note
+@enduml

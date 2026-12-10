@@ -1,0 +1,89 @@
+@startuml PD-04_clases
+!pragma layout smetana
+title PD-04 Command: la solicitud de aprobación guarda y reanuda la operación concreta (M6)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+
+class SolicitudAprobacion <<Invocador>> {
+  - tipoOperacion: String
+  - estado: EstadoSolicitud
+  - motivo: String
+  - comentariosResolucion: String
+  - operacion: OperacionAprobable
+  + solicitarAprobacion(op: OperacionAprobable): void
+  + aprobarSolicitud(): void
+  + rechazarSolicitud(): void
+  + comprobarAutoaprobacion(): boolean
+}
+
+interface OperacionAprobable <<Orden>> {
+  + ejecutar(): void
+  + devolver(motivo: String): void
+  + descripcion(): String
+  + valoresPrevioYPosterior(): String
+}
+
+class EmisionFactura <<Orden concreta>> {
+  - factura: Factura
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+class RectificacionFactura <<Orden concreta>> {
+  - factura: Factura
+  - rectificativa: FacturaRectificativa
+  - anular: boolean
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+class CambioTarifa <<Orden concreta>> {
+  - propuesta: PropuestaAjuste
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+class DeclaracionIncobrable <<Orden concreta>> {
+  - expediente: ExpedienteIncobrable
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+
+class Factura <<Receptor>> {
+  + aprobar(): void
+  + rechazar(motivo: String): void
+  + rectificar(): void
+  + anular(): void
+  + declararIncobrable(): void
+}
+class FacturaRectificativa <<Receptor>> {
+  + calcularRectificacion(): decimal
+}
+class PropuestaAjuste <<Receptor>> {
+  + aprobarPropuesta(): void
+  + rechazarPropuesta(): void
+}
+class ExpedienteIncobrable <<Receptor>> {
+  + aprobarDeclaracion(): void
+  + rechazarDeclaracion(): void
+}
+
+SolicitudAprobacion o--> "1" OperacionAprobable : operacion
+OperacionAprobable <|.. EmisionFactura
+OperacionAprobable <|.. RectificacionFactura
+OperacionAprobable <|.. CambioTarifa
+OperacionAprobable <|.. DeclaracionIncobrable
+EmisionFactura --> Factura
+RectificacionFactura --> Factura
+RectificacionFactura --> FacturaRectificativa
+CambioTarifa --> PropuestaAjuste
+DeclaracionIncobrable --> ExpedienteIncobrable
+DeclaracionIncobrable --> Factura
+
+note right of SolicitudAprobacion
+  tipoOperacion (EMISION, RECTIFICATIVA,
+  CAMBIO_TARIFA, INCOBRABLE) y la clave de la
+  factura, propuesta o expediente bastan para
+  reconstruir la orden: el E-R no cambia.
+  Sin autoaprobación por encima del umbral (RB-07).
+end note
+@enduml
