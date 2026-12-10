@@ -27,7 +27,7 @@ class PeriodoContable {
   + comprobarPeriodoAbierto(): boolean
 }
 
-class TareaBatch {
+abstract class TareaBatch {
   - id: int
   - nombre: String
   - tipoProceso: String
@@ -39,7 +39,12 @@ class TareaBatch {
 
   + ejecutarTarea(): void
   + reintentarTarea(): void
-  + comprobarEjecucionPrevia(): boolean
+  # comprobarEjecucionPrevia(): boolean
+  # {abstract} seleccionarElementos(): List
+  # {abstract} yaProcesado(elemento): boolean
+  # {abstract} procesarElemento(elemento): void
+  # registrarExcepcion(elemento, motivo: String): void
+  # registrarResultado(): void
 }
 
 class PlantillaNotificacion {
@@ -174,5 +179,46 @@ RegistroEnvio "1" *-- "0..*" IntentoEnvio : conserva
 TareaBatch "0..1" -- "0..*" RegistroEnvio : desencadena ejecuciones masivas de
 PeriodoContable "1" -- "0..*" PaqueteExportacionGestoria : agrupa datos contables de
 CalendarioLaboral "1" ..> "0..*" RegistroEnvio : ajusta fecha de envio segun
+
+' PD-05 Template Method (Entrega 3): procesos automáticos
+package "Procesos automáticos (PD-05)" {
+  class FacturacionMensual
+  class EnvioRecordatorios
+  class CopiaSeguridadProgramada
+  class LimpiezaTemporales
+}
+
+note right of TareaBatch
+  PD-05 Template Method (Entrega 3): ejecutarTarea() es el
+  método plantilla. Comprueba la ejecución previa, omite lo ya
+  procesado, aísla los fallos y registra el resultado (FR-78).
+  Cada subclase redefine los tres pasos abstractos.
+end note
+
+' Relaciones del patrón Template Method (Entrega 3)
+TareaBatch <|-- FacturacionMensual
+TareaBatch <|-- EnvioRecordatorios
+TareaBatch <|-- CopiaSeguridadProgramada
+TareaBatch <|-- LimpiezaTemporales
+
+package "Integración - Adaptador de mensajería (infraestructura)" {
+  ' PD-02b Adapter (Entrega 3): adaptador de mensajería (A-12)
+  interface CanalMensajeria {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+  class AdaptadorCorreo {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+  class AdaptadorWhatsAppSimulado {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+
+}
+RegistroEnvio ..> CanalMensajeria : envia por
+CanalMensajeria <|.. AdaptadorCorreo
+CanalMensajeria <|.. AdaptadorWhatsAppSimulado
 
 @enduml
