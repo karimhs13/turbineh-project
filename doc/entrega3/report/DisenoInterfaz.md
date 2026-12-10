@@ -96,7 +96,7 @@ Los estados son pantallas y las transiciones son acciones del usuario, con la co
 | Indicador de cartera | «Solo ves los clientes de tu cartera» | — | Presente en todas las pantallas |
 | Bandeja de notificaciones | Tipo, prioridad, estado y enlace al origen | Filtrar; «Abrir movimiento» o «Abrir incidencia» saltan a lo que originó la alerta (D6) | — |
 | Botones de estado | — | «Marcar como leída» (informativas); «Atendida» y «Resuelta» (operativas) | Una alerta operativa no se cierra solo con leerla |
-| Pestaña «Administración» | Alertas sin responsable único o con varias carteras | Solo la ven los administradores | Criterio D2 / Q-09, decidido por el equipo |
+| Pestaña «Administración» | Alertas sin responsable único o con varias carteras | Solo la ven los administradores | Criterio D2 / Q-09, validado por el cliente |
 | «Preferencias» | Tiempo real o resumen diario, por tipo de evento | Guarda las preferencias | — |
 | Vista móvil | Mismos grupos en una columna; menú en botón y barra inferior | Aprobar o rechazar (solo Administrador, CU-27), consultar y marcar como atendida | Botones de 44 px siempre visibles, sin paso de ratón |
 
@@ -147,7 +147,7 @@ Los estados son pantallas y las transiciones son acciones del usuario, con la co
 | Bloque «Registrar baja del cliente» | Fecha efectiva, motivo | Muestra qué facturas siguen en recobro; «Confirmar baja» | Tras confirmar, estado Baja solicitada |
 | Resumen «Qué pasará» | Facturas pendientes con vencimiento e importe | Informativo | Desde la fecha efectiva no hay mensualidades nuevas (RB-18) |
 | Bloque «Anonimizar datos personales» | Solicitud documentada, alcance, contacto afectado | «Adjuntar solicitud» | Sin solicitud, «Anonimizar» desactivado (CU-54 FE-2) |
-| Alcance | CLIENTE (solo el vínculo con esta empresa) o PERSONA (todas sus empresas) | Con PERSONA se avisa antes a los responsables de las otras empresas | Propuesta del equipo (D5), pendiente de validar |
+| Alcance | CLIENTE (solo el vínculo con esta empresa) o PERSONA (todas sus empresas) | Con PERSONA se avisa antes a los responsables de las otras empresas | Criterio D5, validado por el cliente |
 | «Se anonimizará / Se conserva» | Nombre, correo, teléfono y destinatario de los envíos / facturas, PDF, importes, datos fiscales de emisión y auditoría | Informativo | Alcance visible antes de confirmar (CU-54 paso 2, FR-81) |
 | Confirmación explícita | Casilla «Entiendo que la anonimización es irreversible» | Activa «Anonimizar» junto con la solicitud adjunta | Acción irreversible (FR-42) |
 
@@ -292,7 +292,7 @@ No se documenta ningún contrato adicional. Las pantallas usan las operaciones d
 
 **Qué se ha revisado.** Cada boceto se ha contrastado con la ficha de su caso de uso: flujo principal, alternativas, excepciones y postcondiciones. También se han contrastado con los requisitos, el diagrama de clases, el modelo de datos y las secuencias de la Entrega 2. Se ha comprobado que todos los identificadores citados en los bocetos existen en los requisitos actuales.
 
-**No se ha realizado evaluación heurística ni pruebas con usuarios.** Si el equipo hace un repaso cruzado antes de la entrega, se anotarán aquí sus resultados: **A RELLENAR POR EL EQUIPO**.
+**No se ha realizado evaluación heurística ni pruebas con usuarios.** La revisión ha consistido en el contraste descrito en el párrafo anterior.
 
 **Problemas detectados y cambios realizados:**
 
@@ -304,4 +304,4 @@ No se documenta ningún contrato adicional. Las pantallas usan las operaciones d
 | La anonimización podía confundirse con la baja. | Dos bloques separados en UI-07, cada uno con sus botones y su confirmación (CU-17 paso 7). |
 | El estado de entrega podía confundirse con el estado de la factura. | Dos etiquetas distintas en la cabecera de UI-10 y una leyenda de los cuatro estados de entrega. |
 | CU-02 no tenía operación propia en el diagrama de clases de la Entrega 2. | Corregido: `Usuario` incorpora `solicitarRecuperacionContrasena()` y `restablecerContrasena()` en el diagrama unificado y en el del módulo 1 (ver [entrega2_updated](../entrega2_updated/README.md)). |
-| En `Requisitos V4 ACTUAL.md` hay identificadores repetidos con textos distintos (FR-03, NFR-01 y NFR-02). | Se citan con el significado que les da la ficha del caso de uso. Queda pendiente que el equipo lo corrija en los requisitos. |
+| Parecía que `Requisitos V4 ACTUAL.md` tenía identificadores repetidos con textos distintos (FR-03, NFR-01 y NFR-02). | Las segundas apariciones están dentro de los comentarios de ejemplo de la plantilla, que no se ven en el documento. No hay duplicados: cada identificador se cita con su único significado. |

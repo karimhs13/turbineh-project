@@ -54,7 +54,7 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 **Alternativas descartadas.**
 - *Microservicios:* añadirían despliegue, red y consistencia distribuida que un sistema de una sola empresa emisora no necesita.
 - *Una arquitectura sin capas, con los módulos hablando directamente con la base de datos:* dispersaría los permisos y haría imposible garantizar el punto único de control de acceso.
-- *Bus de eventos de dominio entre módulos* (propuesto por otro miembro del grupo): válido, pero **queda pendiente de decidir por el grupo**; nuestros diagramas usan llamadas directas entre módulos.
+- *Bus de eventos de dominio entre módulos* (propuesto por otro miembro del grupo): descartado por el grupo. En un monolito modular con una sola base de datos, las llamadas directas dejan cada flujo visible en las secuencias y dentro de una misma transacción; un bus añadiría entrega asíncrona, reintentos y orden de eventos que ningún requisito pide.
 
 ### Qué priorizamos
 
@@ -214,7 +214,7 @@ Centralizar los permisos tiene un coste, y la tabla de compromisos ya lo decía:
 | Facturación | Número al emitir, inmutabilidad, rectificativas y lotes idempotentes. | Varias empresas emisoras: la estructura lo admite, pero no se diseña ahora. |
 | Comunicaciones | Envío por destinatario, reintentos y aviso por WhatsApp simulado. | Proveedor real de correo y WhatsApp. |
 | Autenticación | Contraseñas con hash y sesiones con caducidad. | Doble factor: la estructura de identidad lo admite. |
-| Módulos entre sí | Llamadas directas, documentadas en las secuencias. | Bus de eventos: pendiente de decidir por el grupo. |
+| Módulos entre sí | Llamadas directas, documentadas en las secuencias. | Bus de eventos: descartado por el grupo. |
 
 ### Qué queda preparado pero no implementado
 
@@ -222,10 +222,10 @@ Centralizar los permisos tiene un coste, y la tabla de compromisos ya lo decía:
 - **Doble factor de autenticación** (NFR-44): la estructura de identidad lo admite, pero no se diseña ahora.
 - **Proveedor real de correo, WhatsApp y cobros**: hoy son adaptadores simulados.
 
-### Puntos a confirmar con el grupo
+### Decisiones cerradas con el grupo
 
-- **El gestor de base de datos.** Nuestro E-R usa tipos de PostgreSQL y el de Marcos genera DDL de Oracle. Hay que fijar uno para la entrega.
-- **Cómo se comunican los módulos entre sí.** Nuestros diagramas usan llamadas directas entre módulos. Marcos propone un bus de eventos de dominio. Conviene decidir uno de los dos o documentar por qué se mezclan.
+- **El gestor de base de datos es Oracle.** El E-R usa sus tipos de dato, el mismo gestor que el DDL de Marcos.
+- **Los módulos se comunican por llamadas directas.** Es lo que ya usan las secuencias y los patrones de diseño; el bus de eventos de dominio que proponía Marcos queda descartado (ver «Alternativas descartadas»).
 - **Estado global de entrega (Q-10 resuelta):** el UML y el E-R separan la entrega del ciclo de vida y cobro. La factura queda ENTREGADA solo cuando todos los destinatarios confirman el PDF; los resultados mixtos quedan PARCIALES.
 
 ## Trazabilidad
@@ -254,4 +254,4 @@ Los componentes no cambian. En la Entrega 3 se documenta la estructura interna d
 | M4 Facturación | State (PD-01) | Las transiciones del ciclo de vida de la factura se deciden en una clase por estado. |
 | M6 Operativa | Command (PD-04) | La solicitud de aprobación guarda la operación concreta y la reanuda al aprobarse, sin conocer las reglas de M3, M4 y M5. |
 
-Todas las colaboraciones siguen siendo llamadas directas: la elección entre llamadas directas y bus de eventos sigue pendiente en el grupo.
+Todas las colaboraciones son llamadas directas entre módulos, como decidió el grupo.

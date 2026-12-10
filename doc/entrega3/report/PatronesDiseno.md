@@ -4,9 +4,9 @@
 Este documento aplica cuatro patrones al diseño de la Entrega 2. Cada uno resuelve un problema que ya está en nuestros requisitos y en nuestro diagrama de clases; ninguno añade funcionalidad nueva. Se mantiene la numeración de candidatos de la guía de la entrega: PD-03 (Strategy en tarifas) y PD-06 (Proxy de protección) no se aplican en esta versión.
 
 **Límites que se respetan en todo el documento**
-- No se introduce un bus de eventos ni el patrón Observer. La elección entre llamadas directas y bus de eventos sigue pendiente en el grupo, así que todas las colaboraciones de los diagramas son llamadas directas, igual que en las secuencias de la Entrega 2.
-- El modelo de datos (E-R) no cambia. Los patrones son refinamientos del diseño de clases; lo que se persiste sigue siendo lo mismo.
-- Las decisiones D1–D6 se citan como decisiones del equipo pendientes de validar con el cliente.
+- No se introduce un bus de eventos ni el patrón Observer: el grupo decidió que los módulos se comuniquen por llamadas directas, así que todas las colaboraciones de los diagramas son llamadas directas, igual que en las secuencias de la Entrega 2.
+- Los patrones no cambian el modelo de datos (E-R). Son refinamientos del diseño de clases; lo que se persiste sigue siendo lo mismo.
+- Las decisiones D1–D6 se citan como decisiones validadas por el cliente.
 
 ## 1. Resumen
 | ID | Patrón | Categoría | Problema concreto | Elemento afectado |
