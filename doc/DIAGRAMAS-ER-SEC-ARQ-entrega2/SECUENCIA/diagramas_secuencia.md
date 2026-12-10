@@ -27,6 +27,36 @@ El participante de cada diagrama es el **módulo** de negocio (Módulo 2 Cliente
 
 **CU-54 · Anonimización (D3, D5).** 1) Un administrador registra la solicitud con su documento. 2) Se delimita el vínculo afectado (alcance CLIENTE o PERSONA) y se comprueba si hay facturas pendientes. 3) Con alcance PERSONA se avisa a los responsables de las empresas afectadas, y al administrador se le avisa antes de continuar si la persona es el único contacto de facturación de un cliente activo. 4) El administrador confirma de forma explícita. 5) Se anonimizan nombre, email y teléfono del contacto y el destinatario guardado en sus registros de envío (se conservan fecha, canal y resultado); si el contacto tiene vínculos con otras empresas, solo se desactiva el vínculo afectado. Se conservan facturas, PDF originales y auditoría, y se anota en la auditoría quién, cuándo, qué solicitud y qué campos se trataron, sin el valor anterior. 6) Al restaurar una copia anterior a una anonimización, se prevé volver a aplicar las solicitudes ejecutadas después de la copia.
 
+## CU-35 en detalle: transacciones, errores e idempotencia
+
+El escenario `CU-35.puml` es el que más decisiones concentra, así que lo detallamos como ejemplo de cómo se leen los demás: qué debe cumplirse antes, qué pasa en cada ruta, qué queda guardado y cómo se evita contar dos veces el mismo cobro. Las tablas que se tocan están en el [modelo de datos](../ENTIDAD-RELACION/modelo_datos.md#ejemplo-de-integridad-entre-módulos-registrar-un-cobro-cu-35).
+
+**Precondición.** El conector de cobros ha traducido el movimiento del banco o la pasarela simulados al esquema unificado, con referencia de transacción, importe, divisa, fecha y origen. Una factura solo es candidata a recibir el cobro si está EMITIDA o VENCIDA.
+
+**Ruta de éxito (cobro inequívoco).**
+1. M5 recibe el cobro y lo da de alta como evento PENDIENTE. La referencia de transacción es única. *Esta alta se confirma sola, en su propia transacción.*
+2. M5 pide a M4 las facturas candidatas. Hay una sola, y coinciden la referencia, el importe completo, la divisa y la fecha.
+3. *Una única transacción:* M5 crea la conciliación AUTOMATICA y pasa el evento a CONCILIADO, M4 marca la factura como PAGADA y M1 registra la acción en la auditoría, firmada por la cuenta técnica `SISTEMA`. Si falla cualquier paso, no se guarda ninguno.
+4. *Fuera de la transacción:* M7 deja de enviar recordatorios de esa factura. Los recordatorios los lanza el planificador y cada ejecución comprueba el estado actual de la factura, así que un cobro conciliado entre dos ejecuciones basta para que no se envíe más.
+
+**Rutas de fallo.**
+
+| Situación | Qué hace el sistema | Qué queda guardado |
+|---|---|---|
+| El mismo cobro llega otra vez | La referencia ya existe: se ignora. Si el evento seguía PENDIENTE porque falló su conciliación, se reanuda su evaluación. | Nada nuevo. |
+| Varias facturas candidatas, o el cobro no trae referencia | No se concilia. Una sola transacción crea la discrepancia, pasa el evento a CON_DISCREPANCIA y crea la alerta con enlace al movimiento (D6). | `DISCREPANCIA_COBRO`, la alerta y el cambio de estado del evento. La factura conserva su estado. |
+| El importe no coincide con la factura | No se marca como pagada. Se abre una incidencia y se registra el importe abonado. | `INCIDENCIA_FACTURACION`, `DISCREPANCIA_COBRO` (PAGO_INFERIOR o PAGO_SUPERIOR) y el evento CON_DISCREPANCIA. |
+| Quién recibe la alerta | Un único responsable la recibe en su bandeja. Con varias carteras o sin responsable único, va a la bandeja de administración (D2). | `NOTIFICACION_INTERNA` con el tipo de destinatario. |
+| Falla algo a mitad de la transacción | Se deshace entera. El cobro sigue PENDIENTE y se reintenta. | Solo el evento PENDIENTE. Ninguna conciliación a medias. |
+
+**Cómo se evita contar dos veces el mismo cobro.** Por la restricción UNIQUE de `EVENTO_COBRO.referencia_transaccion`. La unicidad la impone la base de datos, no el código, así que también funciona si el mismo evento llega dos veces a la vez: solo uno consigue insertarse. Un evento ya CONCILIADO o CON_DISCREPANCIA no se vuelve a evaluar.
+
+**Qué es síncrono y qué no.** Dentro de la transacción todo es síncrono. Fuera quedan el alta previa del evento, que se confirma antes, y los recordatorios de M7, que se evalúan en cada ejecución del planificador.
+
+**Límites del ciclo completo.** `ciclo_completo.puml` dibuja el recorrido de punta a punta como una sola secuencia para que se vea el negocio entero, pero no es una sola transacción. Son tramos independientes: la emisión (CU-22), los envíos por destinatario (CU-23 y CU-24, procesos con reintento) y el cobro (CU-35). Cada tramo termina con sus datos guardados y el siguiente puede ocurrir horas o días después. Por eso los fallos y las transacciones se detallan en cada escenario y no en el ciclo completo.
+
+> **Decisión del equipo tras el feedback de la Entrega 2.** Las fronteras transaccionales, el reintento de un evento PENDIENTE y los estados admitidos de la factura candidata (EMITIDA o VENCIDA) son una precisión de diseño que el equipo adopta ahora. `CU-35.puml` lleva una nota por cada transacción. Las acciones automáticas de este escenario se auditan con la cuenta técnica `SISTEMA` (véase el [modelo de datos](../ENTIDAD-RELACION/modelo_datos.md)).
+
 ## Trazabilidad
 | Diagrama | Caso de uso | Participantes / responsabilidades |
 |---|---|---|
