@@ -1,0 +1,70 @@
+@startuml navegacion
+!pragma layout smetana
+title Turbine: modelo de navegación de la interfaz web (Entrega 3)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam state {
+  BackgroundColor white
+  BorderColor #24303a
+}
+hide empty description
+
+state "UI-01 Inicio de sesión\ny recuperación de contraseña" as UI01
+state "UI-02 Trabajo diario\n(alertas y notificaciones)" as UI02
+state "UI-03 Cartera de clientes" as UI03
+state "UI-04 Ficha del cliente" as UI04
+state "UI-05 Alta de cliente" as UI05
+state "UI-06 Suscripción del cliente" as UI06
+state "UI-07 Baja y anonimización" as UI07
+state "UI-08 Nueva factura" as UI08
+state "UI-09 Bandeja de aprobaciones" as UI09
+state "UI-10 Detalle de factura y entrega" as UI10
+state "UI-11 Cobros y conciliación" as UI11
+state "UI-12 Incidencias" as UI12
+
+[*] --> UI01
+UI01 --> UI01 : Iniciar sesión [correo fuera del dominio,\ncredenciales erróneas o cuenta inactiva] / error;\nRecuperar contraseña / mensaje neutro;\n[enlace caducado] / pedir otro
+UI01 --> UI02 : Iniciar sesión [credenciales válidas]
+UI02 --> UI01 : Cerrar sesión o\nsesión caducada por inactividad
+
+UI02 --> UI10 : Revisar entrega\n[fallo de entrega]
+UI02 --> UI11 : Conciliar / Abrir movimiento\n[cobro retenido]
+UI02 --> UI09 : Ver solicitud\n[aprobación pendiente]
+UI02 --> UI12 : Abrir incidencia
+UI02 --> UI03 : Menú Clientes o buscador
+
+UI03 --> UI04 : Abrir cliente [en la cartera]
+UI03 --> UI03 : Abrir cliente [no asignado] /\nacceso denegado y registrado
+UI03 --> UI05 : Nuevo cliente
+UI05 --> UI05 : Guardar [datos no válidos] / campo y motivo;\n[posible duplicado] / aviso sin bloquear
+UI05 --> UI04 : Guardar [datos válidos]
+UI05 --> UI03 : Cancelar
+
+UI04 --> UI04 : Guardar ficha [conflicto] / diferencias;\nDesactivar contacto [único de\nfacturación] / aviso
+UI04 --> UI06 : Pestaña Suscripción
+UI06 --> UI04 : Guardar o Cancelar
+UI04 --> UI07 : Registrar baja /\nAnonimizar [Administrador]
+UI07 --> UI07 : Anonimizar [sin solicitud o sin confirmar] /\nbotón desactivado
+UI07 --> UI04 : Confirmar o Cancelar
+
+UI04 --> UI08 : Nueva factura puntual
+UI08 --> UI08 : Emitir [faltan datos fiscales,\nperiodo cerrado o fallo del PDF] / error;\nVolver al borrador
+UI08 --> UI04 : Ir a datos fiscales /\nGuardar borrador / Cancelar
+UI08 --> UI09 : Solicitar aprobación\n[requiere aprobación]
+UI09 --> UI08 : Abrir factura [aprobada:\nLista para emitir]
+UI08 --> UI10 : Emitir factura [confirmada]
+
+UI04 --> UI10 : Abrir factura
+UI10 --> UI04 : Corregir contacto
+UI10 --> UI10 : Reenviar solo al destinatario fallido /\nnuevo intento
+
+UI11 --> UI11 : Conciliar [factura ya saldada] / aviso;\nRevertir [con motivo]
+
+note bottom of UI02
+  El menú lateral (Trabajo diario, Clientes, Cobros,
+  Aprobaciones, Incidencias) y «Cerrar sesión» están
+  en todas las pantallas; por claridad solo se dibujan
+  desde UI-02. «Volver» regresa a la pantalla anterior.
+end note
+@enduml
