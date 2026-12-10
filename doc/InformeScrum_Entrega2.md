@@ -180,6 +180,28 @@ Durante este sprint, los miembros que no pudieron colaborar tanto en el sprint a
  
 ![Tablero Sprint 3 Retrospective](Tableros_Entrega2/SprintRetrospectiveE2S3.png)
  
+## Correspondencia entre las tarjetas del tablero y los entregables finales
+
+Cada tarjeta que aparece en el tablero tiene su entregable final en el repositorio. Las rutas son exactas.
+
+| Tarjeta del tablero | Sprint | Entregable final |
+|---|---|---|
+| Diagrama de dominio | 1 | `doc/diagrama-de-clase/diagrama-de-dominio.puml` y los siete módulos `doc/diagrama-de-clase/modulo1.puml` a `modulo7.puml` |
+| Diagrama de clases refinado | 2 | `doc/diagrama-de-clase-UML/` (unificado y vistas por módulo, más `diagrama_clases.md`) |
+| Diagrama de arquitectura/componentes | 3 | `doc/DIAGRAMAS-ER-SEC-ARQ-entrega2/ARQUITECTURA/` |
+| Diagrama de secuencia | 3 | `doc/DIAGRAMAS-ER-SEC-ARQ-entrega2/SECUENCIA/` |
+| Diagrama entidad/relación | 3 | `doc/DIAGRAMAS-ER-SEC-ARQ-entrega2/ENTIDAD-RELACION/` |
+| Revisión y corrección Entrega 1 | 1 y 3 | `doc/entrega1-actualizada/` y `doc/entrega2/cambios_entrega1.md` |
+| Informe Scrum Entrega 2 | 1 a 3 | Este documento: `doc/InformeScrum_Entrega2.md` |
+| Informe.md | 1 a 3 | Parece duplicar la tarjeta anterior (tiene la misma persona asignada). Conviene fusionarla con «Informe Scrum Entrega 2» o renombrarla, para que cada tarjeta se corresponda con un solo entregable. |
+
+## Estado del tablero y capturas
+
+Las capturas de `doc/Tableros_Entrega2/` muestran el estado del tablero al planificar y al cerrar cada sprint. Cada una va bajo un título que dice el sprint y el momento. Sobre ellas quedan estos puntos por revisar:
+- La captura del cierre del Sprint 3 no lleva dentro el nombre del sprint ni la fecha, y hay que revisar el resto igual. Al exportar el informe a PDF conviene mantener el título encima de cada imagen y añadir en el pie la fecha de la captura.
+- En el cierre del Sprint 3 el tablero está vacío salvo la columna HECHO, con 8 tarjetas. Eso confirma que no queda trabajo del backlog de esta entrega, pero la captura no indica el hito (la Entrega 2). Hay que decirlo en el pie.
+- Las capturas son anchas (unos 1.780 píxeles). En una página A4 de PDF el texto de las tarjetas puede quedar pequeño, así que hay que comprobarlo con el PDF exportado.
+
 ## 4. Problemas y riesgos 
  
 | Sprint | Problema o riesgo | Estado |
