@@ -10,8 +10,9 @@ class SolicitudAprobacion {
   - estado: EstadoSolicitud
   - comentariosResolucion: String
   - fechaResolucion: DateTime
+  - operacion: OperacionAprobable
 
-  + solicitarAprobacion(): void
+  + solicitarAprobacion(op: OperacionAprobable): void
   + aprobarSolicitud(): void
   + rechazarSolicitud(): void
   + comprobarAutoaprobacion(): boolean
@@ -157,5 +158,48 @@ note bottom of SolicitudAprobacion
   Cada solicitud identifica una sola operacion.
   Sin autoaprobacion por encima del umbral (RB-07).
 end note
+
+' PD-04 Command (Entrega 3): la solicitud guarda la operación y la reanuda
+interface OperacionAprobable {
+  + ejecutar(): void
+  + devolver(motivo: String): void
+  + descripcion(): String
+  + valoresPrevioYPosterior(): String
+}
+class EmisionFactura {
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+class RectificacionFactura {
+  - anular: boolean
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+class CambioTarifa {
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+class DeclaracionIncobrable {
+  + ejecutar(): void
+  + devolver(motivo: String): void
+}
+
+' Receptores de otros módulos (solo referencia)
+class Factura <<Módulo 4>>
+class FacturaRectificativa <<Módulo 4>>
+class PropuestaAjuste <<Módulo 3>>
+class ExpedienteIncobrable <<Módulo 5>>
+
+' Relaciones del patrón Command (Entrega 3)
+SolicitudAprobacion o--> "1" OperacionAprobable : operacion
+OperacionAprobable <|.. EmisionFactura
+OperacionAprobable <|.. RectificacionFactura
+OperacionAprobable <|.. CambioTarifa
+OperacionAprobable <|.. DeclaracionIncobrable
+EmisionFactura --> Factura : reanuda
+RectificacionFactura --> Factura : rectifica o anula
+RectificacionFactura --> FacturaRectificativa : emite
+CambioTarifa --> PropuestaAjuste : aplica
+DeclaracionIncobrable --> ExpedienteIncobrable : resuelve
 
 @enduml

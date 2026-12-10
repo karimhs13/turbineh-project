@@ -1,0 +1,118 @@
+@startuml PD-01_clases
+!pragma layout smetana
+title PD-01 State: ciclo de vida de Factura (M4)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+
+class Factura <<Contexto>> {
+  - numeroFactura: String
+  - fechaVencimiento: Date
+  - estado: EstadoFactura
+  - estadoEntrega: EstadoEntrega
+  - estadoActual: EstadoCicloFactura
+  + editarLineas(): void
+  + requiereAprobacion(): boolean
+  + solicitarEmision(): void
+  + aprobar(): void
+  + rechazar(motivo: String): void
+  + emitirFactura(): void
+  + marcarPagada(conciliacion: ConciliacionPago): void
+  + recalcularEstadoEntrega(): void
+  + marcarVencida(): void
+  + rectificar(): void
+  + anular(): void
+  + declararIncobrable(): void
+  + generarPDF(): void
+  ~ cambiarEstado(nuevo: EstadoCicloFactura): void
+}
+
+abstract class EstadoCicloFactura <<Estado>> {
+  + {abstract} codigo(): EstadoFactura
+  + editarLineas(f: Factura): void
+  + solicitarEmision(f: Factura): void
+  + aprobar(f: Factura): void
+  + rechazar(f: Factura, motivo: String): void
+  + emitir(f: Factura): void
+  + marcarPagada(f: Factura, conciliacion: ConciliacionPago): void
+  + marcarVencida(f: Factura): void
+  + rectificar(f: Factura): void
+  + anular(f: Factura): void
+  + declararIncobrable(f: Factura): void
+}
+
+class Borrador {
+  + editarLineas(f)
+  + solicitarEmision(f)
+}
+class PendienteAprobacion {
+  + aprobar(f)
+  + rechazar(f, motivo)
+}
+class ListaParaEmitir {
+  + emitir(f)
+}
+class Emitida {
+  + marcarPagada(f, conciliacion)
+  + marcarVencida(f)
+  + rectificar(f)
+  + anular(f)
+  + declararIncobrable(f)
+}
+class Vencida {
+  + marcarPagada(f, conciliacion)
+  + rectificar(f)
+  + anular(f)
+  + declararIncobrable(f)
+}
+class Pagada
+class Anulada
+class Rectificada
+class Incobrable
+
+enum EstadoFactura {
+  BORRADOR
+  PENDIENTE_APROBACION
+  LISTA_PARA_EMITIR
+  EMITIDA
+  VENCIDA
+  PAGADA
+  ANULADA
+  RECTIFICADA
+  INCOBRABLE
+}
+
+class SerieNumeracion {
+  + obtenerSiguienteNumero(): String
+}
+class PeriodoContable {
+  + comprobarPeriodoAbierto(): boolean
+}
+
+Factura o--> "1" EstadoCicloFactura : estadoActual
+EstadoCicloFactura <|-- Borrador
+EstadoCicloFactura <|-- PendienteAprobacion
+EstadoCicloFactura <|-- ListaParaEmitir
+EstadoCicloFactura <|-- Emitida
+EstadoCicloFactura <|-- Vencida
+EstadoCicloFactura <|-- Pagada
+EstadoCicloFactura <|-- Anulada
+EstadoCicloFactura <|-- Rectificada
+EstadoCicloFactura <|-- Incobrable
+EstadoCicloFactura ..> EstadoFactura : codigo()
+ListaParaEmitir ..> SerieNumeracion : número al emitir (RB-14)
+ListaParaEmitir ..> PeriodoContable : periodo abierto (RB-08)
+
+note right of EstadoCicloFactura
+  Por defecto, cada operación rechaza la
+  transición con un mensaje de negocio.
+  Cada estado solo redefine las que admite.
+  Pagada, Anulada, Rectificada e Incobrable
+  son finales: no redefinen ninguna.
+end note
+note bottom of EstadoFactura
+  Se conserva como código persistido:
+  la columna FACTURA.estado del E-R no cambia.
+end note
+@enduml

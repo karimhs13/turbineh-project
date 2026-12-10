@@ -7,7 +7,11 @@ skinparam databaseBackgroundColor white
 skinparam sequenceDividerBackgroundColor white
 skinparam shadowing false
 skinparam defaultFontSize 13
-skinparam ParticipantPadding 20
+<style>
+participant {
+  Padding 20
+}
+</style>
 skinparam maxMessageSize 220
 hide footbox
 autonumber
@@ -29,21 +33,25 @@ alt Cobro duplicado
 else Cobro nuevo
   BD --> M5 : No
   M5 -> BD : Registra el cobro
+  note right of M5 : Transacción 1: el alta del evento (referencia única)\nse confirma sola. La comprobación anterior y este alta\nson una sola operación: la restricción UNIQUE decide.
   M5 -> M4 : Busca las facturas que podrían coincidir
   M4 --> M5 : Facturas candidatas
   alt Cobro inequívoco, completo y verificado\n(una sola factura coincide en referencia,\nimporte completo, divisa y fecha)
     M5 -> BD : Concilia el cobro con la factura
     M5 -> M4 : Marca la factura como pagada
+    note over M5, M4 : Transacción 2 (todo o nada): conciliación, evento CONCILIADO,\nfactura PAGADA y auditoría (usuario SISTEMA)
     M5 -> M7 : Detiene los avisos de esa factura
+    note right of M7 : Fuera de la transacción: el planificador comprueba\nel estado de la factura en cada ejecución
   else Varias facturas candidatas\no sin referencia clara
     M5 -> BD : Deja el movimiento PENDIENTE de conciliación manual\n(CU-36); las facturas conservan su estado
     M5 -> M6 : Pide una alerta interna con enlace\nal movimiento pendiente (CU-39)
+    note over M5, M6 : Transacción 2 (todo o nada): discrepancia, evento CON_DISCREPANCIA\ny alerta. No puede quedar un cobro retenido sin alerta.
     M6 -> M2 : Consulta el responsable de cada\ncliente candidato
     M2 --> M6 : Responsable(s)
     alt Los candidatos tienen un único responsable
       M6 -> BD : Crea la alerta en la bandeja de ese responsable
     else Varias carteras o ningún candidato
-      M6 -> BD : Crea la alerta en la bandeja de administración\n(D2 resuelta: acceso autorizado y revisión manual auditada)
+      M6 -> BD : Crea la alerta en la bandeja de administración\n(D2, validada por el cliente:\nacceso autorizado y revisión manual auditada)
     end
   else El importe no coincide
     M5 -> BD : Registra el importe abonado y abre una incidencia por la diferencia\n(la factura NO se marca como pagada)

@@ -1,7 +1,7 @@
 # Modelo físico de datos
 
 ## Alcance
-Modelo físico entidad–relación (notación IE / patas de gallo) de **InvoiceH (TurbineH)**: **50 tablas y 70 relaciones** repartidas en los 7 módulos de negocio. Cubre los 54 casos de uso de la Entrega 1 y está derivado del diagrama de clases del grupo (véase `diagrama_clases.md`). Los **tipos de dato son genéricos** (INTEGER, VARCHAR, NUMERIC, DATE, TIMESTAMPTZ, BOOLEAN, TEXT); no se ha elegido gestor de base de datos concreto.
+Modelo físico entidad–relación (notación IE / patas de gallo) de **InvoiceH (TurbineH)**: **50 tablas y 70 relaciones** repartidas en los 7 módulos de negocio. Cubre los 54 casos de uso de la Entrega 1 y está derivado del diagrama de clases del grupo (véase `diagrama_clases.md`). El gestor de base de datos elegido por el grupo es **Oracle**, y los tipos de dato son los suyos: `NUMBER(10)` para claves y enteros, `NUMBER(5)` para años y contadores pequeños, `NUMBER(p,s)` para importes y porcentajes, `VARCHAR2(n)` y `CHAR(n)` para texto, `CLOB` para textos largos, y `DATE` y `TIMESTAMP WITH TIME ZONE` para fechas. Los indicadores sí/no son `NUMBER(1)` con los valores 0 y 1, para que el esquema sirva también en versiones de Oracle anteriores a la 23ai, que no admiten `BOOLEAN` en columnas.
 
 Se entrega en dos niveles de detalle, porque el modelo completo es demasiado grande para leerse en una página:
 
@@ -35,6 +35,7 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 
 **`USUARIO`**
 - estado_cuenta IN ('ACTIVA','SUSPENDIDA','BLOQUEADA','DESACTIVADA')
+- existe una cuenta técnica `SISTEMA`, en estado BLOQUEADA y sin roles ni sesiones, que firma en la auditoría las acciones de los procesos automáticos
 
 **`ROL`**
 - nivel_autoridad: 1 = Lector, 2 = Administrador, 3 = Superadministrador
@@ -45,6 +46,7 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 
 **`REGISTRO_AUDITORIA`**
 - solo inserción: sin UPDATE ni DELETE (RB-28)
+- las acciones automáticas (conciliación automática, lotes del planificador) se registran con el usuario técnico `SISTEMA`
 - en una anonimización, valor_anterior queda NULL (no se guarda el dato personal), valor_nuevo lista los campos tratados y motivo referencia la solicitud (CU-54)
 
 
@@ -131,8 +133,8 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 ### Módulo 5 · Pagos, Conciliación e Incidencias
 
 **`EVENTO_COBRO`**
-- estado IN ('PENDIENTE','PROCESADO','CONCILIADO','CON_DISCREPANCIA')
-- referencia_transaccion única: un evento no se procesa dos veces
+- estado IN ('PENDIENTE','PROCESADO','CONCILIADO','CON_DISCREPANCIA'): PENDIENTE recibido sin evaluar o con evaluación a reintentar; PROCESADO evaluado sin imputación activa ni discrepancia abierta; CONCILIADO imputado a una factura; CON_DISCREPANCIA retenido para revisión manual
+- referencia_transaccion única: un evento no se procesa dos veces; si llega otra vez mientras sigue PENDIENTE se reanuda su evaluación, y si ya estaba CONCILIADO o CON_DISCREPANCIA se ignora
 
 **`INCIDENCIA_FACTURACION`**
 - estado IN ('ABIERTA','EN_REVISION','RESUELTA','CERRADA')
@@ -254,6 +256,68 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 - REGISTRO_ENVIO.id_tarea admite NULL: los envíos individuales (p. ej. CU-23) no pertenecen a una tarea batch.
 - CALENDARIO_LABORAL → REGISTRO_ENVIO es una dependencia de cálculo (línea discontinua en el diagrama de clases): no genera FK.
 
+## Ejemplo de integridad entre módulos: registrar un cobro (CU-35)
+
+Este ejemplo sigue un cobro de principio a fin y responde a tres preguntas: qué registro externo debe ser único, cómo se enlaza el cobro con la factura y qué pasa si la operación falla a mitad. Cruza cuatro módulos: M5 (cobro y conciliación), M4 (factura), M6 (alerta) y M1 (auditoría). La secuencia está en `CU-35.puml` y su descripción paso a paso en [diagramas_secuencia.md](../SECUENCIA/diagramas_secuencia.md).
+
+**Qué registro externo debe ser único.** `EVENTO_COBRO.referencia_transaccion` (restricción UNIQUE). Es la referencia que trae el movimiento del banco o la pasarela. Si el mismo movimiento llega dos veces, el segundo `INSERT` viola la restricción y no se procesa otra vez, aunque las dos entregas lleguen a la vez.
+
+**Cómo se enlaza con la factura.** `EVENTO_COBRO` no tiene clave foránea a `FACTURA`, y es deliberado: un cobro puede llegar sin que se sepa todavía a qué factura corresponde. El vínculo se crea solo al conciliar, en `CONCILIACION_PAGO`, con dos FK obligatorias (`id_evento` e `id_factura`) y el importe imputado. Un movimiento dudoso se queda sin fila de conciliación hasta que alguien lo resuelve a mano. `FACTURA` no tiene una columna de saldo: lo cobrado de una factura se deduce de sus conciliaciones en estado ACTIVA.
+
+**Qué cambia en cada ruta.** Cada ruta se ejecuta en una sola transacción de base de datos (la capa de acceso a datos de la arquitectura ofrece repositorios y transacciones).
+
+| Ruta | Tablas que cambian | Módulo que escribe |
+|---|---|---|
+| A · Cobro inequívoco | `CONCILIACION_PAGO` (nueva fila AUTOMATICA, ACTIVA, con el importe imputado) | M5 |
+| | `EVENTO_COBRO.estado` pasa a CONCILIADO | M5 |
+| | `FACTURA.estado` pasa a PAGADA | M4, a petición de M5 |
+| | `REGISTRO_AUDITORIA` (nueva fila con la conciliación) | M1 |
+| B · Varias candidatas o sin referencia | `DISCREPANCIA_COBRO` (tipo REFERENCIA_AMBIGUA, ligada al evento) | M5 |
+| | `EVENTO_COBRO.estado` pasa a CON_DISCREPANCIA | M5 |
+| | `NOTIFICACION_INTERNA` con `id_evento` (a un usuario o a la bandeja de administración, D2 y D6) | M6 |
+| | `FACTURA` no cambia | |
+| C · Importe distinto | `INCIDENCIA_FACTURACION` (con `id_cliente` e `id_factura`) | M5 |
+| | `DISCREPANCIA_COBRO` (PAGO_INFERIOR o PAGO_SUPERIOR, ligada a la incidencia) | M5 |
+| | `EVENTO_COBRO.estado` pasa a CON_DISCREPANCIA | M5 |
+| | `FACTURA` no pasa a PAGADA | |
+
+**Qué pasa si falla a mitad.**
+- Todo o nada: si falla cualquier paso de una ruta, se deshace la transacción entera. No puede quedar una conciliación sin factura pagada, una factura pagada sin conciliación ni un cobro retenido sin su alerta, porque retener y avisar van en la misma transacción.
+- El alta del evento (`INSERT` en `EVENTO_COBRO`, con estado PENDIENTE) se confirma antes, en su propia transacción. Si la conciliación falla, el cobro no se pierde: queda PENDIENTE y se reintenta su evaluación.
+- Si el mismo evento vuelve a llegar mientras sigue PENDIENTE, se reanuda su evaluación en lugar de crear otro. Si ya estaba CONCILIADO o CON_DISCREPANCIA, se ignora.
+
+**Contratos entre módulos que usa el ejemplo.**
+
+| Relación entre módulos | Qué garantiza |
+|---|---|
+| `CONCILIACION_PAGO.id_factura` (M5) hacia `FACTURA` (M4) | No existe una conciliación sin factura. M5 no escribe en tablas de M4: pide a M4 que marque la factura como pagada, y M4 solo lo acepta si está EMITIDA o VENCIDA. |
+| `INCIDENCIA_FACTURACION.id_cliente` (M5) hacia `CLIENTE` (M2) | Toda incidencia pertenece a un cliente. Si lleva factura, esa factura es de ese cliente (CU-40). |
+| `NOTIFICACION_INTERNA.id_evento` e `id_incidencia` (M6) hacia M5 | La alerta enlaza con el movimiento o la incidencia que la originó (D6). |
+| `REGISTRO_AUDITORIA.id_usuario` (M1) hacia `USUARIO` | Cada acción sensible queda registrada y el registro es de solo inserción (RB-28). |
+
+Las dependencias van siempre en el mismo sentido (M6 hacia M5, M5 hacia M4 y M2), sin ciclos entre módulos.
+
+> **Decisión del equipo tras el feedback de la Entrega 2.** Las fronteras transaccionales, el reintento de un evento PENDIENTE y los estados admitidos de la factura (EMITIDA o VENCIDA) son una precisión de diseño que el equipo adopta ahora. El modelo anterior ya fijaba la unicidad de la referencia y las claves foráneas, pero no describía qué se confirma junto ni qué se reintenta. Son decisiones técnicas internas: no cambian ningún requisito del cliente.
+
+**Dos puntos que el ejemplo dejó abiertos y quedan decididos.**
+- **Quién firma la auditoría de una acción automática.** Una conciliación automática no la hace una persona, pero `REGISTRO_AUDITORIA.id_usuario` es obligatorio. Se crea una cuenta técnica `SISTEMA` en `USUARIO`, bloqueada (`estado_cuenta` BLOQUEADA, sin contraseña utilizable, sin roles ni sesiones), que no puede iniciar sesión. Firma las acciones de los procesos automáticos: la conciliación automática, los lotes del planificador y las limpiezas. El esquema no cambia y la auditoría sigue siendo de solo inserción.
+- **Qué significan los estados del cobro.** PENDIENTE: recibido y aún sin evaluar, o con una evaluación que falló y debe reintentarse. PROCESADO: evaluado, sin imputación activa y sin discrepancia abierta (por ejemplo, tras revertir una conciliación o cerrar una discrepancia sin imputar el pago). CONCILIADO: imputado a una factura. CON_DISCREPANCIA: retenido para revisión manual.
+
+## Verificación de coherencia entre el modelo completo y los parciales
+
+Se ha comparado con un script (`doc/src/verificar_fk_er.py`) el modelo completo (`modelo_datos.puml`), la vista general y los siete modelos por módulo:
+
+| Comprobación | Resultado |
+|---|---|
+| Tablas del modelo completo | 50 |
+| Relaciones del modelo completo | 70, con 70 columnas FK |
+| Relaciones de la vista general frente al completo | Las 70 coinciden (misma pareja de tablas y misma cardinalidad) |
+| Tablas de los siete parciales (M1 a M7) | 8 + 10 + 5 + 7 + 5 + 6 + 9 = 50, sin repetidas ni ausentes |
+| Atributos, tipos, obligatoriedad y FK de cada tabla parcial frente al completo | 0 discrepancias |
+| Relaciones del completo que no aparecen en ningún parcial | Ninguna |
+
+Esta comprobación cubre las relaciones del modelo E-R. No cubre las 14 relaciones del diagrama de dominio que todavía no tienen equivalente explícito (véase el final de este documento).
+
 ## Trazabilidad
 | Casos de uso | Tablas / columnas | Observación |
 |---|---|---|
@@ -283,7 +347,7 @@ Se entrega en dos niveles de detalle, porque el modelo completo es demasiado gra
 | CU-54 | `SOLICITUD_ANONIMIZACION`, `PERSONA_CONTACTO.fecha_anonimizacion`, `REGISTRO_AUDITORIA` | Anonimización de contactos, aparte de la baja (D3, D4, D5). |
 
 ## Decisiones del modelo y puntos abiertos
-El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones cerradas y los puntos que siguen abiertos. Las principales para este modelo son las siguientes.
+El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones cerradas y los puntos que siguen abiertos. El cliente ha validado las decisiones D1 a D6; las principales para este modelo son las siguientes.
 
 - **D1 / Q-10 resuelta.** El estado global se calcula con todos los destinatarios del registro de envío según el criterio cerrado en la fila Q-10 del registro de cambios.
 - **D2 / Q-09 resuelta.** Una alerta va al responsable único de una cartera; si afecta a varias carteras o no hay responsable único, va a la bandeja de administración con acceso autorizado. El cobro requiere revisión manual y se auditan el acceso y la asignación.

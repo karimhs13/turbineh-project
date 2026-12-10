@@ -118,4 +118,31 @@ EventoCobro "1" -- "0..*" ConciliacionPago : se imputa mediante
 EventoCobro "1" -- "0..1" DiscrepanciaCobro : genera descuadre en
 DiscrepanciaCobro "0..1" ..> "0..1" IncidenciaFacturacion : abre seguimiento en
 
+package "Integración - Conector de cobros (capa de aplicación)" {
+  ' PD-02a Adapter (Entrega 3): conector de cobros a esquema unificado (A-14)
+  class ConectorCobros {
+    - fuentes: List<FuenteCobros>
+    + recogerMovimientos(): void
+  }
+  interface FuenteCobros {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+  class AdaptadorBancoSimulado {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+  class AdaptadorPasarelaSimulada {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+
+}
+
+' Relaciones del patrón Adapter (Entrega 3)
+ConectorCobros o--> "1..*" FuenteCobros : recorre
+FuenteCobros <|.. AdaptadorBancoSimulado
+FuenteCobros <|.. AdaptadorPasarelaSimulada
+FuenteCobros ..> EventoCobro : entrega en esquema unificado
+
 @enduml

@@ -13,6 +13,8 @@ package "Módulo 1 - Seguridad, Roles y Auditoría" {
     + iniciarSesion(): boolean
     + cerrarSesion(): void
     + desactivarCuenta(): void
+    + solicitarRecuperacionContrasena(): void
+    + restablecerContrasena(nuevaContrasena: String): void
   }
 
   abstract class Rol {
@@ -299,6 +301,7 @@ package "Módulo 4 - Facturación y Documentos Contables" {
     - fechaVencimiento: Date
     - periodoFacturado: Date
     - estado: EstadoFactura
+    - estadoActual: EstadoCicloFactura
     - estadoEntrega: EstadoEntrega
     - tipo: TipoFactura
     - datosFiscalesEmision: String
@@ -310,6 +313,18 @@ package "Módulo 4 - Facturación y Documentos Contables" {
     + emitirFactura(): void
     + calcularTotal(): decimal
     + generarPDF(): void
+    + marcarPagada(conciliacion: ConciliacionPago): void
+    + recalcularEstadoEntrega(): void
+    + editarLineas(): void
+    + requiereAprobacion(): boolean
+    + solicitarEmision(): void
+    + aprobar(): void
+    + rechazar(motivo: String): void
+    + marcarVencida(): void
+    + rectificar(): void
+    + anular(): void
+    + declararIncobrable(): void
+    ~ cambiarEstado(nuevo: EstadoCicloFactura): void
   }
 
   class LineaFactura {
@@ -383,6 +398,38 @@ package "Módulo 4 - Facturación y Documentos Contables" {
   }
 
   ' Atributo de estados de la factura
+
+  ' PD-01 State (Entrega 3): el ciclo de vida de Factura delega en su estado
+  abstract class EstadoCicloFactura {
+    + {abstract} codigo(): EstadoFactura
+    + editarLineas(f: Factura): void
+    + solicitarEmision(f: Factura): void
+    + aprobar(f: Factura): void
+    + rechazar(f: Factura, motivo: String): void
+    + emitir(f: Factura): void
+    + marcarPagada(f: Factura, conciliacion: ConciliacionPago): void
+    + marcarVencida(f: Factura): void
+    + rectificar(f: Factura): void
+    + anular(f: Factura): void
+    + declararIncobrable(f: Factura): void
+  }
+  class Borrador
+  class PendienteAprobacion
+  class ListaParaEmitir
+  class Emitida
+  class Vencida
+  class Pagada
+  class Anulada
+  class Rectificada
+  class Incobrable
+
+  note right of EstadoCicloFactura
+    PD-01 State (Entrega 3). Por defecto cada operación
+    rechaza la transición; cada estado redefine solo las
+    que admite (ver PatronesDiseno.md). EstadoFactura
+    se conserva como código persistido: el E-R no cambia.
+  end note
+
   enum EstadoFactura {
     BORRADOR
     PENDIENTE_APROBACION
@@ -557,7 +604,53 @@ package "Módulo 5 - Pagos, Conciliación e Incidencias" {
   DiscrepanciaCobro "0..1" ..> "0..1" IncidenciaFacturacion : abre seguimiento en
 }
 
+package "Integración - Conector de cobros (capa de aplicación)" {
+  ' PD-02a Adapter (Entrega 3): conector de cobros a esquema unificado (A-14)
+  class ConectorCobros {
+    - fuentes: List<FuenteCobros>
+    + recogerMovimientos(): void
+  }
+  interface FuenteCobros {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+  class AdaptadorBancoSimulado {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+  class AdaptadorPasarelaSimulada {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+
+}
+
 package "Módulo 6 - Operativa Diaria, Aprobaciones y Reporting" {
+  ' PD-04 Command (Entrega 3): la solicitud guarda la operación y la reanuda
+  interface OperacionAprobable {
+    + ejecutar(): void
+    + devolver(motivo: String): void
+    + descripcion(): String
+    + valoresPrevioYPosterior(): String
+  }
+  class EmisionFactura {
+    + ejecutar(): void
+    + devolver(motivo: String): void
+  }
+  class RectificacionFactura {
+    - anular: boolean
+    + ejecutar(): void
+    + devolver(motivo: String): void
+  }
+  class CambioTarifa {
+    + ejecutar(): void
+    + devolver(motivo: String): void
+  }
+  class DeclaracionIncobrable {
+    + ejecutar(): void
+    + devolver(motivo: String): void
+  }
+
   class SolicitudAprobacion {
     - id: int
     - fechaSolicitud: DateTime
@@ -566,8 +659,9 @@ package "Módulo 6 - Operativa Diaria, Aprobaciones y Reporting" {
     - estado: EstadoSolicitud
     - comentariosResolucion: String
     - fechaResolucion: DateTime
+    - operacion: OperacionAprobable
 
-    + solicitarAprobacion(): void
+    + solicitarAprobacion(op: OperacionAprobable): void
     + aprobarSolicitud(): void
     + rechazarSolicitud(): void
     + comprobarAutoaprobacion(): boolean
@@ -741,7 +835,7 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
     + comprobarPeriodoAbierto(): boolean
   }
 
-  class TareaBatch {
+  abstract class TareaBatch {
     - id: int
     - nombre: String
     - tipoProceso: String
@@ -753,7 +847,12 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
 
     + ejecutarTarea(): void
     + reintentarTarea(): void
-    + comprobarEjecucionPrevia(): boolean
+    # comprobarEjecucionPrevia(): boolean
+    # {abstract} seleccionarElementos(): List
+    # {abstract} yaProcesado(elemento): boolean
+    # {abstract} procesarElemento(elemento): void
+    # registrarExcepcion(elemento, motivo: String): void
+    # registrarResultado(): void
   }
 
   class PlantillaNotificacion {
@@ -888,6 +987,42 @@ package "Módulo 7 - Automatización, Comunicaciones y Configuración Global" {
   TareaBatch "0..1" -- "0..*" RegistroEnvio : desencadena ejecuciones masivas de
   PeriodoContable "1" -- "0..*" PaqueteExportacionGestoria : agrupa datos contables de
   CalendarioLaboral "1" ..> "0..*" RegistroEnvio : ajusta fecha de envio segun
+
+  ' PD-05 Template Method (Entrega 3): procesos automáticos
+  class FacturacionMensual
+  class EnvioRecordatorios
+  class CopiaSeguridadProgramada
+  class LimpiezaTemporales
+
+  note right of TareaBatch
+    PD-05 Template Method (Entrega 3): ejecutarTarea() es el
+    método plantilla. Comprueba la ejecución previa, omite lo ya
+    procesado, aísla los fallos y registra el resultado (FR-78).
+    Cada subclase redefine los tres pasos abstractos.
+  end note
+
+  TareaBatch <|-- FacturacionMensual
+  TareaBatch <|-- EnvioRecordatorios
+  TareaBatch <|-- CopiaSeguridadProgramada
+  TareaBatch <|-- LimpiezaTemporales
+
+}
+
+package "Integración - Adaptador de mensajería (infraestructura)" {
+  ' PD-02b Adapter (Entrega 3): adaptador de mensajería (A-12)
+  interface CanalMensajeria {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+  class AdaptadorCorreo {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+  class AdaptadorWhatsAppSimulado {
+    + canal(): CanalEnvio
+    + enviar(destino: String, asunto: String, contenido: String, adjunto: String): EstadoEnvio
+  }
+
 }
 
 ' Relaciones entre los distintos modulos 
@@ -918,5 +1053,35 @@ PropuestaAjuste "0..1" -- "0..*" SolicitudAprobacion : es objeto de
 ExpedienteIncobrable "0..1" -- "0..*" SolicitudAprobacion : es objeto de
 EventoCobro "0..1" -- "0..*" NotificacionInterna : origina
 IncidenciaFacturacion "0..1" -- "0..*" NotificacionInterna : origina
+
+' Relaciones de los patrones de diseño (Entrega 3)
+Factura o--> "1" EstadoCicloFactura : estadoActual
+EstadoCicloFactura <|-- Borrador
+EstadoCicloFactura <|-- PendienteAprobacion
+EstadoCicloFactura <|-- ListaParaEmitir
+EstadoCicloFactura <|-- Emitida
+EstadoCicloFactura <|-- Vencida
+EstadoCicloFactura <|-- Pagada
+EstadoCicloFactura <|-- Anulada
+EstadoCicloFactura <|-- Rectificada
+EstadoCicloFactura <|-- Incobrable
+EstadoCicloFactura ..> EstadoFactura : codigo()
+ConectorCobros o--> "1..*" FuenteCobros : recorre
+FuenteCobros <|.. AdaptadorBancoSimulado
+FuenteCobros <|.. AdaptadorPasarelaSimulada
+FuenteCobros ..> EventoCobro : entrega en esquema unificado
+RegistroEnvio ..> CanalMensajeria : envia por
+CanalMensajeria <|.. AdaptadorCorreo
+CanalMensajeria <|.. AdaptadorWhatsAppSimulado
+SolicitudAprobacion o--> "1" OperacionAprobable : operacion
+OperacionAprobable <|.. EmisionFactura
+OperacionAprobable <|.. RectificacionFactura
+OperacionAprobable <|.. CambioTarifa
+OperacionAprobable <|.. DeclaracionIncobrable
+EmisionFactura --> Factura : reanuda
+RectificacionFactura --> Factura : rectifica o anula
+RectificacionFactura --> FacturaRectificativa : emite
+CambioTarifa --> PropuestaAjuste : aplica
+DeclaracionIncobrable --> ExpedienteIncobrable : resuelve
 
 @enduml

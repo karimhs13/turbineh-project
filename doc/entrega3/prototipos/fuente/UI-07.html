@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-07 Baja y anonimización</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / clientes / ficha / baja-y-anonimizacion</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a class="activo">Clientes</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Administrador<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+          <p class="sub" style="margin-bottom:6px"><span class="enlace">Clientes</span> / <span class="enlace">Empresa A</span> / Baja y anonimización</p>
+          <h1>Baja y anonimización</h1>
+          <p class="sub">Son dos trámites separados: la baja no anonimiza nada y la anonimización no da de baja. <span class="m">1</span></p>
+
+          <div class="col2">
+            <section class="caja marcada">
+              <h3>Registrar baja del cliente</h3>
+              <div class="campo"><label>Fecha efectiva</label><div class="input" style="width:180px">dd/mm/aaaa</div></div>
+              <div class="campo"><label>Motivo</label><div class="input area">Motivo de la baja</div></div>
+              <div class="mensaje"><strong>Qué pasará</strong>Desde la fecha efectiva no se generarán nuevas mensualidades. Estas facturas anteriores seguirán en recobro: <span class="m">2</span>
+                <table style="margin-top:6px;background:#fff"><tr><th>Factura</th><th>Vencimiento</th><th>Pendiente</th></tr>
+                <tr><td><span class="ph w80"></span></td><td><span class="ph w60"></span></td><td><span class="ph w60"></span></td></tr>
+                <tr><td><span class="ph w80"></span></td><td><span class="ph w60"></span></td><td><span class="ph w60"></span></td></tr></table>
+              </div>
+              <div class="fila"><span class="btn primario">Confirmar baja</span><span class="btn">Cancelar</span></div>
+              <hr class="sep">
+              <p class="variante">Después de confirmar</p>
+              <p style="margin:0">Estado del cliente: <span class="estado">Baja solicitada</span> <span class="m">3</span></p>
+              <p class="ayuda">Pasará a Inactivo al cumplirse la fecha efectiva y saldarse las facturas pendientes.</p>
+            </section>
+
+            <section class="caja marcada">
+              <h3>Anonimizar datos personales <span class="m">4</span></h3>
+              <div class="campo"><label>Solicitud documentada</label>
+                <div class="fila"><span class="btn peq">Adjuntar solicitud</span><span class="ayuda" style="margin:0">Obligatoria para continuar</span> <span class="m">5</span></div></div>
+              <div class="campo"><label>Alcance <span class="m">6</span></label>
+                <div class="check radio"><i class="si"></i> Solo el vínculo con esta empresa (CLIENTE)</div>
+                <div class="check radio" style="margin-top:4px"><i></i> La persona en todas sus empresas (PERSONA); se avisa antes a sus responsables</div></div>
+              <div class="campo"><label>Contacto afectado</label><div class="input">Luis (facturación)</div></div>
+              <div class="col2" style="gap:12px">
+                <div><label>Se anonimizará <span class="m">7</span></label><div class="ayuda" style="font-size:14px;color:var(--tinta)">Nombre<br>Correo<br>Teléfono<br>Destinatario guardado en sus envíos</div></div>
+                <div><label>Se conserva</label><div class="ayuda" style="font-size:14px;color:var(--tinta)">Facturas emitidas y PDF originales<br>Importes y datos fiscales de emisión<br>Registro de auditoría</div></div>
+              </div>
+              <div class="mensaje aviso" style="margin-top:10px"><strong>El cliente tiene facturas sin cobrar</strong>El seguimiento de cobro seguirá con los datos mínimos necesarios. <span class="m">8</span></div>
+              <div class="mensaje aviso"><strong>Luis es el único contacto de facturación de un cliente activo</strong>Revisa los contactos antes de continuar. <span class="m">9</span></div>
+              <div class="check" style="margin:6px 0 12px"><i></i> Entiendo que la anonimización es irreversible <span class="m">10</span></div>
+              <div class="fila"><span class="btn off">Anonimizar</span><span class="btn">Cancelar</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Baja y anonimización van en bloques distintos, con botones y confirmaciones propios. <span class="ref">CU-17 paso 7, RB-10</span></li>
+      <li>Antes de confirmar se ve qué facturas siguen en recobro; la baja no perdona deuda. <span class="ref">CU-17 pasos 2–3, FE-1, RB-18</span></li>
+      <li>El cliente queda en Baja solicitada y se elimina la recurrencia futura. <span class="ref">CU-17 pasos 5–7</span></li>
+      <li>Bloque visible solo para Administrador. <span class="ref">CU-54, FR-81</span></li>
+      <li>Sin solicitud adjunta, «Anonimizar» sigue desactivado. <span class="ref">CU-54 FE-2</span></li>
+      <li>Alcance CLIENTE o PERSONA cuando el contacto pertenece a varias empresas. Criterio D5, validado por el cliente. <span class="ref">CU-54 paso 4, A-10</span></li>
+      <li>Alcance de lo que se anonimiza y lo que se conserva. <span class="ref">CU-54 pasos 2 y 5–6, RB-10, RB-28</span></li>
+      <li>Aviso de facturas pendientes; el administrador decide si continúa. <span class="ref">CU-54 FE-1</span></li>
+      <li>Aviso si la persona es el único contacto de facturación de un cliente activo. <span class="ref">Secuencia CU-54, RB-05</span></li>
+      <li>Confirmación explícita por ser irreversible. «Cancelar» no cambia nada. <span class="ref">CU-54 paso 3 y FA-1, FR-42</span></li>
+    </ol>
+    <p>Éxito de la anonimización: se vuelve a UI-04 con los datos del contacto anonimizados y la operación queda en la auditoría, sin los valores anteriores. <span class="ref">CU-54 paso 6</span></p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-07</dd></div>
+      <div><dt>Pantalla</dt><dd>Baja y anonimización</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-17, CU-54</dd></div>
+      <div><dt>Actor</dt><dd>Baja: Personal operativo (Lector). Anonimizar: Administrador</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

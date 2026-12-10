@@ -1,0 +1,74 @@
+@startuml PD-05_clases
+!pragma layout smetana
+title PD-05 Template Method: esqueleto común de los procesos automáticos (M7)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+
+abstract class TareaBatch {
+  - nombre: String
+  - tipoProceso: String
+  - fechaInicio: DateTime
+  - fechaFin: DateTime
+  - estado: EstadoTarea
+  - numeroReintentos: int
+  - claveIdempotencia: String
+  + ejecutarTarea(): void
+  + reintentarTarea(): void
+  # comprobarEjecucionPrevia(): boolean
+  # {abstract} seleccionarElementos(): List
+  # {abstract} yaProcesado(elemento): boolean
+  # {abstract} procesarElemento(elemento): void
+  # registrarExcepcion(elemento, motivo: String): void
+  # registrarResultado(): void
+}
+
+class FacturacionMensual {
+  # seleccionarElementos(): List
+  # yaProcesado(elemento): boolean
+  # procesarElemento(elemento): void
+  # registrarExcepcion(elemento, motivo: String): void
+}
+class EnvioRecordatorios {
+  # seleccionarElementos(): List
+  # yaProcesado(elemento): boolean
+  # procesarElemento(elemento): void
+}
+class CopiaSeguridadProgramada {
+  # seleccionarElementos(): List
+  # yaProcesado(elemento): boolean
+  # procesarElemento(elemento): void
+}
+class LimpiezaTemporales {
+  # seleccionarElementos(): List
+  # yaProcesado(elemento): boolean
+  # procesarElemento(elemento): void
+}
+
+TareaBatch <|-- FacturacionMensual
+TareaBatch <|-- EnvioRecordatorios
+TareaBatch <|-- CopiaSeguridadProgramada
+TareaBatch <|-- LimpiezaTemporales
+
+class Factura
+class RegistroEnvio
+class CopiaSeguridad
+class IncidenciaFacturacion
+
+FacturacionMensual ..> Factura : crea y emite (CU-22)
+FacturacionMensual ..> IncidenciaFacturacion : inconsistencia (RB-11)
+EnvioRecordatorios ..> RegistroEnvio : clave de aviso (NFR-38)
+CopiaSeguridadProgramada ..> CopiaSeguridad : genera
+
+note top of TareaBatch
+  ejecutarTarea() es el método plantilla y no se redefine:
+  1. comprobarEjecucionPrevia() con la clave de idempotencia
+  2. seleccionarElementos()
+  3. para cada elemento: si yaProcesado(), se omite;
+     si no, procesarElemento(); un fallo llama a
+     registrarExcepcion() y el lote continúa
+  4. registrarResultado(): procesados, creados y
+     fallidos con su motivo (FR-78)
+end note
+@enduml

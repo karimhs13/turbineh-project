@@ -1,0 +1,46 @@
+@startuml PD-01_secuencia
+title PD-01 State: emitir una factura Lista para emitir (CU-22) e intentar editarla después (RB-15)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam maxMessageSize 200
+hide footbox
+autonumber
+
+actor "Personal operativo" as U
+participant "Interfaz web\n(UI-08)" as UI
+participant "f: Factura" as F
+participant "e: ListaParaEmitir" as E
+participant "p: PeriodoContable" as P
+participant "s: SerieNumeracion" as S
+participant "nuevo: Emitida" as EM
+participant "Módulo 7" as M7
+
+U -> UI : Emitir factura (confirmada)
+UI -> F : emitirFactura()
+F -> E : emitir(f)
+E -> P : comprobarPeriodoAbierto()
+alt Periodo cerrado
+  P --> E : false
+  E --> UI : rechazo: «No se puede emitir en un periodo cerrado»\n(la factura sigue Lista para emitir) (CU-22 FE-1)
+else Periodo abierto
+  P --> E : true
+  E -> S : obtenerSiguienteNumero()
+  S --> E : número
+  E -> F : generarPDF()
+  alt Fallo al generar el PDF
+    E --> UI : deshace la emisión sin consumir número (CU-22 FE-2)
+  else PDF generado
+    E -> F : fija número y vencimiento
+    E -> F : cambiarEstado(new Emitida())
+    F -> F : estado = EMITIDA
+    F -> M7 : enviar la factura (CU-23)
+    F --> UI : factura emitida
+  end
+end
+... más tarde ...
+U -> UI : Intenta editar una línea
+UI -> F : editarLineas()
+F -> EM : editarLineas(f)
+EM --> UI : rechazo: una factura emitida solo se corrige\ncon una rectificativa (RB-15)
+@enduml

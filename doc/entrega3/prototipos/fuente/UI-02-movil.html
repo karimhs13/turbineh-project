@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-02 Pantalla de trabajo diario (vista móvil)</title>
+<link rel="stylesheet" href="bocetos.css">
+<style>
+  .movil-sup { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1.5px solid var(--tinta); }
+  .movil-sup .marca { padding: 0; }
+  .movil .contenido { padding: 14px; }
+  .movil .btn { height: 44px; }
+  .movil .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 4px; }
+  .movil .acciones .btn { justify-content: center; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--tinta); text-align: center; font-size: 13px; }
+  .tabbar > span { padding: 12px 0; }
+  .tabbar .activo { font-weight: 700; background: var(--relleno); }
+</style>
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla estrecha movil">
+    <div class="movil-sup"><span class="marca">Turbine</span><span class="btn peq">Menú <span class="m">1</span></span></div>
+    <div class="contenido">
+      <span class="cartera">Solo ves los clientes de tu cartera</span>
+      <h1 style="margin-top:12px">Trabajo diario</h1>
+      <div class="caja marcada">
+        <div class="grupo-tit"><h3>Aprobaciones</h3><span class="cuenta-n">1</span></div>
+        <p style="margin:0"><span class="ph w160"></span><br>Factura pendiente de aprobación</p>
+        <div class="acciones"><span class="btn primario">Aprobar</span><span class="btn">Rechazar</span></div>
+        <span class="m">2</span>
+      </div>
+      <div class="caja marcada">
+        <div class="grupo-tit"><h3>Fallos de entrega</h3><span class="cuenta-n">1</span></div>
+        <p style="margin:0">Entrega PARCIAL: rebote de Luis</p>
+        <div class="acciones"><span class="btn">Ver factura</span><span class="btn">Marcar atendida</span></div>
+        <span class="m">3</span>
+      </div>
+      <div class="caja">
+        <div class="grupo-tit"><h3>Conciliaciones pendientes</h3><span class="cuenta-n">1</span></div>
+        <p style="margin:0">Cobro retenido: varias candidatas</p>
+        <div class="acciones"><span class="btn">Consultar</span><span class="btn">Marcar atendida</span></div>
+      </div>
+      <div class="caja">
+        <div class="grupo-tit"><h3>Vencimientos e impagos</h3><span class="cuenta-n">2</span></div>
+        <p style="margin:0" class="sub">Toca el grupo para ver la lista.</p>
+      </div>
+    </div>
+    <div class="tabbar"><span class="activo">Hoy</span><span>Clientes</span><span>Cobros</span><span>Avisos <span class="m">4</span></span></div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Mismas secciones que en escritorio, en una columna. El menú lateral pasa a un botón y a la barra inferior. <span class="ref">NFR-02, NFR-48</span></li>
+      <li>Aprobar o rechazar desde el móvil. Solo aparece si el usuario es Administrador (resolver aprobaciones es CU-27) y nunca para sus propias solicitudes. <span class="ref">CU-38 FA-1, CU-27, RB-07</span></li>
+      <li>Consultar y marcar incidencias con botones siempre visibles de 44 px de alto, sin depender de pasar el ratón. <span class="ref">CU-38 FA-1, NFR-48</span></li>
+      <li>«Avisos» abre la bandeja de notificaciones de UI-02. <span class="ref">CU-39</span></li>
+    </ol>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-02 móvil</dd></div>
+      <div><dt>Pantalla</dt><dd>Pantalla de trabajo diario, vista móvil</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-38 (FA-1), CU-39</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector); aprobar, solo Administrador</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

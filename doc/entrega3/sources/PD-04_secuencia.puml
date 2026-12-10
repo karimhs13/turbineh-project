@@ -1,0 +1,47 @@
+@startuml PD-04_secuencia
+title PD-04 Command: una factura con descuento extraordinario espera aprobación y se reanuda al aprobarse (CU-22 FA-1, CU-26, CU-27)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam maxMessageSize 200
+hide footbox
+autonumber
+
+actor "Personal operativo\n(solicitante)" as U
+actor "Administrador" as ADM
+participant "f: Factura\n(estado Borrador)" as F
+participant "op: EmisionFactura" as OP
+participant "s: SolicitudAprobacion" as S
+participant "NotificacionInterna" as N
+participant "RegistroAuditoria" as AU
+
+U -> F : solicitarEmision()
+F -> F : requiereAprobacion() = true\n(descuento extraordinario, FR-49)
+F -> F : cambiarEstado(PendienteAprobacion)\nsin consumir número (RB-14)
+F -> OP ** : new EmisionFactura(f)
+F -> S ** : new SolicitudAprobacion()
+F -> S : solicitarAprobacion(op)
+S -> N : enviarNotificacion() al aprobador
+... el administrador abre la bandeja de aprobaciones (UI-09) ...
+alt Aprueba
+  ADM -> S : aprobarSolicitud()
+  S -> S : comprobarAutoaprobacion()
+  alt Es su propia solicitud y supera el umbral
+    S --> ADM : no se permite (RB-07, CU-27 FE-2)
+  else Aprobador distinto
+    S -> OP : ejecutar()
+    OP -> F : aprobar()
+    F -> F : PendienteAprobacion.aprobar(f)\n→ Lista para emitir
+    S -> AU : decisión, aprobador, fecha y\nvalores previo y posterior (RB-16, NFR-23)
+    S -> N : enviarNotificacion() al solicitante
+    N --> U : puede confirmar la emisión (CU-22 paso 4)
+  end
+else Rechaza con motivo
+  ADM -> S : rechazarSolicitud()
+  S -> OP : devolver(motivo)
+  OP -> F : rechazar(motivo)
+  F -> F : PendienteAprobacion.rechazar(f)\n→ Borrador
+  S -> AU : decisión y motivo
+  S -> N : enviarNotificacion() al solicitante con el motivo
+end
+@enduml

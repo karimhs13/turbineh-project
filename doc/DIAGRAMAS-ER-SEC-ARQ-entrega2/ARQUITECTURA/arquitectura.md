@@ -10,9 +10,9 @@ Cada módulo es el mismo paquete que aparece en el diagrama de clases y en el mo
 |---|---|---|---|
 | Interfaz web | 1 Presentación | Entrada y presentación de datos; responsive y con autoguardado de borradores. | Control de acceso central |
 | API REST | 1 Presentación | Consulta de deuda y recepción de bajas por sistemas externos, con clave e idempotencia (CU-52, CU-53). | Control de acceso central |
-| Control de acceso central | 2 Aplicación | Sesión, rol, permisos y cartera asignada; ninguna petición llega a un módulo sin pasar por aquí (NFR-45). | Módulos M1 a M7 |
-| Planificador de tareas | 2 Aplicación | Lanza los procesos batch idempotentes: facturación mensual, recordatorios, copias y limpieza. | M7 |
-| Conector de cobros | 2 Aplicación | Traduce los cobros del banco o pasarela simulados a un esquema unificado. | M5 |
+| Control de acceso central | 2 Aplicación | Sesión, rol, permisos y cartera asignada; ninguna petición llega a un módulo sin pasar por aquí (NFR-45). Guarda un tiempo corto los permisos ya resueltos de cada sesión y avisa si empieza a fallar. | Módulos M1 a M7 |
+| Planificador de tareas | 2 Aplicación | Lanza los procesos batch idempotentes: facturación mensual, recordatorios, copias y limpieza. Todos comparten el esqueleto de `TareaBatch` (Template Method, PD-05). | M7 |
+| Conector de cobros | 2 Aplicación | Traduce los cobros del banco o pasarela simulados a un esquema unificado. Cada origen tiene un adaptador que implementa la interfaz `FuenteCobros` (Adapter, PD-02a). | M5 |
 | M1 Seguridad, Roles y Auditoría | 3 Dominio | Usuarios, roles, delegaciones y registro de auditoría de solo inserción. | Todos le registran acciones sensibles |
 | M2 Clientes | 3 Dominio | Clientes, cartera, contactos y anonimización de contactos. | M1, M4, M6, M7 |
 | M3 Suscripciones y Tarifas | 3 Dominio | Planes, tarifas, prorrateo, histórico y propuestas de ajuste. | M2, M1 |
@@ -21,7 +21,7 @@ Cada módulo es el mismo paquete que aparece en el diagrama de clases y en el mo
 | M6 Operativa y Reporting | 3 Dominio | Aprobaciones, alertas y bandeja interna, comentarios, objetivos e informes. | M1, M2, M3, M4, M5 |
 | M7 Automatización y Comunicaciones | 3 Dominio | Configuración global, envíos por destinatario y sus intentos, tareas batch, copias y paquete de gestoría. | M2, M4, M5, M6 |
 | Generador de documentos | 4 Infraestructura | PDF de facturas, informes CSV/PDF y paquete de gestoría. | Almacén de documentos |
-| Adaptador de mensajería | 4 Infraestructura | Correo electrónico y WhatsApp simulado. | Proveedor externo |
+| Adaptador de mensajería | 4 Infraestructura | Correo electrónico y WhatsApp simulado, cada uno con un adaptador que implementa la interfaz `CanalMensajeria` y devuelve un `EstadoEnvio` (Adapter, PD-02b). | Proveedor externo |
 | Acceso a datos | 4 Infraestructura | Repositorios y transacciones. | Base de datos relacional |
 | Base de datos relacional | 4 Infraestructura | Persistencia según el modelo físico E-R. | — |
 | Almacén de documentos | 4 Infraestructura | PDF emitidos, adjuntos y copias de seguridad. | — |
@@ -54,7 +54,7 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 **Alternativas descartadas.**
 - *Microservicios:* añadirían despliegue, red y consistencia distribuida que un sistema de una sola empresa emisora no necesita.
 - *Una arquitectura sin capas, con los módulos hablando directamente con la base de datos:* dispersaría los permisos y haría imposible garantizar el punto único de control de acceso.
-- *Bus de eventos de dominio entre módulos* (propuesto por otro miembro del grupo): válido, pero **queda pendiente de decidir por el grupo**; nuestros diagramas usan llamadas directas entre módulos.
+- *Bus de eventos de dominio entre módulos* (propuesto por otro miembro del grupo): descartado por el grupo. En un monolito modular con una sola base de datos, las llamadas directas dejan cada flujo visible en las secuencias y dentro de una misma transacción; un bus añadiría entrega asíncrona, reintentos y orden de eventos que ningún requisito pide.
 
 ### Qué priorizamos
 
@@ -176,16 +176,56 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 
 ---
 
+## Escenarios de calidad comprobables
+
+Cada atributo de calidad de la tabla de prioridades se convierte en un escenario con estímulo, respuesta y forma de comprobarlo. Los requisitos del cliente no fijan umbrales numéricos de rendimiento ni de disponibilidad, y no los hemos inventado. Los criterios de aceptación son observables y se pueden probar con los datos de ejemplo.
+
+| # | Prioridad | Estímulo | Respuesta del sistema | Cómo se comprueba | Requisitos |
+|---|---|---|---|---|---|
+| 1 | Integridad contable | Se cambia la tarifa de un plan o se intenta editar una factura ya emitida. | La factura emitida no cambia. Su importe, sus datos fiscales y su vencimiento son los de la emisión. Solo se corrige con una rectificativa. | Emitir una factura, cambiar la tarifa y comprobar que la factura y su PDF son idénticos. | NFR-17, 22, 33, 37, RB-10 |
+| 2 | Robustez | El servidor cae a mitad del lote mensual de facturación y se relanza. | El lote continúa. Omite las facturas ya emitidas y recupera las pendientes. Una factura que falla se registra como excepción y no detiene el resto. | Forzar la caída en un lote de prueba. Al relanzar no hay facturas duplicadas ni huecos en la numeración de la serie. | NFR-05, 32, 47, Q-05 |
+| 3 | Robustez | El mismo cobro llega dos veces, incluso a la vez. | Solo se procesa uno. El segundo se ignora. | Enviar el mismo movimiento dos veces. Resulta un evento y como mucho una conciliación activa. | NFR-31, 50, RB-22, 23, 24 |
+| 4 | Seguridad | Un usuario pide datos de un cliente que no está en su cartera, por la interfaz, por una exportación o por la API. | El control de acceso central lo deniega antes de llegar a ningún módulo. | Con un usuario Lector, probar las tres vías sobre un cliente ajeno. Ninguna devuelve datos. | NFR-04, 42, 45 |
+| 5 | Trazabilidad | Se concilia un cobro y luego se revierte la conciliación. | La fila de conciliación no se borra: queda REVERTIDA con su motivo, y la auditoría registra quién, cuándo y por qué. | Revertir una conciliación y consultar el historial. | NFR-23, 39, RB-28 |
+| 6 | Tolerancia a servicios externos | El correo rebota o el proveedor de mensajería no responde. | La factura se crea igualmente. El fallo se registra por destinatario, se abre una incidencia y se avisa al responsable. | Simular un rebote. La factura existe, con estado de entrega distinto de ENTREGADA. | A-17, NFR-24, 38, CU-24 |
+| 7 | Escalabilidad | Crece el número de clientes. | Los listados se paginan en el servidor y usan índices, sin asumir un número fijo de clientes. | Cargar un volumen grande de clientes de prueba y revisar que los listados no devuelven todo de golpe. El umbral de tiempo hay que fijarlo con el cliente. | NFR-03, 06 |
+
+## Qué pasa si falla o se satura el control de acceso central
+
+Centralizar los permisos tiene un coste, y la tabla de compromisos ya lo decía: todo pasa por ahí y hay que cuidar su disponibilidad. Esto es lo que ya garantiza el diseño y lo que queda como mejora posible.
+
+**Ya cubierto por el diseño.**
+- **Falla cerrado.** Ninguna petición llega a un módulo sin pasar por el control (NFR-45). Si el control no puede decidir, la petición se rechaza y no se salta la comprobación. Se pierde disponibilidad, nunca seguridad.
+- **Es un componente del mismo despliegue, no un servicio remoto.** Con un monolito modular no hay red entre la aplicación y el control. Cuando se satura, lo que se satura es la aplicación, y se escala como un único conjunto.
+- **Los procesos automáticos no dependen de las sesiones.** El planificador de tareas lanza los lotes sobre M7 y el conector de cobros entrega a M5 sin pasar por el control de las personas usuarias. Si no se pueden iniciar sesiones, la facturación mensual, los recordatorios y la recepción de cobros siguen funcionando, y los lotes siguen siendo idempotentes (NFR-47).
+- **Los fallos de servicios externos están aislados** (A-17): una caída del correo no bloquea la creación de documentos.
+
+**Decisiones del equipo tras el feedback.** Son decisiones de diseño internas, sin efecto en los requisitos del cliente.
+- **Adoptada: guardar los permisos ya resueltos de cada sesión durante un tiempo corto.** Una caída breve del almacén de permisos no cierra la sesión de todo el mundo. El control sigue siendo el único punto de decisión, porque la caché vive dentro del propio componente. La caducidad es un parámetro de configuración, sin valor fijo en el diseño. Una caché que caduca tarde dejaría ver un permiso retirado, así que se invalida al instante cuando cambia el rol de la persona, termina una delegación o se da de baja la cuenta.
+- **Adoptada: comprobación de salud del control de acceso.** Si empieza a tardar o a fallar, se avisa a la bandeja de administración.
+- **Descartada: modo de solo consulta con permisos antiguos.** Mantendría las lecturas con permisos que el control ya no puede confirmar. Eso relaja la centralización (NFR-45) y puede enseñar datos a quien ya no debería verlos. Preferimos perder disponibilidad antes que seguridad, que es el orden de prioridades de este documento.
+
+## Ya cubierto y mejora posible
+
+| Tema | Ya cubierto por el diseño | Mejora posible (sin decidir) |
+|---|---|---|
+| Permisos | Control único y obligatorio, roles, cartera, delegación nominal, exportaciones filtradas, caché breve de permisos de sesión y comprobación de salud. | Ninguna pendiente. El modo de solo consulta está descartado. |
+| Cobros | Referencia única, conciliación solo si es inequívoca, reversión sin borrado. | Conector real con un banco o una pasarela. Hoy es simulado. |
+| Facturación | Número al emitir, inmutabilidad, rectificativas y lotes idempotentes. | Varias empresas emisoras: la estructura lo admite, pero no se diseña ahora. |
+| Comunicaciones | Envío por destinatario, reintentos y aviso por WhatsApp simulado. | Proveedor real de correo y WhatsApp. |
+| Autenticación | Contraseñas con hash y sesiones con caducidad. | Doble factor: la estructura de identidad lo admite. |
+| Módulos entre sí | Llamadas directas, documentadas en las secuencias. | Bus de eventos: descartado por el grupo. |
+
 ### Qué queda preparado pero no implementado
 
 - **Varias empresas emisoras** (NFR-16): la configuración del emisor es una tabla de una sola fila. Para ampliarlo habría que ligar series y facturas a un emisor.
 - **Doble factor de autenticación** (NFR-44): la estructura de identidad lo admite, pero no se diseña ahora.
 - **Proveedor real de correo, WhatsApp y cobros**: hoy son adaptadores simulados.
 
-### Puntos a confirmar con el grupo
+### Decisiones cerradas con el grupo
 
-- **El gestor de base de datos.** Nuestro E-R usa tipos de PostgreSQL y el de Marcos genera DDL de Oracle. Hay que fijar uno para la entrega.
-- **Cómo se comunican los módulos entre sí.** Nuestros diagramas usan llamadas directas entre módulos. Marcos propone un bus de eventos de dominio. Conviene decidir uno de los dos o documentar por qué se mezclan.
+- **El gestor de base de datos es Oracle.** El E-R usa sus tipos de dato, el mismo gestor que el DDL de Marcos.
+- **Los módulos se comunican por llamadas directas.** Es lo que ya usan las secuencias y los patrones de diseño; el bus de eventos de dominio que proponía Marcos queda descartado (ver «Alternativas descartadas»).
 - **Estado global de entrega (Q-10 resuelta):** el UML y el E-R separan la entrega del ciclo de vida y cobro. La factura queda ENTREGADA solo cuando todos los destinatarios confirman el PDF; los resultados mixtos quedan PARCIALES.
 
 ## Trazabilidad
@@ -202,3 +242,16 @@ Hemos elegido una **arquitectura lógica por capas** con **siete módulos de neg
 | CU-45 | M7 → Generador de documentos → Almacén de documentos; la gestoría lo recibe fuera del sistema |
 | CU-51 | Planificador de tareas → M7 → Almacén de documentos y Acceso a datos |
 | CU-52, CU-53 | Sistema externo → API REST → Control de acceso central → M2, M4 y M5 |
+
+## Patrones de diseño (Entrega 3)
+Los componentes no cambian. En la Entrega 3 se documenta la estructura interna de algunos de ellos con patrones de diseño; el detalle está en [PatronesDiseno.md](../../entrega3/report/PatronesDiseno.md).
+
+| Componente | Patrón | Qué aporta |
+|---|---|---|
+| Conector de cobros | Adapter (PD-02a) | Un adaptador por origen de cobros; M5 solo recibe `EventoCobro` en el esquema unificado (A-14). |
+| Adaptador de mensajería | Adapter (PD-02b) | Correo y WhatsApp simulado con el mismo contrato; sustituir el simulado por un proveedor real no toca M7 (A-12). |
+| Planificador de tareas y M7 | Template Method (PD-05) | Idempotencia, aislamiento de fallos y registro de resultado comunes a todos los procesos automáticos. |
+| M4 Facturación | State (PD-01) | Las transiciones del ciclo de vida de la factura se deciden en una clase por estado. |
+| M6 Operativa | Command (PD-04) | La solicitud de aprobación guarda la operación concreta y la reanuda al aprobarse, sin conocer las reglas de M3, M4 y M5. |
+
+Todas las colaboraciones son llamadas directas entre módulos, como decidió el grupo.

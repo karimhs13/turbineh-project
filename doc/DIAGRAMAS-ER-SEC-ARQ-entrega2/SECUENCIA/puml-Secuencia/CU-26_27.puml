@@ -7,7 +7,11 @@ skinparam databaseBackgroundColor white
 skinparam sequenceDividerBackgroundColor white
 skinparam shadowing false
 skinparam defaultFontSize 13
-skinparam ParticipantPadding 20
+<style>
+participant {
+  Padding 20
+}
+</style>
 skinparam maxMessageSize 220
 hide footbox
 autonumber
@@ -21,18 +25,19 @@ participant "Módulo 4\nFacturación" as M4
 database "Base de datos" as BD
 
 U -> UI : Pide una operación que necesita aprobación\n(p. ej. emitir una factura)
-UI -> M6 : solicitarAprobacion(operación)
-M6 -> BD : Guarda la solicitud PENDIENTE\nvinculada a esa operación
+UI -> M6 : solicitarAprobacion(op)\n(op: la operación concreta, p. ej. EmisionFactura)
+M6 -> BD : Guarda la solicitud PENDIENTE\nvinculada a esa operación (tipo y clave)
 M6 -> ADM : Avisa al aprobador
 ADM -> UI : Abre la solicitud
 UI -> M6 : resolverSolicitud()
 alt Aprueba
   M6 -> BD : Guarda la decisión (APROBADA)
   M6 -> U : Avisa de que ya está aprobada
-  M6 -> M4 : Reanuda la operación original
+  M6 -> M4 : op.ejecutar(): reanuda la operación guardada\n(PD-04 Command, Entrega 3)
   M4 --> U : Pide confirmación antes de emitir
 else Rechaza
   M6 -> BD : Guarda la decisión (RECHAZADA) y el motivo
+  M6 -> M4 : op.devolver(motivo): la operación vuelve\na su estado anterior (PD-04)
   M6 -> U : Devuelve la operación con el motivo
 end
 @enduml

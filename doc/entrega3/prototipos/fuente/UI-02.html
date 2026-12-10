@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-02 Pantalla de trabajo diario</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / trabajo-diario</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a class="activo">Trabajo diario</a>
+        <a>Clientes</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Personal operativo<br><span class="enlace">Cerrar sesión</span> <span class="m">9</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera <span class="m">1</span></span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+          <h1>Trabajo diario</h1>
+          <p class="sub">Lo que tienes que atender hoy. Cada elemento se abre en el punto donde se resuelve. <span class="m">2</span></p>
+          <div class="col-main">
+            <div>
+              <div class="caja marcada">
+                <div class="grupo-tit"><h3>Fallos de entrega</h3><span class="cuenta-n">1</span></div>
+                <div class="item"><span class="txt"><span class="ph w160"></span> Factura con entrega PARCIAL: el correo de Luis ha rebotado</span><span class="btn peq">Revisar entrega</span> <span class="m">3</span></div>
+              </div>
+              <div class="caja marcada">
+                <div class="grupo-tit"><h3>Conciliaciones pendientes</h3><span class="cuenta-n">1</span></div>
+                <div class="item"><span class="txt"><span class="ph w120"></span> Cobro retenido: varias facturas candidatas</span><span class="btn peq">Conciliar</span> <span class="m">4</span></div>
+              </div>
+              <div class="caja">
+                <div class="grupo-tit"><h3>Aprobaciones</h3><span class="cuenta-n">1</span></div>
+                <div class="item"><span class="txt"><span class="ph w160"></span> Factura pendiente de aprobación (descuento extraordinario)</span><span class="btn peq">Ver solicitud</span></div>
+              </div>
+              <div class="caja">
+                <div class="grupo-tit"><h3>Vencimientos próximos e impagos</h3><span class="cuenta-n">2</span></div>
+                <div class="item"><span class="txt"><span class="ph w160"></span> Vence en 3 días</span><span class="btn peq">Ver factura</span></div>
+                <div class="item"><span class="txt"><span class="ph w120"></span> Vencida sin cobro verificado</span><span class="btn peq">Ver factura</span></div>
+              </div>
+              <div class="caja">
+                <div class="grupo-tit"><h3>Alertas operativas y revisiones</h3><span class="cuenta-n">0</span></div>
+                <p class="sub" style="margin:4px 0 0">No tienes nada pendiente en este grupo. <span class="m">5</span></p>
+              </div>
+            </div>
+
+            <aside class="caja marcada">
+              <div class="grupo-tit"><h3>Notificaciones <span class="m">6</span></h3><span class="enlace" style="font-size:13px">Preferencias</span></div>
+              <div class="fila" style="gap:6px;margin-bottom:6px">
+                <span class="btn peq">Tipo</span><span class="btn peq">Prioridad</span><span class="btn peq">Estado</span>
+              </div>
+              <div class="pestanas" style="margin:8px 0 4px"><span class="activa">Mías</span><span>Administración <span class="m">8</span></span></div>
+              <div class="item"><span class="txt"><span class="estado">Alta</span> Cobro retenido para revisión manual<br><span class="ph w120"></span></span></div>
+              <div class="fila" style="gap:6px;padding-bottom:8px"><span class="btn peq">Abrir movimiento</span><span class="btn peq">Atendida</span><span class="btn peq">Resuelta</span></div>
+              <div class="item"><span class="txt"><span class="estado">Media</span> Rebote de correo en una factura<br><span class="ph w120"></span></span></div>
+              <div class="fila" style="gap:6px;padding-bottom:8px"><span class="btn peq">Abrir incidencia</span><span class="btn peq">Atendida</span><span class="btn peq">Resuelta</span></div>
+              <div class="item"><span class="txt"><span class="estado hueco">Informativa</span> Pago recibido y conciliado<br><span class="ph w120"></span></span></div>
+              <div class="fila" style="gap:6px;padding-bottom:8px"><span class="btn peq">Marcar como leída</span> <span class="m">7</span></div>
+              <div class="mensaje aviso" style="margin-top:8px"><strong>Esta alerta necesita una acción</strong>Márcala como Atendida o Resuelta cuando la hayas gestionado.</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Indicador fijo en todas las pantallas: el usuario solo ve y busca clientes de su cartera. <span class="ref">UR-02, FR-03, NFR-04</span></li>
+      <li>Grupos de la pantalla de trabajo diario, limitados a la cartera; cada botón abre el punto exacto de resolución. <span class="ref">CU-38, FR-66, NFR-41</span></li>
+      <li>Abre UI-10 con el destinatario fallido seleccionado. <span class="ref">CU-24, RB-20</span></li>
+      <li>Abre UI-11 con el movimiento retenido seleccionado. <span class="ref">CU-36, FR-65</span></li>
+      <li>Grupo vacío: se dice claramente. Si no hay ningún pendiente, se muestra un único aviso en lugar de los grupos. <span class="ref">CU-38 FE-1</span></li>
+      <li>Bandeja filtrable por tipo, prioridad y estado. «Preferencias» permite elegir, por tipo de evento, tiempo real o resumen diario. <span class="ref">CU-39, NFR-40</span></li>
+      <li>Las informativas se cierran al leerse; las operativas solo como Atendida o Resuelta, y si no, siguen abiertas. <span class="ref">CU-39 FE-1, RB-25</span></li>
+      <li>Pestaña visible solo para administradores: alertas sin responsable único o con varias carteras. Criterio D2 (Q-09), validado por el cliente. <span class="ref">CU-35 FE-1</span></li>
+      <li>Cerrar sesión invalida la sesión y vuelve a UI-01. <span class="ref">CU-01 FA-1</span></li>
+    </ol>
+    <p>Vista móvil de esta pantalla: UI-02-movil. <span class="ref">NFR-02, NFR-48</span></p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-02</dd></div>
+      <div><dt>Pantalla</dt><dd>Pantalla de trabajo diario (alertas y pendientes)</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-38, CU-39</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector); la pestaña Administración, solo Administrador</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

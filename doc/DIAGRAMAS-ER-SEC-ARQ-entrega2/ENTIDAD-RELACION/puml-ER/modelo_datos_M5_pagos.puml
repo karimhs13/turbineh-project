@@ -12,92 +12,92 @@ skinparam defaultFontSize 12
 
 title InvoiceH · Modelo de datos físico (ER)\nMódulo 5: Pagos, Conciliación e Incidencias
 entity "EVENTO_COBRO" as EVENTO_COBRO {
-  * id_evento : INTEGER <<PK>>
+  * id_evento : NUMBER(10) <<PK>>
   --
-  * referencia_transaccion : VARCHAR(100) <<UK>>
-  * fecha_cobro : TIMESTAMPTZ
-  * importe : NUMERIC(14,2)
+  * referencia_transaccion : VARCHAR2(100) <<UK>>
+  * fecha_cobro : TIMESTAMP WITH TIME ZONE
+  * importe : NUMBER(14,2)
   * divisa : CHAR(3)
-  * origen_pago : VARCHAR(50)
-  * estado : VARCHAR(20)
+  * origen_pago : VARCHAR2(50)
+  * estado : VARCHAR2(20)
 }
 entity "INCIDENCIA_FACTURACION" as INCIDENCIA_FACTURACION {
-  * id_incidencia : INTEGER <<PK>>
+  * id_incidencia : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-    id_factura : INTEGER <<FK>>
-    id_usuario_responsable : INTEGER <<FK>>
-  * tipo : VARCHAR(25)
-  * prioridad : VARCHAR(10)
-  * descripcion : VARCHAR(500)
-    motivo : VARCHAR(255)
+  * id_cliente : NUMBER(10) <<FK>>
+    id_factura : NUMBER(10) <<FK>>
+    id_usuario_responsable : NUMBER(10) <<FK>>
+  * tipo : VARCHAR2(25)
+  * prioridad : VARCHAR2(10)
+  * descripcion : VARCHAR2(500)
+    motivo : VARCHAR2(255)
   * fecha_apertura : DATE
     fecha_revision : DATE
-  * estado : VARCHAR(15)
-    resolucion : VARCHAR(500)
-  * recordatorios_pausados : BOOLEAN
+  * estado : VARCHAR2(15)
+    resolucion : VARCHAR2(500)
+  * recordatorios_pausados : NUMBER(1)
 }
 entity "CONCILIACION_PAGO" as CONCILIACION_PAGO {
-  * id_conciliacion : INTEGER <<PK>>
+  * id_conciliacion : NUMBER(10) <<PK>>
   --
-  * id_evento : INTEGER <<FK>>
-  * id_factura : INTEGER <<FK>>
-  * fecha_conciliacion : TIMESTAMPTZ
-  * importe_imputado : NUMERIC(14,2)
-  * tipo_conciliacion : VARCHAR(12)
-  * estado : VARCHAR(15)
-    motivo_reversion : VARCHAR(255)
+  * id_evento : NUMBER(10) <<FK>>
+  * id_factura : NUMBER(10) <<FK>>
+  * fecha_conciliacion : TIMESTAMP WITH TIME ZONE
+  * importe_imputado : NUMBER(14,2)
+  * tipo_conciliacion : VARCHAR2(12)
+  * estado : VARCHAR2(15)
+    motivo_reversion : VARCHAR2(255)
 }
 entity "DISCREPANCIA_COBRO" as DISCREPANCIA_COBRO {
-  * id_discrepancia : INTEGER <<PK>>
+  * id_discrepancia : NUMBER(10) <<PK>>
   --
-  * id_evento : INTEGER <<FK,UK>>
-    id_incidencia : INTEGER <<FK,UK>>
-  * tipo : VARCHAR(25)
-    importe_diferencia : NUMERIC(14,2)
-    descripcion : VARCHAR(255)
-  * fecha_deteccion : TIMESTAMPTZ
-  * resuelta : BOOLEAN
+  * id_evento : NUMBER(10) <<FK,UK>>
+    id_incidencia : NUMBER(10) <<FK,UK>>
+  * tipo : VARCHAR2(25)
+    importe_diferencia : NUMBER(14,2)
+    descripcion : VARCHAR2(255)
+  * fecha_deteccion : TIMESTAMP WITH TIME ZONE
+  * resuelta : NUMBER(1)
 }
 entity "EXPEDIENTE_INCOBRABLE" as EXPEDIENTE_INCOBRABLE {
-  * id_expediente : INTEGER <<PK>>
+  * id_expediente : NUMBER(10) <<PK>>
   --
-  * id_factura : INTEGER <<FK>>
+  * id_factura : NUMBER(10) <<FK>>
   * fecha_solicitud : DATE
     fecha_declaracion : DATE
-  * justificacion : VARCHAR(500)
-  * estado : VARCHAR(15)
-    documentacion : VARCHAR(300)
+  * justificacion : VARCHAR2(500)
+  * estado : VARCHAR2(15)
+    documentacion : VARCHAR2(300)
 }
 entity "CLIENTE (M2)" as CLIENTE {
-  * id_cliente : INTEGER <<PK>>
+  * id_cliente : NUMBER(10) <<PK>>
 }
 entity "COMENTARIO_INTERNO (M6)" as COMENTARIO_INTERNO {
-  * id_comentario : INTEGER <<PK>>
+  * id_comentario : NUMBER(10) <<PK>>
   --
-    id_incidencia : INTEGER <<FK>>
+    id_incidencia : NUMBER(10) <<FK>>
 }
 entity "DOCUMENTO_ADJUNTO (M2)" as DOCUMENTO_ADJUNTO {
-  * id_documento : INTEGER <<PK>>
+  * id_documento : NUMBER(10) <<PK>>
   --
-    id_incidencia : INTEGER <<FK>>
+    id_incidencia : NUMBER(10) <<FK>>
 }
 entity "FACTURA (M4)" as FACTURA {
-  * id_factura : INTEGER <<PK>>
+  * id_factura : NUMBER(10) <<PK>>
 }
 entity "NOTIFICACION_INTERNA (M6)" as NOTIFICACION_INTERNA {
-  * id_notificacion : INTEGER <<PK>>
+  * id_notificacion : NUMBER(10) <<PK>>
   --
-    id_evento : INTEGER <<FK>>
-    id_incidencia : INTEGER <<FK>>
+    id_evento : NUMBER(10) <<FK>>
+    id_incidencia : NUMBER(10) <<FK>>
 }
 entity "SOLICITUD_APROBACION (M6)" as SOLICITUD_APROBACION {
-  * id_solicitud : INTEGER <<PK>>
+  * id_solicitud : NUMBER(10) <<PK>>
   --
-    id_expediente : INTEGER <<FK>>
+    id_expediente : NUMBER(10) <<FK>>
 }
 entity "USUARIO (M1)" as USUARIO {
-  * id_usuario : INTEGER <<PK>>
+  * id_usuario : NUMBER(10) <<PK>>
 }
 INCIDENCIA_FACTURACION |o--o{ DOCUMENTO_ADJUNTO : "tiene adjuntos"
 EVENTO_COBRO ||--o{ CONCILIACION_PAGO : "se imputa mediante"

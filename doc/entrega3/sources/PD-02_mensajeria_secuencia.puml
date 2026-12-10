@@ -1,0 +1,34 @@
+@startuml PD-02_mensajeria_secuencia
+title PD-02 Adapter (2): el correo rebota y se avisa por WhatsApp simulado con el mismo contrato (CU-23 FE-1 y FA-1)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam maxMessageSize 200
+hide footbox
+autonumber
+
+participant "r: RegistroEnvio" as R
+participant "correo: AdaptadorCorreo" as AC
+participant "Servicio de correo\n(simulado)" as SC
+participant "wa: AdaptadorWhatsAppSimulado" as AW
+participant "Servicio de WhatsApp\n(simulado)" as SW
+participant "i: IntentoEnvio" as I
+
+R -> AC : enviar(correo de Luis, asunto, contenido, PDF)
+AC -> SC : petición en el formato del servicio
+SC --> AC : código propio de rebote
+AC -> AC : traduce el rebote a FALLIDO
+AC --> R : FALLIDO
+R -> I ** : registrarIntento(): canal EMAIL,\ndestino usado y código del rebote
+R -> R : actualizarEstado(); la factura sigue EMITIDA\ny su número no cambia (NFR-38, A-17)
+alt Hay teléfono válido y consentimiento registrado
+  R -> AW : enviar(teléfono de Luis, aviso, enlace)
+  AW -> SW : petición en el formato del servicio
+  SW --> AW : confirmación propia
+  AW -> AW : traduce a ENVIADO
+  AW --> R : ENVIADO
+  R -> I ** : registrarIntento(): canal WHATSAPP,\naviso ENVIADO (no acredita la entrega del PDF)
+else Falta teléfono válido o consentimiento
+  R -> R : no se intenta WhatsApp; la incidencia\nqueda para el responsable (CU-24)
+end
+@enduml
