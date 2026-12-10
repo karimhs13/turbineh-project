@@ -347,7 +347,7 @@ Esta comprobación cubre las relaciones del modelo E-R. No cubre las 14 relacion
 | CU-54 | `SOLICITUD_ANONIMIZACION`, `PERSONA_CONTACTO.fecha_anonimizacion`, `REGISTRO_AUDITORIA` | Anonimización de contactos, aparte de la baja (D3, D4, D5). |
 
 ## Decisiones del modelo y puntos abiertos
-El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones cerradas y los puntos que siguen abiertos. Las principales para este modelo son las siguientes.
+El [registro de cambios](../../entrega2/cambios_entrega1.md) recoge las decisiones cerradas y los puntos que siguen abiertos. El cliente ha validado las decisiones D1 a D6; las principales para este modelo son las siguientes.
 
 - **D1 / Q-10 resuelta.** El estado global se calcula con todos los destinatarios del registro de envío según el criterio cerrado en la fila Q-10 del registro de cambios.
 - **D2 / Q-09 resuelta.** Una alerta va al responsable único de una cartera; si afecta a varias carteras o no hay responsable único, va a la bandeja de administración con acceso autorizado. El cobro requiere revisión manual y se auditan el acceso y la asignación.

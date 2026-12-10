@@ -10,7 +10,7 @@
 
 Los impactos identifican qué revisar en el diseño. El feedback se incorpora en los requisitos y flujos existentes, conservando los 54 identificadores y los actores de los diagramas de casos de uso.
 
-## Estado de cada cambio: incorporado o pendiente de validar
+## Estado de cada cambio
 
 **Ya incorporado** en requisitos, casos de uso, E-R, secuencias y UML:
 - Separación de la baja y la anonimización, con el alcance de datos personales acotado (RB-10, RB-28, CU-17, CU-54).
@@ -20,11 +20,11 @@ Los impactos identifican qué revisar en el diseño. El feedback se incorpora en
 - Aclaración de FR-32 y CU-25 sobre los datos fiscales y el envío pendiente.
 - Criterios de Q-09 (a quién va la alerta) y de Q-10 (cómo se calcula el estado de entrega).
 
-**Pendiente de validar.** Estas decisiones son propuestas del equipo y todavía no están validadas por el cliente:
-- Las decisiones D1 a D6 que se han tomado a partir de ese feedback, incluidos los criterios de Q-09 y Q-10.
+**Validado por el cliente.** Las decisiones D1 a D6 tomadas a partir de ese feedback, incluidos los criterios de Q-09 y Q-10.
+
+**Pendiente de validar:**
 - Los plazos de conservación por tipo documental. No tenemos plazos del cliente y no los hemos inventado: el modelo los trata como parámetro.
 - Las 14 relaciones del diagrama de dominio que no tienen todavía un equivalente explícito en el E-R.
-- El gestor de base de datos y el modo en que se comunican los módulos (llamadas directas o bus de eventos).
 
 **Decidido por el equipo en la revisión posterior al feedback de la Entrega 2.** Son decisiones de diseño internas. No cambian ningún requisito del cliente y no necesitan su validación, salvo que quiera fijar la caducidad de la caché de permisos.
 - Fronteras transaccionales y reintento del cobro (CU-35): `diagramas_secuencia.md`, `modelo_datos.md` y las notas de `CU-35.puml`.
@@ -32,4 +32,4 @@ Los impactos identifican qué revisar en el diseño. El feedback se incorpora en
 - Caché breve de permisos y comprobación de salud del control de acceso; modo de solo consulta descartado: `arquitectura.md`.
 - `Factura` gana `marcarPagada` y `recalcularEstadoEntrega` en el UML: `diagrama_clases.md` y los `.puml` del unificado y del módulo 4.
 
-**Sigue pendiente de decidir por el grupo** (afecta al trabajo de otros compañeros): el gestor de base de datos (el E-R usa tipos de PostgreSQL y hay un DDL de Oracle) y si los módulos se hablan por llamadas directas o por un bus de eventos.
+**Decidido por el grupo** (afectaba al trabajo de otros compañeros): el gestor de base de datos es Oracle, y el E-R usa ya sus tipos de dato; los módulos se comunican por llamadas directas, y el bus de eventos queda descartado.

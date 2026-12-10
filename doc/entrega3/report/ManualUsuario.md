@@ -203,7 +203,7 @@ La bandeja de aprobaciones no tiene boceto en esta entrega; su papel está descr
    - CLIENTE: solo su vínculo con esta empresa.
    - PERSONA: todas las empresas en las que figura. Antes se avisa a los responsables de esas otras empresas.
 
-   Este criterio de alcance es una propuesta del equipo pendiente de validar con TurbineH.
+   Este criterio de alcance (D5) está validado por TurbineH.
 4. Revisa la lista «Se anonimizará / Se conserva»:
    - Se anonimizan el nombre, el correo, el teléfono y el destinatario de los envíos.
    - Se conservan las facturas, los PDF, los importes, los datos fiscales de emisión y la auditoría.
