@@ -18,7 +18,8 @@ class Factura <<Contexto>> {
   + aprobar(): void
   + rechazar(motivo: String): void
   + emitirFactura(): void
-  + registrarCobroVerificado(c: ConciliacionPago): void
+  + marcarPagada(conciliacion: ConciliacionPago): void
+  + recalcularEstadoEntrega(): void
   + marcarVencida(): void
   + rectificar(): void
   + anular(): void
@@ -34,7 +35,7 @@ abstract class EstadoCicloFactura <<Estado>> {
   + aprobar(f: Factura): void
   + rechazar(f: Factura, motivo: String): void
   + emitir(f: Factura): void
-  + registrarCobroVerificado(f: Factura, c: ConciliacionPago): void
+  + marcarPagada(f: Factura, conciliacion: ConciliacionPago): void
   + marcarVencida(f: Factura): void
   + rectificar(f: Factura): void
   + anular(f: Factura): void
@@ -53,14 +54,14 @@ class ListaParaEmitir {
   + emitir(f)
 }
 class Emitida {
-  + registrarCobroVerificado(f, c)
+  + marcarPagada(f, conciliacion)
   + marcarVencida(f)
   + rectificar(f)
   + anular(f)
   + declararIncobrable(f)
 }
 class Vencida {
-  + registrarCobroVerificado(f, c)
+  + marcarPagada(f, conciliacion)
   + rectificar(f)
   + anular(f)
   + declararIncobrable(f)

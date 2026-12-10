@@ -35,14 +35,14 @@ Este documento aplica cuatro patrones al diseño de la Entrega 2. Cada uno resue
 Con el enumerado, cada operación nueva (`rectificar()`, `anular()`, `declararIncobrable()`…) tendría que empezar con un `switch` sobre `estado`, y las mismas comprobaciones se repetirían en M4, en M5 (al conciliar) y en M7 (al marcar vencidas). Olvidar un caso en uno de esos `switch` permitiría, por ejemplo, editar una factura emitida o marcar como pagada una factura incobrable, que son justo las dos cosas que RB-15 y RB-22 prohíben.
 
 **Intención y justificación:** State reúne en una clase todo lo que puede hacerse en cada situación. `Factura` delega cada operación en su estado actual y cada estado solo redefine las operaciones que admite; las demás heredan un rechazo con un mensaje de negocio. Así:
-- Cada regla está en un único sitio: la numeración solo en `ListaParaEmitir.emitir()` (RB-14), la edición solo en `Borrador` (RB-15) y el paso a Pagada solo en `Emitida` y `Vencida`, que exigen una `ConciliacionPago` (RB-22).
+- Cada regla está en un único sitio: la numeración solo en `ListaParaEmitir.emitir()` (RB-14), la edición solo en `Borrador` (RB-15) y el paso a Pagada solo en `Emitida.marcarPagada()` y `Vencida.marcarPagada()`, que exigen una `ConciliacionPago` (RB-22). `marcarPagada(conciliacion)` ya existía en `Factura` desde la revisión posterior al feedback de la Entrega 2; con el patrón, `Factura` la delega en su estado.
 - Añadir una operación obliga a decidir explícitamente en qué estados se permite; por defecto, en ninguno.
 - Favorece la cohesión y el principio abierto-cerrado: un estado nuevo es una clase nueva, sin tocar las demás.
 
 La alternativa sencilla (el `switch` sobre el enumerado) es aceptable con dos o tres estados; con nueve estados y diez operaciones deja noventa combinaciones repartidas por varios módulos.
 
 Fuera del patrón quedan, a propósito, dos situaciones:
-- El estado de entrega (`estadoEntrega`, D1) es independiente del ciclo de vida: una factura Emitida puede estar Entregada, Parcial, Fallida o Pendiente.
+- El estado de entrega (`estadoEntrega`, D1) es independiente del ciclo de vida: una factura Emitida puede estar Entregada, Parcial, Fallida o Pendiente. Lo calcula `recalcularEstadoEntrega()`, que no pasa por los estados.
 - «En disputa» y «Seguimiento pausado» (FR-61) pausan los recordatorios sin alterar el saldo, y en la Entrega 2 se modelan con `IncidenciaFacturacion.pausarRecordatorios()`, no como estados de la factura.
 
 **Participantes:**
@@ -64,7 +64,7 @@ Transiciones que admite cada estado, según FR-50, CU-22, CU-27, CU-28, CU-33, C
 | Pendiente de aprobación | `rechazar(motivo)` | Borrador |
 | Lista para emitir | `emitir()` | Emitida (número, PDF y vencimiento) |
 | Emitida | `marcarVencida()` | Vencida |
-| Emitida, Vencida | `registrarCobroVerificado(conciliación)` | Pagada (RB-22) |
+| Emitida, Vencida | `marcarPagada(conciliación)` | Pagada (RB-22) |
 | Emitida, Vencida | `rectificar()` / `anular()` | Rectificada / Anulada, tras aprobación (CU-28) |
 | Emitida, Vencida | `declararIncobrable()` | Incobrable, tras aprobación (CU-37) |
 
@@ -260,7 +260,7 @@ Lo que cambia es qué se selecciona y qué se hace con cada elemento. Con una so
 ## 3. Evolución del diseño
 | Artefacto anterior | Cambio | Motivo / patrón | Versión o enlace actualizado |
 |---|---|---|---|
-| Diagrama de clases unificado y módulo 4: `Factura` con `estado: EstadoFactura` y tres operaciones | `Factura` delega en `estadoActual: EstadoCicloFactura` y añade las operaciones del ciclo de vida (`editarLineas`, `requiereAprobacion`, `solicitarEmision`, `aprobar`, `rechazar`, `registrarCobroVerificado`, `marcarVencida`, `rectificar`, `anular`, `declararIncobrable`). Se añade la jerarquía `EstadoCicloFactura` con nueve estados concretos. El enumerado `EstadoFactura` se mantiene como código persistido. | PD-01 | [InvoiceH_Diagrama_Clases_Unificado.puml](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml), [modulo4_clases.puml](../../diagrama-de-clase-UML/diagramas-de-clase-UML-por-modulo/modulo4_clases.puml), [fragmento](../sources/PD-01_clases.puml) |
+| Diagrama de clases unificado y módulo 4: `Factura` con `estado: EstadoFactura` y tres operaciones | `Factura` delega en `estadoActual: EstadoCicloFactura` y añade las operaciones del ciclo de vida (`editarLineas`, `requiereAprobacion`, `solicitarEmision`, `aprobar`, `rechazar`, `marcarVencida`, `rectificar`, `anular`, `declararIncobrable`). `marcarPagada(conciliacion)`, que el equipo añadió tras el feedback de la Entrega 2, pasa a delegar en el estado. Se añade la jerarquía `EstadoCicloFactura` con nueve estados concretos. El enumerado `EstadoFactura` se mantiene como código persistido. | PD-01 | [InvoiceH_Diagrama_Clases_Unificado.puml](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml), [modulo4_clases.puml](../../diagrama-de-clase-UML/diagramas-de-clase-UML-por-modulo/modulo4_clases.puml), [fragmento](../sources/PD-01_clases.puml) |
 | Diagrama de clases unificado y módulo 5: `EventoCobro` sin estructura para el conector | Se añaden `ConectorCobros`, la interfaz `FuenteCobros` y los adaptadores de banco y pasarela simulados, en un paquete de integración aparte. `EventoCobro` no cambia. | PD-02a | [InvoiceH_Diagrama_Clases_Unificado.puml](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml), [modulo5_clases.puml](../../diagrama-de-clase-UML/diagramas-de-clase-UML-por-modulo/modulo5_clases.puml), [fragmento](../sources/PD-02_cobros_clases.puml) |
 | Diagrama de clases unificado y módulo 7: `RegistroEnvio` sin contrato con los canales | Se añaden la interfaz `CanalMensajeria`, que devuelve `EstadoEnvio`, y los adaptadores de correo y WhatsApp simulado. | PD-02b | [InvoiceH_Diagrama_Clases_Unificado.puml](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml), [modulo7_clases.puml](../../diagrama-de-clase-UML/diagramas-de-clase-UML-por-modulo/modulo7_clases.puml), [fragmento](../sources/PD-02_mensajeria_clases.puml) |
 | Arquitectura: componentes «Conector de cobros» y «Adaptador de mensajería» | Mismos componentes; su descripción en `arquitectura.md` nombra la interfaz común y los adaptadores. | PD-02a, PD-02b | [arquitectura.md](../../DIAGRAMAS-ER-SEC-ARQ-entrega2/ARQUITECTURA/arquitectura.md) |

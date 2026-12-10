@@ -266,7 +266,7 @@ Todas las acciones entran por la *Interfaz web* y pasan por el *Control de acces
 |---|---|---|---|
 | CU-01 | UI-01 / Iniciar sesión | `Usuario.iniciarSesion()`, `Sesion.comprobarValidez()` (M1); secuencia `CU-01.puml` | UR-01, FR-01, FR-18, FR-19, NFR-04 |
 | CU-01 FA-1 | UI-02 / Cerrar sesión | `Usuario.cerrarSesion()`, `Sesion.cerrarSesion()` (M1) | FR-19 |
-| CU-02 | UI-01 / Enviar enlace, Guardar contraseña | M1 Seguridad, sin operación propia en el UML (ver §7) | FR-72, NFR-04 |
+| CU-02 | UI-01 / Enviar enlace, Guardar contraseña | `Usuario.solicitarRecuperacionContrasena()`, `Usuario.restablecerContrasena()` (añadidas en la Entrega 3, ver §7) | FR-72, NFR-04 |
 | CU-38 | UI-02 / Ver pendientes y abrir un elemento | `NotificacionInterna` y `ReglaAlertaCorporativa.evaluarCondicion()` (M6), filtradas por `AsignacionCliente` (M2) | UR-02, FR-66, NFR-01, NFR-41, NFR-48 |
 | CU-39 | UI-02 / Leída, Atendida, Resuelta | `NotificacionInterna.marcarComoLeida()`, `NotificacionInterna.resolver()` (M6) | FR-27, FR-65, NFR-40, RB-25 |
 | CU-12 | UI-04 / Abrir ficha | `Cliente`, `DatosFiscales`, `ClienteContacto`, `Suscripcion`, `Factura` (consulta); acceso por `AsignacionCliente` | UR-02, FR-16, FR-31 |
@@ -303,5 +303,5 @@ No se documenta ningún contrato adicional. Las pantallas usan las operaciones d
 | La bandeja de administración (D2 / Q-09) no tenía lugar en la interfaz. | Pestaña «Administración» en la bandeja de notificaciones, solo para administradores. |
 | La anonimización podía confundirse con la baja. | Dos bloques separados en UI-07, cada uno con sus botones y su confirmación (CU-17 paso 7). |
 | El estado de entrega podía confundirse con el estado de la factura. | Dos etiquetas distintas en la cabecera de UI-10 y una leyenda de los cuatro estados de entrega. |
-| CU-02 no tiene operación propia en el diagrama de clases de la Entrega 2. | Se señala en §6. Queda para revisar con el equipo si se añade al UML (por ejemplo, en `Usuario`). |
+| CU-02 no tenía operación propia en el diagrama de clases de la Entrega 2. | Corregido: `Usuario` incorpora `solicitarRecuperacionContrasena()` y `restablecerContrasena()` en el diagrama unificado y en el del módulo 1 (ver [entrega2_updated](../entrega2_updated/README.md)). |
 | En `Requisitos V4 ACTUAL.md` hay identificadores repetidos con textos distintos (FR-03, NFR-01 y NFR-02). | Se citan con el significado que les da la ficha del caso de uso. Queda pendiente que el equipo lo corrija en los requisitos. |
