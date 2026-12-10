@@ -1,0 +1,69 @@
+@startuml PD-02_cobros_clases
+!pragma layout smetana
+title PD-02 Adapter (1): conector de cobros a esquema unificado (A-14)
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+
+package "Capa de aplicación: Conector de cobros" {
+  class ConectorCobros <<Cliente>> {
+    - fuentes: List<FuenteCobros>
+    + recogerMovimientos(): void
+  }
+  interface FuenteCobros <<Objetivo>> {
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+  }
+  class AdaptadorBancoSimulado <<Adaptador>> {
+    - banco: BancoSimulado
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+    - traducir(apunte): EventoCobro
+  }
+  class AdaptadorPasarelaSimulada <<Adaptador>> {
+    - pasarela: PasarelaCobrosSimulada
+    + obtenerMovimientos(): List<EventoCobro>
+    + nombreOrigen(): String
+    - traducir(notificacion): EventoCobro
+  }
+}
+
+package "Origen de cobros (externo, simulado)" {
+  class BancoSimulado <<Adaptado>> {
+    + consultarApuntes(): formato propio del banco
+  }
+  class PasarelaCobrosSimulada <<Adaptado>> {
+    + consultarNotificaciones(): formato propio de la pasarela
+  }
+}
+
+package "Módulo 5 - Pagos, Conciliación e Incidencias" {
+  class EventoCobro {
+    - referenciaTransaccion: String
+    - fechaCobro: Date
+    - importe: decimal
+    - divisa: String
+    - origenPago: String
+    - estado: EstadoCobro
+    + registrarCobro(): void
+    + procesarCobro(): void
+  }
+}
+
+ConectorCobros o--> "1..*" FuenteCobros
+FuenteCobros <|.. AdaptadorBancoSimulado
+FuenteCobros <|.. AdaptadorPasarelaSimulada
+AdaptadorBancoSimulado --> BancoSimulado : adapta
+AdaptadorPasarelaSimulada --> PasarelaCobrosSimulada : adapta
+AdaptadorBancoSimulado ..> EventoCobro : crea
+AdaptadorPasarelaSimulada ..> EventoCobro : crea
+ConectorCobros ..> EventoCobro : registrarCobro()
+
+note bottom of FuenteCobros
+  Esquema unificado: referencia, importe,
+  divisa, fecha (en UTC, NFR-50) y origen.
+  Una fuente nueva = un adaptador nuevo;
+  M5 no cambia.
+end note
+@enduml

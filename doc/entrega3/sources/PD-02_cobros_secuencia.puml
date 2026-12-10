@@ -1,0 +1,35 @@
+@startuml PD-02_cobros_secuencia
+title PD-02 Adapter (1): un cobro de la pasarela simulada llega a M5 en el esquema unificado (CU-35)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam maxMessageSize 200
+hide footbox
+autonumber
+
+participant "c: ConectorCobros" as C
+participant "a: AdaptadorPasarelaSimulada" as A
+participant "Pasarela de cobros\n(simulada)" as P
+participant "ev: EventoCobro" as EV
+participant "Módulo 5" as M5
+
+C -> A : obtenerMovimientos()
+A -> P : consultarNotificaciones()
+alt Pasarela no disponible
+  P --> A : error
+  A --> C : error del origen
+  C -> C : reintenta y registra el error\npara el panel de salud (CU-35 FE-2, CU-50)
+else Respuesta en formato propio
+  P --> A : notificaciones (formato de la pasarela)
+  loop Para cada notificación
+    A -> A : traducir(notificación)
+    A -> EV ** : crea con referencia, importe,\ndivisa, fecha UTC y origen
+  end
+  A --> C : List<EventoCobro>
+  loop Para cada EventoCobro
+    C -> EV : registrarCobro()
+    EV -> M5 : ¿referencia ya registrada?\n(si lo está, se ignora: CU-35 FA-1)
+    EV -> EV : procesarCobro()\n(conciliación automática o manual, CU-35)
+  end
+end
+@enduml

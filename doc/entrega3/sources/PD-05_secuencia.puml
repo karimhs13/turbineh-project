@@ -1,0 +1,40 @@
+@startuml PD-05_secuencia
+title PD-05 Template Method: la facturación mensual se reanuda tras una caída sin duplicar facturas (CU-25 FA-1, Q-05)
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam maxMessageSize 200
+hide footbox
+autonumber
+
+participant "Planificador\nde tareas" as PL
+participant "t: FacturacionMensual" as T
+participant "s: Suscripcion" as S
+participant "f: Factura" as F
+participant "IncidenciaFacturacion" as I
+
+PL -> T : ejecutarTarea()
+activate T
+T -> T : comprobarEjecucionPrevia()\n(claveIdempotencia del mes)
+note right: hay una ejecución interrumpida:\nse reanuda en lugar de empezar otra
+T -> T : seleccionarElementos()\nsuscripciones activas, no pausadas,\nsin inicio futuro ni baja efectiva
+loop Para cada suscripción
+  T -> T : yaProcesado(s)\n¿existe factura de ese periodoFacturado?
+  alt Ya facturada antes de la caída
+    T -> T : la omite (NFR-47)
+  else Pendiente
+    T -> T : procesarElemento(s)
+    alt Datos coherentes
+      T -> F ** : crea la factura con la tarifa vigente
+      T -> F : emitirFactura()
+    else Inconsistencia (p. ej. datos fiscales inválidos)
+      T -> T : registrarExcepcion(s, motivo)
+      T -> I : incidencia para el administrador (RB-11)
+      note right: el lote continúa (FR-43, NFR-32)
+    end
+  end
+end
+T -> T : registrarResultado()\nprocesados, creadas y fallidas (FR-78)
+T --> PL : COMPLETADA
+deactivate T
+@enduml
