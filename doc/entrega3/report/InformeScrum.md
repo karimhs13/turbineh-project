@@ -1,5 +1,5 @@
 # Informe Scrum — Entrega 3
-**Equipo:** [nombre] · **Periodo:** [inicio – fin]
+**Equipo:** Grupo Perritos · **Periodo:** [inicio – fin]
 
 ## 1. Identificación del equipo
 | Nombre y apellidos | Rol |

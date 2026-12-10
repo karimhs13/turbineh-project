@@ -10,6 +10,7 @@ Documentación del proyecto de facturación de TurbineH para Análisis y Diseño
 - [Arquitectura, modelo E-R y secuencias de la Entrega 2](doc/DIAGRAMAS-ER-SEC-ARQ-entrega2/)
 - [UML de clases de la Entrega 2](doc/diagrama-de-clase-UML/)
 - [Informe Scrum y tableros de la Entrega 2](doc/InformeScrum_Entrega2.md) · [tableros](doc/Tableros_Entrega2/)
+- [Entrega 3: diseño de la interfaz, patrones, manual e informe Scrum](doc/entrega3/)
 
 ## Documentación de trabajo
 
