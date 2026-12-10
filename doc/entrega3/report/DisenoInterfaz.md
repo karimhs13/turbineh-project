@@ -1,5 +1,5 @@
 # Diseño de la interfaz gráfica
-**Equipo:** [nombre] · **Versión:** [versión]
+**Equipo:** Grupo Perritos · **Versión:** [versión]
 
 ## 1. Contexto de uso
 [Actores, objetivos, dispositivos y entorno de uso; referenciar requisitos y casos de uso existentes.]

@@ -1,5 +1,5 @@
 # Manual de usuario
-**Aplicación:** Turbine · **Equipo:** [nombre] · **Versión:** [versión]
+**Aplicación:** Turbine · **Equipo:** Grupo Perritos · **Versión:** [versión]
 
 ## 1. Introducción
 [Qué permite hacer la aplicación, a quién va dirigida. Indicar que describe el diseño/prototipo si no existe implementación.]

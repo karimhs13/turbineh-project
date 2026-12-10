@@ -1,25 +1,24 @@
 # Entrega 3 — Diseño de la interfaz y documentación
 Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 
-**Equipo:** [nombre]  
+**Equipo:** Grupo Perritos  
 **Fecha prevista:** 11/12/2026
 
-## Organización propuesta
+## Organización
 - `report/`: documentos Markdown y sus versiones PDF finales (el PDF del informe Scrum es obligatorio según §4.6 de la guía).
-- `diagrams/`: diagramas exportados (SVG o PNG).
-- `sources/`: fuentes PlantUML (.puml).
-- `prototipos/`: bocetos exportados y fuentes editables o enlace accesible al prototipo.
-- `entrega2_updated/`: artefactos anteriores modificados, si procede; indicar también las correcciones de Entrega 1 que afecten al diseño, conservando el historial Git.
-- `implementacion/`: solo si se realiza la implementación opcional.
+- `diagrams/`: diagramas exportados (PNG o SVG).
+- `sources/`: fuentes PlantUML (`.puml`).
+- `prototipos/`: bocetos exportados (`UI-xx.png`) y su fuente editable (HTML).
+- `entrega2_updated/`: registro de los artefactos de la Entrega 2 modificados en su sitio (así se conserva el historial Git) y de las correcciones de la Entrega 1 que afectan al diseño.
 
 ## Documentos
 - [Informe Scrum](report/InformeScrum.md)
 - [Diseño de interfaz](report/DisenoInterfaz.md)
 - [Patrones de diseño](report/PatronesDiseno.md)
 - [Manual de usuario](report/ManualUsuario.md)
-- [Implementación opcional](report/ImplementacionOpcional.md) (utilizar solo si procede).
+- [Cambios en artefactos anteriores](entrega2_updated/README.md)
 
-El método de las bolas se gestiona por separado mediante el procedimiento establecido. Sustituir los campos entre corchetes y eliminar los ejemplos e instrucciones que no correspondan. Los ejemplos son ficticios y no constituyen requisitos de Turbine. No inventar funcionalidades: conservar identificadores de entregas anteriores. No se requiere un prototipo ejecutable para documentar la interfaz. Los diagramas de clases y secuencia deben mostrar el diseño concreto, no reproducir sin adaptar los esquemas de teoría.
+No se ha realizado la implementación opcional. El método de las bolas se gestiona por separado mediante el procedimiento establecido.
 
 ## Comprobación antes de entregar
 - [ ] Las pantallas principales y su navegación cubren los casos de uso relevantes, incluidos errores y alternativas.
@@ -27,4 +26,8 @@ El método de las bolas se gestiona por separado mediante el procedimiento estab
 - [ ] El manual corresponde a los bocetos y a las funcionalidades especificadas.
 - [ ] Los documentos enlazan los artefactos y los archivos son legibles y accesibles.
 - [ ] Se han registrado los cambios con respecto a entregas anteriores.
-- [ ] Se incluye el informe Scrum.
+- [ ] Se incluye el informe Scrum (Markdown y PDF).
+- [ ] No queda ningún campo entre corchetes sin rellenar, ni ejemplos de la plantilla, ni `README` de relleno, ni `__MACOSX`.
+- [ ] Todos los identificadores citados (CU, FR, RB, NFR, UI, PD) existen y coinciden con los de entregas anteriores.
+- [ ] Los PNG y SVG de los diagramas modificados están regenerados.
+- [ ] El repositorio es accesible para el profesorado.

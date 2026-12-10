@@ -1,5 +1,5 @@
 # Patrones de diseño
-**Equipo:** [nombre] · **Versión:** [versión]
+**Equipo:** Grupo Perritos · **Versión:** [versión]
 
 ## 1. Resumen
 | ID | Patrón | Categoría | Problema concreto | Elemento afectado |
@@ -32,10 +32,3 @@ Repetir esta ficha por cada aplicación de un patrón (un mismo patrón puede ap
 | Artefacto anterior | Cambio | Motivo / patrón | Versión o enlace actualizado |
 |---|---|---|---|
 | [...] | [...] | PD-XX | [...] |
-
-## 4. Catálogo de referencia (eliminar del informe final)
-- Creacionales: Singleton, Factory Method, Abstract Factory, Builder, Prototype.
-- Estructurales: Adapter, Composite, Decorator, Facade, Proxy, Bridge.
-- Comportamiento: Observer, Strategy, Command, State, Template Method, Mediator, Iterator.
-
-Seleccionar patrones por necesidad, no por cantidad. No se presupone que todos sean aplicables ni que sea obligatorio utilizar uno de cada categoría. El código ejecutable no es necesario para documentar un patrón.
