@@ -12,72 +12,72 @@ skinparam defaultFontSize 12
 
 title InvoiceH · Modelo de datos físico (ER)\nMódulo 3: Suscripciones, Planes y Tarifas
 entity "PLAN_TARIFARIO" as PLAN_TARIFARIO {
-  * id_plan : INTEGER <<PK>>
+  * id_plan : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(100)
-  * periodicidad_base : VARCHAR(20)
-  * tarifa_estandar : NUMERIC(12,2)
-  * vigente : BOOLEAN
+  * nombre : VARCHAR2(100)
+  * periodicidad_base : VARCHAR2(20)
+  * tarifa_estandar : NUMBER(12,2)
+  * vigente : NUMBER(1)
 }
 entity "TRAMO_ANUAL" as TRAMO_ANUAL {
-  * id_tramo : INTEGER <<PK>>
+  * id_tramo : NUMBER(10) <<PK>>
   --
-  * id_plan : INTEGER <<FK>>
-  * umbral_minimo : NUMERIC(14,2)
-    umbral_maximo : NUMERIC(14,2)
-  * tarifa_aplicable : NUMERIC(12,2)
+  * id_plan : NUMBER(10) <<FK>>
+  * umbral_minimo : NUMBER(14,2)
+    umbral_maximo : NUMBER(14,2)
+  * tarifa_aplicable : NUMBER(12,2)
 }
 entity "SUSCRIPCION" as SUSCRIPCION {
-  * id_suscripcion : INTEGER <<PK>>
+  * id_suscripcion : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-  * id_plan : INTEGER <<FK>>
-    id_tramo : INTEGER <<FK>>
+  * id_cliente : NUMBER(10) <<FK>>
+  * id_plan : NUMBER(10) <<FK>>
+    id_tramo : NUMBER(10) <<FK>>
   * fecha_inicio : DATE
     fecha_fin : DATE
     fecha_baja_efectiva : DATE
-    motivo_baja : VARCHAR(255)
-  * estado : VARCHAR(15)
-    condiciones_pago : VARCHAR(255)
-    prorrateo_inicial : NUMERIC(12,2)
-    enlace_contrato : VARCHAR(300)
+    motivo_baja : VARCHAR2(255)
+  * estado : VARCHAR2(15)
+    condiciones_pago : VARCHAR2(255)
+    prorrateo_inicial : NUMBER(12,2)
+    enlace_contrato : VARCHAR2(300)
 }
 entity "HISTORICO_TARIFA" as HISTORICO_TARIFA {
-  * id_historico : INTEGER <<PK>>
+  * id_historico : NUMBER(10) <<PK>>
   --
-  * id_suscripcion : INTEGER <<FK>>
+  * id_suscripcion : NUMBER(10) <<FK>>
   * fecha_inicio_vigencia : DATE
     fecha_fin_vigencia : DATE
-  * importe_tarifa : NUMERIC(12,2)
-    motivo_cambio : VARCHAR(255)
+  * importe_tarifa : NUMBER(12,2)
+    motivo_cambio : VARCHAR2(255)
 }
 entity "PROPUESTA_AJUSTE" as PROPUESTA_AJUSTE {
-  * id_propuesta : INTEGER <<PK>>
+  * id_propuesta : NUMBER(10) <<PK>>
   --
-  * id_suscripcion : INTEGER <<FK>>
-    id_usuario_evaluador : INTEGER <<FK>>
+  * id_suscripcion : NUMBER(10) <<FK>>
+    id_usuario_evaluador : NUMBER(10) <<FK>>
   * fecha_solicitud : DATE
-  * importe_anterior : NUMERIC(12,2)
-  * importe_propuesto : NUMERIC(12,2)
-    fuente_facturacion : VARCHAR(150)
-    motivo : VARCHAR(255)
-  * estado : VARCHAR(15)
+  * importe_anterior : NUMBER(12,2)
+  * importe_propuesto : NUMBER(12,2)
+    fuente_facturacion : VARCHAR2(150)
+    motivo : VARCHAR2(255)
+  * estado : VARCHAR2(15)
 }
 entity "CLIENTE (M2)" as CLIENTE {
-  * id_cliente : INTEGER <<PK>>
+  * id_cliente : NUMBER(10) <<PK>>
 }
 entity "FACTURA (M4)" as FACTURA {
-  * id_factura : INTEGER <<PK>>
+  * id_factura : NUMBER(10) <<PK>>
   --
-    id_suscripcion : INTEGER <<FK>>
+    id_suscripcion : NUMBER(10) <<FK>>
 }
 entity "SOLICITUD_APROBACION (M6)" as SOLICITUD_APROBACION {
-  * id_solicitud : INTEGER <<PK>>
+  * id_solicitud : NUMBER(10) <<PK>>
   --
-    id_propuesta : INTEGER <<FK>>
+    id_propuesta : NUMBER(10) <<FK>>
 }
 entity "USUARIO (M1)" as USUARIO {
-  * id_usuario : INTEGER <<PK>>
+  * id_usuario : NUMBER(10) <<PK>>
 }
 PLAN_TARIFARIO ||--o{ TRAMO_ANUAL : "estructura escalados en"
 PLAN_TARIFARIO ||--o{ SUSCRIPCION : "define modalidad de"

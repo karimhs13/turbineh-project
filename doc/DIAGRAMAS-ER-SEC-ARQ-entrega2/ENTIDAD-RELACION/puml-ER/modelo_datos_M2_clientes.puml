@@ -13,123 +13,123 @@ left to right direction
 
 title InvoiceH · Modelo de datos físico (ER)\nMódulo 2: Clientes y Estructura Comercial
 entity "CLIENTE" as CLIENTE {
-  * id_cliente : INTEGER <<PK>>
+  * id_cliente : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(150)
-    sector : VARCHAR(100)
-  * estado : VARCHAR(25)
-  * favorito : BOOLEAN
+  * nombre : VARCHAR2(150)
+    sector : VARCHAR2(100)
+  * estado : VARCHAR2(25)
+  * favorito : NUMBER(1)
 }
 entity "ASIGNACION_CLIENTE" as ASIGNACION_CLIENTE {
-  * id_cliente : INTEGER <<PK,FK>>
+  * id_cliente : NUMBER(10) <<PK,FK>>
   --
-  * id_usuario : INTEGER <<FK>>
-  * fecha_asignacion : TIMESTAMPTZ
+  * id_usuario : NUMBER(10) <<FK>>
+  * fecha_asignacion : TIMESTAMP WITH TIME ZONE
 }
 entity "SOLICITUD_ANONIMIZACION" as SOLICITUD_ANONIMIZACION {
-  * id_solicitud : INTEGER <<PK>>
+  * id_solicitud : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-    id_persona_contacto : INTEGER <<FK>>
-    id_usuario_confirma : INTEGER <<FK>>
-  * alcance : VARCHAR(10)
-  * documento_solicitud : VARCHAR(300)
+  * id_cliente : NUMBER(10) <<FK>>
+    id_persona_contacto : NUMBER(10) <<FK>>
+    id_usuario_confirma : NUMBER(10) <<FK>>
+  * alcance : VARCHAR2(10)
+  * documento_solicitud : VARCHAR2(300)
   * fecha_solicitud : DATE
-    fecha_confirmacion : TIMESTAMPTZ
-    fecha_ejecucion : TIMESTAMPTZ
-  * estado : VARCHAR(12)
-    campos_anonimizados : VARCHAR(255)
+    fecha_confirmacion : TIMESTAMP WITH TIME ZONE
+    fecha_ejecucion : TIMESTAMP WITH TIME ZONE
+  * estado : VARCHAR2(12)
+    campos_anonimizados : VARCHAR2(255)
 }
 entity "DATOS_FISCALES" as DATOS_FISCALES {
-  * id_cliente : INTEGER <<PK,FK>>
+  * id_cliente : NUMBER(10) <<PK,FK>>
   --
-  * id_fiscal : VARCHAR(40)
-  * razon_social : VARCHAR(200)
-  * direccion_fiscal : VARCHAR(300)
-  * pais : VARCHAR(60)
+  * id_fiscal : VARCHAR2(40)
+  * razon_social : VARCHAR2(200)
+  * direccion_fiscal : VARCHAR2(300)
+  * pais : VARCHAR2(60)
   * divisa : CHAR(3)
 }
 entity "PERSONA_CONTACTO" as PERSONA_CONTACTO {
-  * id_persona_contacto : INTEGER <<PK>>
+  * id_persona_contacto : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(100)
-  * email : VARCHAR(150)
-    telefono : VARCHAR(30)
-  * telefono_valido : BOOLEAN
-  * activo : BOOLEAN
-  * consentimiento : BOOLEAN
-    fecha_anonimizacion : TIMESTAMPTZ
+  * nombre : VARCHAR2(100)
+  * email : VARCHAR2(150)
+    telefono : VARCHAR2(30)
+  * telefono_valido : NUMBER(1)
+  * activo : NUMBER(1)
+  * consentimiento : NUMBER(1)
+    fecha_anonimizacion : TIMESTAMP WITH TIME ZONE
 }
 entity "CLIENTE_CONTACTO" as CLIENTE_CONTACTO {
-  * id_cliente : INTEGER <<PK,FK>>
-  * id_persona_contacto : INTEGER <<PK,FK>>
+  * id_cliente : NUMBER(10) <<PK,FK>>
+  * id_persona_contacto : NUMBER(10) <<PK,FK>>
   --
-  * rol : VARCHAR(30)
+  * rol : VARCHAR2(30)
   * idioma : CHAR(2)
-  * activo : BOOLEAN
-  * consentimiento_whatsapp : BOOLEAN
-    fecha_consentimiento : TIMESTAMPTZ
+  * activo : NUMBER(1)
+  * consentimiento_whatsapp : NUMBER(1)
+    fecha_consentimiento : TIMESTAMP WITH TIME ZONE
 }
 entity "ETIQUETA_OPERATIVA" as ETIQUETA_OPERATIVA {
-  * id_etiqueta : INTEGER <<PK>>
+  * id_etiqueta : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(60) <<UK>>
-    descripcion : VARCHAR(255)
+  * nombre : VARCHAR2(60) <<UK>>
+    descripcion : VARCHAR2(255)
 }
 entity "CLIENTE_ETIQUETA" as CLIENTE_ETIQUETA {
-  * id_cliente : INTEGER <<PK,FK>>
-  * id_etiqueta : INTEGER <<PK,FK>>
+  * id_cliente : NUMBER(10) <<PK,FK>>
+  * id_etiqueta : NUMBER(10) <<PK,FK>>
 }
 entity "CENTRO_COSTE" as CENTRO_COSTE {
-  * id_centro_coste : INTEGER <<PK>>
+  * id_centro_coste : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-  * nombre : VARCHAR(100)
-    descripcion : VARCHAR(255)
+  * id_cliente : NUMBER(10) <<FK>>
+  * nombre : VARCHAR2(100)
+    descripcion : VARCHAR2(255)
 }
 entity "DOCUMENTO_ADJUNTO" as DOCUMENTO_ADJUNTO {
-  * id_documento : INTEGER <<PK>>
+  * id_documento : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-    id_factura : INTEGER <<FK>>
-    id_incidencia : INTEGER <<FK>>
-  * nombre : VARCHAR(150)
-  * tipo_archivo : VARCHAR(50)
-  * ruta_archivo : VARCHAR(300)
+  * id_cliente : NUMBER(10) <<FK>>
+    id_factura : NUMBER(10) <<FK>>
+    id_incidencia : NUMBER(10) <<FK>>
+  * nombre : VARCHAR2(150)
+  * tipo_archivo : VARCHAR2(50)
+  * ruta_archivo : VARCHAR2(300)
   * fecha_subida : DATE
 }
 entity "COMENTARIO_INTERNO (M6)" as COMENTARIO_INTERNO {
-  * id_comentario : INTEGER <<PK>>
+  * id_comentario : NUMBER(10) <<PK>>
   --
-    id_cliente : INTEGER <<FK>>
+    id_cliente : NUMBER(10) <<FK>>
 }
 entity "FACTURA (M4)" as FACTURA {
-  * id_factura : INTEGER <<PK>>
+  * id_factura : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
+  * id_cliente : NUMBER(10) <<FK>>
 }
 entity "INCIDENCIA_FACTURACION (M5)" as INCIDENCIA_FACTURACION {
-  * id_incidencia : INTEGER <<PK>>
+  * id_incidencia : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
+  * id_cliente : NUMBER(10) <<FK>>
 }
 entity "PRESUPUESTO (M4)" as PRESUPUESTO {
-  * id_presupuesto : INTEGER <<PK>>
+  * id_presupuesto : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
+  * id_cliente : NUMBER(10) <<FK>>
 }
 entity "REGISTRO_ENVIO (M7)" as REGISTRO_ENVIO {
-  * id_envio : INTEGER <<PK>>
+  * id_envio : NUMBER(10) <<PK>>
   --
-    id_persona_contacto : INTEGER <<FK>>
+    id_persona_contacto : NUMBER(10) <<FK>>
 }
 entity "SUSCRIPCION (M3)" as SUSCRIPCION {
-  * id_suscripcion : INTEGER <<PK>>
+  * id_suscripcion : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
+  * id_cliente : NUMBER(10) <<FK>>
 }
 entity "USUARIO (M1)" as USUARIO {
-  * id_usuario : INTEGER <<PK>>
+  * id_usuario : NUMBER(10) <<PK>>
 }
 CLIENTE ||--o| ASIGNACION_CLIENTE : "es gestionado por"
 USUARIO ||--o{ ASIGNACION_CLIENTE : "gestiona cartera"

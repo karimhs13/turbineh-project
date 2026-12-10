@@ -12,123 +12,123 @@ skinparam defaultFontSize 12
 
 title InvoiceH · Modelo de datos físico (ER)\nMódulo 4: Facturación y Documentos Contables
 entity "SERIE_NUMERACION" as SERIE_NUMERACION {
-  * id_serie : INTEGER <<PK>>
+  * id_serie : NUMBER(10) <<PK>>
   --
-  * anio : SMALLINT
-  * tipo_documento : VARCHAR(30)
-  * prefijo : VARCHAR(10)
-  * ultimo_numero : INTEGER
+  * anio : NUMBER(5)
+  * tipo_documento : VARCHAR2(30)
+  * prefijo : VARCHAR2(10)
+  * ultimo_numero : NUMBER(10)
 }
 entity "TASA_CAMBIO_HISTORICA" as TASA_CAMBIO_HISTORICA {
-  * id_tasa : INTEGER <<PK>>
+  * id_tasa : NUMBER(10) <<PK>>
   --
   * divisa_origen : CHAR(3)
   * divisa_destino : CHAR(3)
-  * tasa_cambio : NUMERIC(18,8)
+  * tasa_cambio : NUMBER(18,8)
   * fecha_registro : DATE
 }
 entity "CONCEPTO_CATALOGO" as CONCEPTO_CATALOGO {
-  * id_concepto : INTEGER <<PK>>
+  * id_concepto : NUMBER(10) <<PK>>
   --
-  * nombre : VARCHAR(100)
-    descripcion : VARCHAR(255)
-  * precio_base : NUMERIC(14,2)
-  * activo : BOOLEAN
+  * nombre : VARCHAR2(100)
+    descripcion : VARCHAR2(255)
+  * precio_base : NUMBER(14,2)
+  * activo : NUMBER(1)
 }
 entity "PRESUPUESTO" as PRESUPUESTO {
-  * id_presupuesto : INTEGER <<PK>>
+  * id_presupuesto : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-  * numero_presupuesto : VARCHAR(30) <<UK>>
+  * id_cliente : NUMBER(10) <<FK>>
+  * numero_presupuesto : VARCHAR2(30) <<UK>>
   * fecha_creacion : DATE
   * fecha_validez : DATE
-  * estado : VARCHAR(15)
-  * importe_total : NUMERIC(14,2)
-    evidencia_aceptacion : VARCHAR(300)
+  * estado : VARCHAR2(15)
+  * importe_total : NUMBER(14,2)
+    evidencia_aceptacion : VARCHAR2(300)
 }
 entity "FACTURA" as FACTURA {
-  * id_factura : INTEGER <<PK>>
+  * id_factura : NUMBER(10) <<PK>>
   --
-  * id_cliente : INTEGER <<FK>>
-    id_suscripcion : INTEGER <<FK>>
-    id_serie : INTEGER <<FK>>
-    id_presupuesto : INTEGER <<FK,UK>>
-    id_tasa_cambio : INTEGER <<FK>>
-    numero_factura : VARCHAR(30)
+  * id_cliente : NUMBER(10) <<FK>>
+    id_suscripcion : NUMBER(10) <<FK>>
+    id_serie : NUMBER(10) <<FK>>
+    id_presupuesto : NUMBER(10) <<FK,UK>>
+    id_tasa_cambio : NUMBER(10) <<FK>>
+    numero_factura : VARCHAR2(30)
     fecha_emision : DATE
     fecha_vencimiento : DATE
     periodo_facturado : DATE
-  * estado : VARCHAR(22)
-  * estado_entrega : VARCHAR(10)
-  * tipo : VARCHAR(15)
-  * datos_fiscales_emision : TEXT
-    categoria : VARCHAR(100)
+  * estado : VARCHAR2(22)
+  * estado_entrega : VARCHAR2(10)
+  * tipo : VARCHAR2(15)
+  * datos_fiscales_emision : CLOB
+    categoria : VARCHAR2(100)
   * divisa : CHAR(3)
-  * importe_total : NUMERIC(14,2)
-    ruta_pdf : VARCHAR(300)
+  * importe_total : NUMBER(14,2)
+    ruta_pdf : VARCHAR2(300)
 }
 entity "LINEA_FACTURA" as LINEA_FACTURA {
-  * id_linea : INTEGER <<PK>>
+  * id_linea : NUMBER(10) <<PK>>
   --
-    id_factura : INTEGER <<FK>>
-    id_presupuesto : INTEGER <<FK>>
-    id_concepto : INTEGER <<FK>>
-  * descripcion : VARCHAR(255)
-  * cantidad : NUMERIC(12,3)
-  * precio_unitario : NUMERIC(14,2)
-    descuento : NUMERIC(5,2)
-  * porcentaje_impuesto : NUMERIC(5,2)
+    id_factura : NUMBER(10) <<FK>>
+    id_presupuesto : NUMBER(10) <<FK>>
+    id_concepto : NUMBER(10) <<FK>>
+  * descripcion : VARCHAR2(255)
+  * cantidad : NUMBER(12,3)
+  * precio_unitario : NUMBER(14,2)
+    descuento : NUMBER(5,2)
+  * porcentaje_impuesto : NUMBER(5,2)
 }
 entity "FACTURA_RECTIFICATIVA" as FACTURA_RECTIFICATIVA {
-  * id_rectificativa : INTEGER <<PK>>
+  * id_rectificativa : NUMBER(10) <<PK>>
   --
-  * id_factura : INTEGER <<FK>>
-  * numero_rectificativa : VARCHAR(30) <<UK>>
+  * id_factura : NUMBER(10) <<FK>>
+  * numero_rectificativa : VARCHAR2(30) <<UK>>
   * fecha_emision : DATE
-  * motivo : VARCHAR(255)
-  * importe_rectificacion : NUMERIC(14,2)
-  * tipo_rectificacion : VARCHAR(10)
+  * motivo : VARCHAR2(255)
+  * importe_rectificacion : NUMBER(14,2)
+  * tipo_rectificacion : VARCHAR2(10)
 }
 entity "CLIENTE (M2)" as CLIENTE {
-  * id_cliente : INTEGER <<PK>>
+  * id_cliente : NUMBER(10) <<PK>>
 }
 entity "COMENTARIO_INTERNO (M6)" as COMENTARIO_INTERNO {
-  * id_comentario : INTEGER <<PK>>
+  * id_comentario : NUMBER(10) <<PK>>
   --
-    id_factura : INTEGER <<FK>>
+    id_factura : NUMBER(10) <<FK>>
 }
 entity "CONCILIACION_PAGO (M5)" as CONCILIACION_PAGO {
-  * id_conciliacion : INTEGER <<PK>>
+  * id_conciliacion : NUMBER(10) <<PK>>
   --
-  * id_factura : INTEGER <<FK>>
+  * id_factura : NUMBER(10) <<FK>>
 }
 entity "DOCUMENTO_ADJUNTO (M2)" as DOCUMENTO_ADJUNTO {
-  * id_documento : INTEGER <<PK>>
+  * id_documento : NUMBER(10) <<PK>>
   --
-    id_factura : INTEGER <<FK>>
+    id_factura : NUMBER(10) <<FK>>
 }
 entity "EXPEDIENTE_INCOBRABLE (M5)" as EXPEDIENTE_INCOBRABLE {
-  * id_expediente : INTEGER <<PK>>
+  * id_expediente : NUMBER(10) <<PK>>
   --
-  * id_factura : INTEGER <<FK>>
+  * id_factura : NUMBER(10) <<FK>>
 }
 entity "INCIDENCIA_FACTURACION (M5)" as INCIDENCIA_FACTURACION {
-  * id_incidencia : INTEGER <<PK>>
+  * id_incidencia : NUMBER(10) <<PK>>
   --
-    id_factura : INTEGER <<FK>>
+    id_factura : NUMBER(10) <<FK>>
 }
 entity "REGISTRO_ENVIO (M7)" as REGISTRO_ENVIO {
-  * id_envio : INTEGER <<PK>>
+  * id_envio : NUMBER(10) <<PK>>
   --
-    id_factura : INTEGER <<FK>>
+    id_factura : NUMBER(10) <<FK>>
 }
 entity "SOLICITUD_APROBACION (M6)" as SOLICITUD_APROBACION {
-  * id_solicitud : INTEGER <<PK>>
+  * id_solicitud : NUMBER(10) <<PK>>
   --
-    id_factura : INTEGER <<FK>>
+    id_factura : NUMBER(10) <<FK>>
 }
 entity "SUSCRIPCION (M3)" as SUSCRIPCION {
-  * id_suscripcion : INTEGER <<PK>>
+  * id_suscripcion : NUMBER(10) <<PK>>
 }
 FACTURA |o--o{ DOCUMENTO_ADJUNTO : "tiene adjuntos"
 SERIE_NUMERACION |o--o{ FACTURA : "numera"

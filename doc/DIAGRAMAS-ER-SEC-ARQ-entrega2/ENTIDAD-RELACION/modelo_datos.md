@@ -1,7 +1,7 @@
 # Modelo físico de datos
 
 ## Alcance
-Modelo físico entidad–relación (notación IE / patas de gallo) de **InvoiceH (TurbineH)**: **50 tablas y 70 relaciones** repartidas en los 7 módulos de negocio. Cubre los 54 casos de uso de la Entrega 1 y está derivado del diagrama de clases del grupo (véase `diagrama_clases.md`). Los **tipos de dato son genéricos** (INTEGER, VARCHAR, NUMERIC, DATE, TIMESTAMPTZ, BOOLEAN, TEXT); no se ha elegido gestor de base de datos concreto.
+Modelo físico entidad–relación (notación IE / patas de gallo) de **InvoiceH (TurbineH)**: **50 tablas y 70 relaciones** repartidas en los 7 módulos de negocio. Cubre los 54 casos de uso de la Entrega 1 y está derivado del diagrama de clases del grupo (véase `diagrama_clases.md`). El gestor de base de datos elegido por el grupo es **Oracle**, y los tipos de dato son los suyos: `NUMBER(10)` para claves y enteros, `NUMBER(5)` para años y contadores pequeños, `NUMBER(p,s)` para importes y porcentajes, `VARCHAR2(n)` y `CHAR(n)` para texto, `CLOB` para textos largos, y `DATE` y `TIMESTAMP WITH TIME ZONE` para fechas. Los indicadores sí/no son `NUMBER(1)` con los valores 0 y 1, para que el esquema sirva también en versiones de Oracle anteriores a la 23ai, que no admiten `BOOLEAN` en columnas.
 
 Se entrega en dos niveles de detalle, porque el modelo completo es demasiado grande para leerse en una página:
 
