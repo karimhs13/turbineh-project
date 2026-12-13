@@ -54,92 +54,95 @@
 }
 
 :root {
-    /* Tema cálido: el calor viene de los neutros (papel, piedra, tinta); el acento es petróleo. */
-    --background: #FAF9F7;
-    --foreground: #2A2622;
+    /* Paleta Ocean Depths (#D7F9EE, #36D9C6, #0D7F7B, #062A4A) con neutros fríos a juego.
+       Verde, ámbar y rojo se mantienen como colores de estado: cobrado, aviso y vencido. */
+    --background: #F5F8F8;
+    --foreground: #0B1F2E;
     --card: #FFFFFF;
-    --card-foreground: #2A2622;
+    --card-foreground: #0B1F2E;
     --popover: #FFFFFF;
-    --popover-foreground: #2A2622;
-    --primary: #1E5A57;
-    --primary-foreground: #F7FBFA;
-    --secondary: #ECE8E1;
-    --secondary-foreground: #2A2622;
-    --muted: #F1EEE9;
-    --muted-foreground: #6E655C;
-    --accent: #E6EFEE;
-    --accent-foreground: #1E5A57;
+    --popover-foreground: #0B1F2E;
+    --primary: #0D7F7B;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E7EFF0;
+    --secondary-foreground: #0B1F2E;
+    --muted: #EDF3F3;
+    --muted-foreground: #56676F;
+    --accent: #D7F9EE;
+    --accent-foreground: #075E5B;
     --destructive: #A8432F;
-    --border: #E3DED6;
-    --input: #D9D3C9;
-    --ring: #1E5A57;
-    --bien: #4F7A3A;
+    --border: #DCE5E6;
+    --input: #CFDBDD;
+    --ring: #0D7F7B;
+    --bien: #2F7D4F;
     --aviso: #B7791F;
     --aviso-texto: #8A5A12;
-    --graf-cobrado: #0B7A6F;
-    --graf-facturado: #9A8F82;
-    --graf-relleno: 0.28;
-    --serie-facturado: #8B6BD1;
-    --serie-cobrado: #108F82;
     --mal: #A8432F;
-    --chart-1: #1E5A57;
-    --chart-2: #4F7A3A;
+    --graf-facturado: #36D9C6;
+    --graf-cobrado: #062A4A;
+    --graf-objetivo: #0D7F7B;
+    --graf-acento: #0D7F7B;
+    --graf-suave: #D7F9EE;
+    --graf-relleno: 0.28;
+    --chart-1: #0D7F7B;
+    --chart-2: #36D9C6;
     --chart-3: #B7791F;
     --chart-4: #A8432F;
-    --chart-5: #6E655C;
+    --chart-5: #56676F;
     --radius: 0.5rem;
-    --sidebar: #ECE8E1;
-    --sidebar-foreground: #2A2622;
-    --sidebar-primary: #1E5A57;
-    --sidebar-primary-foreground: #F7FBFA;
-    --sidebar-accent: #E0DAD0;
-    --sidebar-accent-foreground: #2A2622;
-    --sidebar-border: #DDD7CD;
-    --sidebar-ring: #1E5A57;
+    --sidebar: #EAF1F1;
+    --sidebar-foreground: #0B1F2E;
+    --sidebar-primary: #0D7F7B;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #DDE8E9;
+    --sidebar-accent-foreground: #0B1F2E;
+    --sidebar-border: #D6E1E2;
+    --sidebar-ring: #0D7F7B;
 }
 
 .dark {
-    /* Tema oscuro cálido: los mismos papeles que el claro, sin negro puro. */
-    --background: #1B1916;
-    --foreground: #ECE6DD;
-    --card: #23201C;
-    --card-foreground: #ECE6DD;
-    --popover: #26231F;
-    --popover-foreground: #ECE6DD;
-    --primary: #6BBDB5;
-    --primary-foreground: #0E2422;
-    --secondary: #2D2A25;
-    --secondary-foreground: #ECE6DD;
-    --muted: #2A2723;
-    --muted-foreground: #A69D92;
-    --accent: #1F3432;
-    --accent-foreground: #94D4CD;
+    /* Oscuro: casi negro con un matiz azul marino, más profundo que antes. */
+    --background: #050C12;
+    --foreground: #E3EDEF;
+    --card: #0A151E;
+    --card-foreground: #E3EDEF;
+    --popover: #0D1A25;
+    --popover-foreground: #E3EDEF;
+    --primary: #36D9C6;
+    --primary-foreground: #062A4A;
+    --secondary: #0F1E2A;
+    --secondary-foreground: #E3EDEF;
+    --muted: #0E1B26;
+    --muted-foreground: #8DA0AA;
+    --accent: #0A2E33;
+    --accent-foreground: #7FE9DC;
     --destructive: #E07A63;
-    --border: #36322C;
-    --input: #403B34;
-    --ring: #6BBDB5;
-    --bien: #8DBF75;
+    --border: #162836;
+    --input: #1C3242;
+    --ring: #36D9C6;
+    --bien: #6CC48E;
     --aviso: #E0A84A;
     --aviso-texto: #E8B865;
-    --graf-cobrado: #6BBDB5;
-    --graf-facturado: #A69D92;
-    --graf-relleno: 0.22;
-    --serie-facturado: #9A7FE0;
-    --serie-cobrado: #2AAE9C;
     --mal: #E58A74;
-    --chart-1: #6BBDB5;
-    --chart-2: #8DBF75;
+    --graf-facturado: #36D9C6;
+    --graf-cobrado: #D7F9EE;
+    --graf-objetivo: #36D9C6;
+    --graf-acento: #0D7F7B;
+    --graf-suave: #062A4A;
+    --graf-relleno: 0.22;
+    --chart-1: #36D9C6;
+    --chart-2: #0D7F7B;
     --chart-3: #E0A84A;
     --chart-4: #E58A74;
-    --chart-5: #A69D92;
-    --sidebar: #201E1A;
-    --sidebar-foreground: #ECE6DD;
-    --sidebar-primary: #6BBDB5;
-    --sidebar-primary-foreground: #0E2422;
-    --sidebar-accent: #2C2925;
-    --sidebar-accent-foreground: #ECE6DD;
-    --sidebar-border: #312D28;
-    --sidebar-ring: #6BBDB5;
+    --chart-5: #8DA0AA;
+    --sidebar: #07111A;
+    --sidebar-foreground: #E3EDEF;
+    --sidebar-primary: #36D9C6;
+    --sidebar-primary-foreground: #062A4A;
+    --sidebar-accent: #0F1F2C;
+    --sidebar-accent-foreground: #E3EDEF;
+    --sidebar-border: #13232F;
+    --sidebar-ring: #36D9C6;
 }
 
 @layer base {
@@ -159,7 +162,13 @@
 @layer base {
   .num { font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  /* Movimiento reducido: sin desplazamientos ni escalas, pero los fundidos de opacidad se mantienen para que el cambio se perciba. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-property: opacity, color, background-color, border-color !important; scroll-behavior: auto !important; }
+    .entrar, .entrar-rapido, .recien [data-slot="sidebar-container"], .recien [data-slot="sidebar-inset"] > header, .recien #contenido > .entrar { animation-name: aparecer !important; }
+    .llenar { animation: none !important; }
+    .fila-sale.saliendo > * { transform: none !important; }
+  }
 }
 
 @layer components {
@@ -178,6 +187,31 @@
   .entrar-rapido { animation: entrar 160ms var(--ease-salida) both; }
   .llenar { transform-origin: left center; animation: llenar 700ms var(--ease-salida) both; }
 }
+/* 1. Línea de vida: el color de los tramos cambia con el estado (cobrada → verde, anulada → gris). */
+.tramo-vida { transition: background-color 300ms var(--ease-salida); }
+
+/* 2. Pulsación de botones: escala sutil. */
+[data-slot="button"] { transition-property: color, background-color, border-color, box-shadow, opacity, transform; transition-duration: 160ms; transition-timing-function: var(--ease-salida); }
+
+/* 3. Confirmación en el propio botón tras descargar. */
+@keyframes hecho-entra { from { opacity: 0; transform: scale(0.9); } }
+.hecho-entra { animation: hecho-entra 200ms var(--ease-salida) both; }
+
+/* 4. Fila que sale de una lista: se desvanece y se desliza; después se cierra su hueco. */
+.fila-sale { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 200ms var(--ease-salida) 180ms; }
+.fila-sale > * { min-height: 0; overflow: hidden; transition: opacity 180ms ease-out, transform 180ms ease-out; }
+.fila-sale.saliendo { grid-template-rows: 0fr; }
+.fila-sale.saliendo > * { opacity: 0; transform: translateX(8px); }
+
+/* 5. Mantener pulsado para confirmar: el relleno avanza mientras se pulsa y vuelve rápido al soltar. */
+.mantener-relleno { clip-path: inset(0 100% 0 0); transition: clip-path 200ms var(--ease-salida); }
+.mantener[data-pulsando] .mantener-relleno { clip-path: inset(0 0 0 0); transition: clip-path 1200ms linear; }
+
+/* 6. Estado vacío con logro: el visto se dibuja. */
+@keyframes trazo { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.visto-trazo { stroke-dasharray: 24; animation: trazo 400ms var(--ease-salida) 80ms both; }
+@keyframes aparecer { from { opacity: 0; } }
+
 @layer base {
   a, button, [data-slot="table-row"] { transition-property: color, background-color, border-color, box-shadow, opacity; transition-duration: 120ms; transition-timing-function: ease-out; }
 }
@@ -190,4 +224,12 @@
   .recien [data-slot="sidebar-container"] { animation: menu-entra 380ms var(--ease-salida) both; }
   .recien [data-slot="sidebar-inset"] > header { animation: entrar 320ms var(--ease-salida) 80ms both; }
   .recien #contenido > .entrar { animation: entrar 420ms var(--ease-salida) 160ms both; }
+}
+
+
+/* Barras del dashboard: se iluminan un poco al pasar el cursor. */
+.barra-luz { transition: filter 150ms var(--ease-salida); }
+@media (hover: hover) and (pointer: fine) {
+  .barra-luz:hover, tr:hover .barra-luz { filter: brightness(1.18) saturate(1.1); }
+  .dark .barra-luz:hover, .dark tr:hover .barra-luz { filter: brightness(1.3); }
 }

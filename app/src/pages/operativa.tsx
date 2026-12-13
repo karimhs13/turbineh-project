@@ -6,7 +6,7 @@ import { toast } from "sonner"
 import { useCartera, useStore } from "@/data/store"
 import { dinero, descargarCSV, diasEntre, fecha, pendiente, redondear, total } from "@/lib/negocio"
 import { auditar, periodoCerrado, solicitar } from "@/lib/acciones"
-import { Cabecera, Estado } from "@/components/comun"
+import { BotonDescarga, Cabecera, Estado } from "@/components/comun"
 import { Tabla, Campo, Selector } from "@/pages/admin"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -88,7 +88,7 @@ export function Informes() {
       <Cabecera titulo="Informes" sub="Solo se exportan los datos de tu cartera; cada exportación queda registrada." />
       <section className="mb-6 grid max-w-2xl gap-3 rounded-lg border bg-card p-4 sm:grid-cols-[1fr_auto] sm:items-end">
         <Campo id="it" label="Informe"><Selector id="it" value={tipo} onChange={(e) => setTipo(e.target.value)}><option value="pendientes">Facturas pendientes de cobro</option><option value="clientes">Clientes</option></Selector></Campo>
-        <Button onClick={generar}>Generar CSV</Button>
+        <BotonDescarga onClick={generar}>Generar CSV</BotonDescarga>
       </section>
       <h2 className="mb-3 font-semibold">Mis exportaciones</h2>
       <Tabla vacio="Todavía no has exportado nada" cab={["Fecha", "Informe", "Filas", "Formato", "Estado"]} filas={mias.map((e) => [fecha(e.fecha), e.pantalla, e.filas, e.formato, <Estado texto="Completado" tono="bien" />])} />
@@ -97,12 +97,12 @@ export function Informes() {
           <h2 className="font-semibold">Paquete para la gestoría (CU-45)</h2>
           <div className="mt-3 flex flex-wrap items-end gap-2">
             <Campo id="gp" label="Periodo"><Selector id="gp" value={periodo} onChange={(e) => setPeriodo(e.target.value)} style={{ width: "14rem" }}>{datos.periodos.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}</Selector></Campo>
-            <Button disabled={!delPeriodo.length} onClick={() => {
+            <BotonDescarga disabled={!delPeriodo.length} hecho="Paquete generado" onClick={() => {
               const nom = datos.periodos.find((p) => p.id === periodo)!.nombre
               descargarCSV(`gestoria-${periodo}.csv`, [["Factura", "Fecha", "Cliente", "NIF", "Base", "Total", "Estado"], ...delPeriodo.map((f) => { const k = datos.clientes.find((x) => x.id === f.cliente)!; return [f.numero!, f.emision!, k.razonSocial, k.cif, redondear(total(f) / 1.21), total(f), f.estado] })])
               actualizar((d) => { const v = d.paquetes.filter((p) => p.periodo === nom).length + 1; d.paquetes.unshift({ id: "pk" + Date.now(), periodo: nom, version: v, fecha: d.config.hoy }); auditar(d, usuario!.id, "Paquete de gestoría generado", nom, `versión ${v}`) })
               toast.success("Paquete generado")
-            }}>Generar paquete</Button>
+            }}>Generar paquete</BotonDescarga>
           </div>
           {!delPeriodo.length && <p className="mt-2 text-sm text-muted-foreground">Un periodo sin facturas no genera paquete.</p>}
           <ul className="mt-3 text-sm text-muted-foreground">{datos.paquetes.map((p) => <li key={p.id}>{p.periodo} · versión {p.version} · {fecha(p.fecha)}</li>)}</ul>

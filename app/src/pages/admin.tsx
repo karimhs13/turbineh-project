@@ -5,7 +5,7 @@ import { toast } from "sonner"
 import { useStore } from "@/data/store"
 import { dinero, fecha } from "@/lib/negocio"
 import { auditar, solicitar } from "@/lib/acciones"
-import { Cabecera, Estado, Vacio } from "@/components/comun"
+import { BotonMantener, Cabecera, Estado, Vacio } from "@/components/comun"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -92,7 +92,7 @@ export function Usuarios() {
           </Campo>
           <DialogFooter>
             <Button variant="outline" onClick={() => setBaja(null)}>Cancelar</Button>
-            <Button disabled={!destino} onClick={() => { cambio("Usuario desactivado", baja!, (d) => { d.usuarios.find((x) => x.id === baja)!.activo = false; d.clientes.filter((c) => c.responsable === baja).forEach((c) => { c.responsable = destino }) }, `Clientes reasignados a ${destino}`); setBaja(null) }}>Desactivar y reasignar</Button>
+            <BotonMantener disabled={!destino} onConfirmar={() => { cambio("Usuario desactivado", baja!, (d) => { d.usuarios.find((x) => x.id === baja)!.activo = false; d.clientes.filter((c) => c.responsable === baja).forEach((c) => { c.responsable = destino }) }, `Clientes reasignados a ${destino}`); setBaja(null) }}>Mantén pulsado para desactivar</BotonMantener>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -394,7 +394,9 @@ export function Salud() {
           {c?.estado === "VERIFICADA" && <Campo id="ent" label="Entorno"><Selector id="ent" value={entorno} onChange={(e) => setEntorno(e.target.value)}><option value="pruebas">Pruebas</option><option value="produccion">Producción</option></Selector></Campo>}
           <DialogFooter>
             <Button variant="outline" onClick={() => setCopia(null)}>Cerrar</Button>
-            {c?.estado === "VERIFICADA" && <Button onClick={() => { cambio(`Copia restaurada en ${entorno}`, `Copia ${c.fecha}`, () => {}, "Restauración manual"); setCopia(null) }}>Confirmar restauración</Button>}
+            {c?.estado === "VERIFICADA" && (entorno === "produccion"
+              ? <BotonMantener onConfirmar={() => { cambio("Copia restaurada en producción", `Copia ${c.fecha}`, () => {}, "Restauración manual"); setCopia(null) }}>Mantén pulsado para restaurar en producción</BotonMantener>
+              : <Button onClick={() => { cambio("Copia restaurada en pruebas", `Copia ${c.fecha}`, () => {}, "Restauración manual"); setCopia(null) }}>Restaurar en pruebas</Button>)}
           </DialogFooter>
         </DialogContent>
       </Dialog>

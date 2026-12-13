@@ -43,6 +43,9 @@ export function Aprobaciones() {
   const [motivo, setMotivo] = React.useState("")
   const pendientes = datos.aprobaciones.filter((a) => a.estado === "PENDIENTE")
   const mias = datos.aprobaciones.filter((a) => a.solicitante === usuario!.id)
+  const [saliendo, setSaliendo] = React.useState<string | null>(null)
+  // La fila se desvanece y cierra su hueco (≈380 ms) y entonces se resuelve; así no salta la lista.
+  const resolverConSalida = (id: string, ok: boolean, comentario = "") => { setSaliendo(id); window.setTimeout(() => { resolver(id, ok, comentario); setSaliendo(null) }, 380) }
   const resolver = (id: string, ok: boolean, comentario = "") => {
     let otra = false
     actualizar((d) => {
@@ -70,13 +73,13 @@ export function Aprobaciones() {
           <TabsTrigger value="mias">Mis solicitudes ({mias.length})</TabsTrigger>
         </TabsList>
         {esAdmin && <TabsContent value="pend" className="mt-4">
-          {pendientes.length === 0 ? <Vacio titulo="No hay nada que aprobar" /> : (
-            <ul className="space-y-3">
+          {pendientes.length === 0 ? <Vacio logro titulo="No hay nada que aprobar">Todas las solicitudes están resueltas.</Vacio> : (
+            <ul>
               {pendientes.map((a) => {
                 const { f, c } = objeto(a)
                 const propia = a.solicitante === usuario!.id
                 return (
-                  <li key={a.id} className="rounded-lg border bg-card p-5">
+                  <li key={a.id} className={cn("fila-sale", saliendo === a.id && "saliendo")}><div className="pb-3"><div className="rounded-lg border bg-card p-5">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <span className="mr-2 text-xs font-medium text-muted-foreground uppercase">{TIPO_AP[a.tipo ?? "EMISION"]}</span>
@@ -89,10 +92,11 @@ export function Aprobaciones() {
                       <p className="mt-4 text-sm text-aviso-texto">La pediste tú: otro administrador tiene que resolverla.</p>
                     ) : (
                       <div className="mt-4 flex gap-2">
-                        <Button onClick={() => resolver(a.id, true)}>Aprobar</Button>
+                        <Button disabled={saliendo === a.id} onClick={() => resolverConSalida(a.id, true)}>Aprobar</Button>
                         <Button variant="outline" onClick={() => { setRechazo(a.id); setMotivo("") }}>Rechazar</Button>
                       </div>
                     )}
+                  </div></div>
                   </li>
                 )
               })}
@@ -119,7 +123,7 @@ export function Aprobaciones() {
           <div className="space-y-1.5"><Label htmlFor="rmotivo">Motivo</Label><Textarea id="rmotivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} /></div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setRechazo(null)}>Cancelar</Button>
-            <Button disabled={!motivo.trim()} onClick={() => { resolver(rechazo!, false, motivo.trim()); setRechazo(null) }}>Rechazar</Button>
+            <Button disabled={!motivo.trim()} onClick={() => { resolverConSalida(rechazo!, false, motivo.trim()); setRechazo(null) }}>Rechazar</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -261,7 +265,7 @@ export function Avisos() {
         <Button variant="outline" onClick={() => marcar(mios.map((a) => a.id))}>Marcar todos como leídos</Button>
       </Cabecera>
       <div className="mb-4 flex items-center gap-2 text-sm"><Switch id="sl" checked={soloSinLeer} onCheckedChange={setSoloSinLeer} /><Label htmlFor="sl">Solo sin leer</Label></div>
-      {mios.length === 0 ? <Vacio titulo="No tienes avisos" /> : (
+      {mios.length === 0 ? <Vacio logro titulo="No tienes avisos pendientes" /> : (
         <ul className="divide-y rounded-lg border bg-card">
           {mios.map((a) => (
             <li key={a.id}>

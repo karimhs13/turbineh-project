@@ -27,6 +27,16 @@ function useContadores() {
   }
 }
 
+/** El logo lleva a Inicio; en móvil, además, cierra el menú. */
+function MarcaInicio({ subtitulo }: { subtitulo: string }) {
+  const { setOpenMobile } = useSidebar()
+  return (
+    <NavLink to="/" onClick={() => setOpenMobile(false)} aria-label="TurbineH, ir a Inicio" className="-m-1 rounded-md p-1 transition-opacity hover:opacity-80">
+      <Marca subtitulo={subtitulo} />
+    </NavLink>
+  )
+}
+
 function Navegacion() {
   const { esAdmin, esSuper } = useStore()
   const n = useContadores()
@@ -184,7 +194,7 @@ export function Marco() {
     <SidebarProvider className={recien ? "recien" : undefined}>
       <Sidebar collapsible="offcanvas">
         <SidebarHeader className="px-4 pt-5 pb-3">
-          <Marca subtitulo={esAdmin ? "Todos los clientes" : "Tu cartera"} />
+          <MarcaInicio subtitulo={esAdmin ? "Todos los clientes" : "Tu cartera"} />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup><Navegacion /></SidebarGroup>

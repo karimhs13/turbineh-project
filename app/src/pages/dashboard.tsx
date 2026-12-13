@@ -1,17 +1,18 @@
 // UI-20 Dashboard financiero (CU-41, CU-42): solo administradores; el bloque «Sistema» solo para el superadministrador.
 import * as React from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
-import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, LabelList, XAxis, YAxis } from "recharts"
-import { ArrowRight, Download } from "lucide-react"
+import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts"
+import { ArrowRight } from "lucide-react"
 import { toast } from "sonner"
 import { useStore } from "@/data/store"
 import { dinero, diasEntre, descargarCSV, faseDe, FASES, fecha, pendiente, redondear, sumarDias, total } from "@/lib/negocio"
 import { auditar } from "@/lib/acciones"
-import { Cabecera, Estado } from "@/components/comun"
+import { BotonDescarga, Cabecera, Estado } from "@/components/comun"
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
 import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { ESTADO_CLIENTE } from "@/lib/negocio"
 import type { Datos, Factura } from "@/data/types"
 
 /* ═════════════════════════ Cálculo ═════════════════════════ */
@@ -87,40 +88,6 @@ function analizar(d: Datos, fl: Filtros) {
   const deuda = redondear(abiertas.reduce((s, f) => s + pendiente(f), 0))
   const vencida = redondear(antiguedad.slice(1).reduce((s, t) => s + t.importe, 0))
 
-  // 3. Previsión de cobro: fecha esperada = emisión + días medios del cliente (o su plazo si no hay historial).
-  const esperado = (f: Factura) => {
-    const c = porCliente.find((x) => x.id === f.cliente)
-    const fechaEsperada = sumarDias(f.emision!, c?.dias ?? cli(f.cliente).plazo)
-    return Math.max(0, diasEntre(hoy, fechaEsperada))
-  }
-  const prevision = [
-    { k: "30", t: "0–30 días", min: 0, max: 30 },
-    { k: "60", t: "31–60 días", min: 31, max: 60 },
-    { k: "90", t: "61–90 días", min: 61, max: 90 },
-  ].map((p) => {
-    const fs = abiertas.filter((f) => f.estado !== "VENCIDA" || esperado(f) > 0).filter((f) => { const x = esperado(f); return x >= p.min && x <= p.max })
-    return { ...p, importe: redondear(fs.reduce((s, f) => s + pendiente(f), 0)), n: fs.length }
-  })
-  const enRiesgo = redondear(abiertas.filter((f) => f.estado === "VENCIDA" && esperado(f) === 0).reduce((s, f) => s + pendiente(f), 0))
-
-  // 4. Ingresos recurrentes (cuotas de suscripción): evolución y movimientos del mes.
-  const subs = clientes.filter((c) => c.suscripcion)
-  const mrrEn = (iso: string) => redondear(subs.filter((c) => c.suscripcion!.desde <= iso && c.suscripcion!.estado === "ACTIVA" && c.estado !== "BAJA_SOLICITADA").reduce((s, c) => s + c.suscripcion!.cuota, 0))
-  const inicioMes = actual.desde
-  const mrrInicio = redondear(subs.filter((c) => c.suscripcion!.desde < inicioMes).reduce((s, c) => s + c.suscripcion!.cuota, 0))
-  const altas = redondear(subs.filter((c) => c.suscripcion!.desde >= inicioMes).reduce((s, c) => s + c.suscripcion!.cuota, 0))
-  const pausas = redondear(subs.filter((c) => c.suscripcion!.estado === "PAUSADA" && c.suscripcion!.desde < inicioMes).reduce((s, c) => s + c.suscripcion!.cuota, 0))
-  const bajas = redondear(subs.filter((c) => c.estado === "BAJA_SOLICITADA" && c.suscripcion!.estado === "ACTIVA").reduce((s, c) => s + c.suscripcion!.cuota, 0))
-  const mrrFin = redondear(mrrInicio + altas - pausas - bajas)
-  const cascada = [
-    { t: "Inicio", base: 0, valor: mrrInicio, tipo: "total" },
-    { t: "Altas", base: mrrInicio, valor: altas, tipo: "sube" },
-    { t: "Pausas", base: mrrInicio + altas - pausas, valor: pausas, tipo: "baja" },
-    { t: "Bajas", base: mrrFin, valor: bajas, tipo: "baja" },
-    { t: "Cierre", base: 0, valor: mrrFin, tipo: "total" },
-  ]
-  const mrrSerie = meses.map((m) => ({ etiqueta: m.etiqueta, mrr: mrrEn(m.hasta) }))
-
   // 5. Rendimiento por responsable (12 meses).
   const responsables = d.usuarios.filter((u) => d.clientes.some((c) => c.responsable === u.id)).map((u) => {
     const suyos = new Set(d.clientes.filter((c) => c.responsable === u.id && (!fl.sector || c.sector === fl.sector)).map((c) => c.id))
@@ -146,7 +113,7 @@ function analizar(d: Datos, fl: Filtros) {
     { t: "Incidencias abiertas", n: d.incidencias.filter((i) => ids.has(i.cliente) && (i.estado === "ABIERTA" || i.estado === "EN_REVISION")).length, a: "/incidencias" },
   ]
 
-  return { hoy, meses, actual, año, objetivo, objetivoCobro, otraDivisa, dso, dsoMes, plazoMedio, lentos, antiguedad, deuda, vencida, prevision, enRiesgo, cascada, mrrFin, mrrInicio, mrrSerie, responsables, embudo, acciones, clientes: clientes.length }
+  return { hoy, meses, actual, año, objetivo, objetivoCobro, otraDivisa, dso, dsoMes, plazoMedio, lentos, antiguedad, deuda, vencida, responsables, embudo, acciones, clientes: clientes.length, clientesActivos: clientes.filter((c) => c.estado === "ACTIVO").length, porCliente }
 }
 type Analitica = ReturnType<typeof analizar>
 
@@ -167,11 +134,45 @@ function Panel({ titulo, sub, accion, children, className }: { titulo: string; s
   )
 }
 
-function Tip({ titulo, filas }: { titulo: string; filas: [string, React.ReactNode][] }) {
+type Mes = { desde: string; facturado: number; cobrado: number; anterior: number; objetivo: number }
+
+/** Ventana de información de la gráfica: cabecera con el mes, series con su muestra de color y, debajo, los ratios que importan. */
+function TipMes({ m, objetivo }: { m: Mes; objetivo: boolean }) {
+  const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : null)
+  const vsAnt = m.anterior ? Math.round(((m.facturado - m.anterior) / m.anterior) * 100) : null
+  const mes = mesLargo(m.desde)
+  const series: [string, number, React.ReactNode][] = [
+    ["Facturado", m.facturado, <span className="size-2.5 rounded-[3px] bg-[var(--graf-facturado)]" />],
+    ["Cobrado", m.cobrado, <span className="h-[3px] w-3 rounded-full bg-[var(--graf-cobrado)]" />],
+    ["Año anterior", m.anterior, <span className="w-3 border-t-2 border-dotted border-muted-foreground" />],
+    ...(objetivo ? [["Objetivo", m.objetivo, <span className="w-3 border-t-2 border-dashed border-[var(--graf-objetivo)]" />] as [string, number, React.ReactNode]] : []),
+  ]
+  const ratio = (k: string, v: number | null, signo = false) => v === null ? null : (
+    <div className="flex items-center justify-between gap-6">
+      <span className="text-muted-foreground">{k}</span>
+      <span className={cn("num rounded px-1.5 py-0.5 font-medium", signo ? (v >= 0 ? "bg-bien/10 text-bien" : "bg-mal/10 text-mal") : "bg-muted text-foreground")}>{signo && v >= 0 ? "+" : ""}{v} %</span>
+    </div>
+  )
   return (
-    <div className="num grid min-w-44 gap-1 rounded-md border bg-popover px-3 py-2 text-xs shadow-md">
-      <span className="font-medium">{titulo}</span>
-      {filas.map(([k, v]) => <span key={k} className="flex justify-between gap-4"><span className="text-muted-foreground">{k}</span>{v}</span>)}
+    <div className="w-64 overflow-hidden rounded-lg border bg-popover/95 text-xs shadow-[0_12px_32px_-12px_rgb(6_42_74/0.35)] backdrop-blur-sm">
+      <div className="border-b px-3.5 py-2.5">
+        <p className="text-sm font-semibold first-letter:uppercase">{mes}</p>
+        <p className="text-muted-foreground">Pulsa para ver las facturas del mes</p>
+      </div>
+      <dl className="space-y-1.5 px-3.5 py-2.5">
+        {series.map(([k, v, muestra]) => (
+          <div key={k} className="flex items-center gap-2">
+            <span className="flex w-3 justify-center" aria-hidden>{muestra}</span>
+            <dt className="flex-1 text-muted-foreground">{k}</dt>
+            <dd className="num font-medium">{dinero(v)}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="space-y-1.5 border-t bg-muted/40 px-3.5 py-2.5">
+        {ratio("Tasa de cobro", pct(m.cobrado, m.facturado))}
+        {ratio("Frente al año anterior", vsAnt, true)}
+        {objetivo && ratio("Cumplimiento del objetivo", pct(m.facturado, m.objetivo))}
+      </div>
     </div>
   )
 }
@@ -180,11 +181,11 @@ const cfgEvol = {
   facturado: { label: "Facturado", color: "var(--graf-facturado)" },
   cobrado: { label: "Cobrado", color: "var(--graf-cobrado)" },
   anterior: { label: "Año anterior", color: "var(--muted-foreground)" },
-  objetivo: { label: "Objetivo", color: "var(--aviso)" },
+  objetivo: { label: "Objetivo", color: "var(--graf-objetivo)" },
 } satisfies ChartConfig
 
 /** Facturado (barras) y cobrado (línea) por mes, con el año anterior y el objetivo de referencia. Pulsar abre las facturas del mes. */
-function Evolucion({ a, alto = "h-72" }: { a: Analitica; alto?: string }) {
+function Evolucion({ a, alto = "h-72", objetivo = true }: { a: Analitica; alto?: string; objetivo?: boolean }) {
   const ir = useNavigate()
   return (
     <>
@@ -194,22 +195,21 @@ function Evolucion({ a, alto = "h-72" }: { a: Analitica; alto?: string }) {
           <CartesianGrid vertical={false} strokeDasharray="2 4" strokeOpacity={0.6} />
           <XAxis dataKey="etiqueta" tickLine={false} axisLine={false} tickMargin={8} />
           <YAxis tickLine={false} axisLine={false} width={56} tickFormatter={eur} />
-          <ChartTooltip cursor={{ fill: "var(--muted)", opacity: 0.5 }} content={({ active, payload }) => {
+          <ChartTooltip cursor={{ fill: "var(--graf-facturado)", opacity: 0.08 }} wrapperStyle={{ transition: "transform 160ms var(--ease-salida)" }} content={({ active, payload }) => {
             const m = payload?.[0]?.payload as Analitica["meses"][number] | undefined
             if (!active || !m) return null
-            const dif = m.anterior ? Math.round(((m.facturado - m.anterior) / m.anterior) * 100) : null
-            return <Tip titulo={mesLargo(m.desde)} filas={[["Facturado", dinero(m.facturado)], ["Cobrado", dinero(m.cobrado)], ["Año anterior", <>{dinero(m.anterior)}{dif !== null && <span className={dif >= 0 ? "text-bien" : "text-mal"}> {dif >= 0 ? "+" : ""}{dif} %</span>}</>], ["Objetivo", dinero(m.objetivo)]]} />
+            return <TipMes m={m} objetivo={objetivo} />
           }} />
-          <Bar dataKey="facturado" fill="var(--color-facturado)" fillOpacity={0.22} radius={[3, 3, 0, 0]} maxBarSize={28} animationDuration={500} />
+          <Bar dataKey="facturado" fill="var(--color-facturado)" fillOpacity={0.45} activeBar={{ fillOpacity: 0.8 }} radius={[3, 3, 0, 0]} maxBarSize={28} animationDuration={500} />
           <Line dataKey="anterior" type="monotone" stroke="var(--color-anterior)" strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="2 4" dot={false} animationDuration={500} />
-          <Line dataKey="objetivo" type="stepAfter" stroke="var(--color-objetivo)" strokeWidth={1.5} strokeDasharray="6 4" dot={false} animationDuration={500} />
+          {objetivo && <Line dataKey="objetivo" type="stepAfter" stroke="var(--color-objetivo)" strokeWidth={1.5} strokeDasharray="6 4" dot={false} animationDuration={500} />}
           <Line dataKey="cobrado" type="monotone" stroke="var(--color-cobrado)" strokeWidth={2.5} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }} animationDuration={500} />
         </ComposedChart>
       </ChartContainer>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[var(--graf-facturado)] opacity-40" />Facturado</li>
+        <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[var(--graf-facturado)] opacity-60" />Facturado</li>
         <li className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-[var(--graf-cobrado)]" />Cobrado</li>
-        <li className="flex items-center gap-1.5"><span className="w-4 border-t border-dashed border-[var(--aviso)]" />Objetivo</li>
+        {objetivo && <li className="flex items-center gap-1.5"><span className="w-4 border-t border-dashed border-[var(--graf-objetivo)]" />Objetivo</li>}
         <li className="flex items-center gap-1.5"><span className="w-4 border-t border-dotted border-muted-foreground" />Año anterior</li>
       </ul>
     </>
@@ -221,7 +221,7 @@ function Antiguedad({ a }: { a: Analitica }) {
   return (
     <div>
       <div className="flex h-3 overflow-hidden rounded-full bg-muted" role="img" aria-label="Reparto de la deuda por antigüedad">
-        {a.antiguedad.map((t) => t.importe > 0 && <span key={t.k} style={{ width: `${(t.importe / (a.deuda || 1)) * 100}%`, background: t.color }} title={`${t.t}: ${dinero(t.importe)}`} />)}
+        {a.antiguedad.map((t) => t.importe > 0 && <span key={t.k} className="barra-luz" style={{ width: `${(t.importe / (a.deuda || 1)) * 100}%`, background: t.color }} title={`${t.t}: ${dinero(t.importe)}`} />)}
       </div>
       <ul className="mt-3 divide-y text-sm">
         {a.antiguedad.map((t) => (
@@ -239,25 +239,6 @@ function Antiguedad({ a }: { a: Analitica }) {
   )
 }
 
-/** Previsión de cobro en filas: cada tramo enseña su importe aunque sea 0 €, para que la ausencia también se lea. */
-function Prevision({ a }: { a: Analitica }) {
-  const max = Math.max(...a.prevision.map((p) => p.importe), 1)
-  return (
-    <div>
-      <ul className="space-y-3">
-        {a.prevision.map((p) => (
-          <li key={p.k} className="grid grid-cols-[7.5rem_1fr_6.5rem] items-center gap-3 text-sm">
-            <span className="text-muted-foreground">{p.t}</span>
-            <span className="h-4 rounded bg-muted"><span className="block h-full rounded bg-[var(--graf-cobrado)] transition-[width] duration-500" style={{ width: `${(p.importe / max) * 100}%` }} /></span>
-            <span className={cn("num text-right", p.importe ? "font-medium" : "text-muted-foreground")}>{dinero(p.importe)}<span className="block text-xs font-normal text-muted-foreground">{p.n} fact.</span></span>
-          </li>
-        ))}
-      </ul>
-      {a.enRiesgo > 0 && <p className="mt-3 text-sm text-muted-foreground">Se excluyen <Link to="/facturas?cobro=vencida" className="num font-medium text-mal hover:underline">{dinero(a.enRiesgo)}</Link> vencidos que superan el periodo medio de pago del cliente.</p>}
-    </div>
-  )
-}
-
 function Lentos({ a }: { a: Analitica }) {
   const max = Math.max(...a.lentos.map((c) => c.dias!), 1)
   return (
@@ -267,7 +248,7 @@ function Lentos({ a }: { a: Analitica }) {
           <Link to={`/clientes/${c.id}`} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 hover:text-primary">
             <span className="truncate">{c.nombre}</span>
             <span className={cn("num text-right text-xs", c.dias! > c.plazo ? "text-mal" : "text-muted-foreground")}>{c.dias} días (plazo {c.plazo})</span>
-            <span className="col-span-2 h-1.5 rounded-full bg-muted"><span className={cn("block h-full rounded-full", c.dias! > c.plazo ? "bg-mal" : "bg-primary")} style={{ width: `${(c.dias! / max) * 100}%` }} /></span>
+            <span className="col-span-2 h-1.5 rounded-full bg-muted"><span className={cn("barra-luz block h-full rounded-full", c.dias! > c.plazo ? "bg-mal" : "bg-[var(--graf-acento)]")} style={{ width: `${(c.dias! / max) * 100}%` }} /></span>
           </Link>
         </li>
       ))}
@@ -275,35 +256,117 @@ function Lentos({ a }: { a: Analitica }) {
   )
 }
 
-function Responsables({ a, compacto: comp = false }: { a: Analitica; compacto?: boolean }) {
+function Responsables({ a }: { a: Analitica }) {
+  const [sp, setSp] = useSearchParams()
+  const abrir = (id: string) => { const n = new URLSearchParams(sp); n.set("trabajador", id); setSp(n, { replace: true }) }
   const max = Math.max(...a.responsables.map((r) => r.facturado), 1)
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead><tr className="text-left text-muted-foreground">
-          <th className="pb-2 font-medium">Responsable</th>
-          {!comp && <th className="pb-2 text-right font-medium">Clientes</th>}
-          <th className="pb-2 pl-4 font-medium">Cobrado sobre facturado (12 meses)</th>
+          <th className="pb-2 font-medium">Trabajador</th>
+          <th className="pb-2 text-right font-medium">Clientes</th>
+          <th className="pb-2 pl-6 font-medium">Cobrado sobre facturado (12 meses)</th>
           <th className="pb-2 text-right font-medium">Saldo vencido</th>
+          <th className="w-8" />
         </tr></thead>
         <tbody>
           {a.responsables.map((r) => (
-            <tr key={r.id} className="border-t">
-              <td className="py-2.5 pr-3 whitespace-nowrap">{r.nombre}{!r.activo && <span className="ml-1.5 text-xs text-muted-foreground">(inactivo)</span>}</td>
-              {!comp && <td className="num py-2.5 text-right">{r.clientes}</td>}
-              <td className="w-full min-w-48 py-2.5 pl-4">
-                <div className="relative h-2.5 rounded-full bg-muted" title={`${dinero(r.cobrado)} de ${dinero(r.facturado)}`}>
-                  <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--graf-facturado)] opacity-30" style={{ width: `${(r.facturado / max) * 100}%` }} />
+            <tr key={r.id} className="group cursor-pointer border-t hover:bg-muted/50" onClick={() => abrir(r.id)}>
+              <td className="py-2.5 pr-3 whitespace-nowrap">
+                <button type="button" className="font-medium hover:text-primary focus-visible:text-primary" onClick={(e) => { e.stopPropagation(); abrir(r.id) }}>{r.nombre}</button>
+                {!r.activo && <span className="ml-1.5 text-xs text-muted-foreground">(inactivo)</span>}
+              </td>
+              <td className="num py-2.5 text-right">{r.clientes}</td>
+              <td className="w-full min-w-48 py-2.5 pl-6">
+                <div className="barra-luz relative h-2.5 rounded-full bg-muted" title={`${dinero(r.cobrado)} de ${dinero(r.facturado)}`}>
+                  <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--graf-facturado)] opacity-50" style={{ width: `${(r.facturado / max) * 100}%` }} />
                   <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--graf-cobrado)]" style={{ width: `${(r.cobrado / max) * 100}%` }} />
                 </div>
                 <span className="num mt-1 block text-xs text-muted-foreground">{Math.round(r.ratio * 100)} % cobrado · {dinero(r.cobrado)} de {dinero(r.facturado)}</span>
               </td>
               <td className={cn("num py-2.5 pl-3 text-right whitespace-nowrap", r.vencido > 0 && "text-mal")}>{dinero(r.vencido)}</td>
+              <td className="pl-2 text-muted-foreground"><ArrowRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden /></td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+  )
+}
+
+/** Ficha del trabajador: evolución de su cartera en 12 meses, cifras esenciales, clientes y actividad reciente. */
+function FichaTrabajador({ fl }: { fl: Filtros }) {
+  const { datos } = useStore()
+  const [sp, setSp] = useSearchParams()
+  const id = sp.get("trabajador")
+  const u = datos.usuarios.find((x) => x.id === id)
+  const cerrar = () => { const n = new URLSearchParams(sp); n.delete("trabajador"); setSp(n, { replace: true }) }
+  const t = React.useMemo(() => (u ? analizar(datos, { responsable: u.id, sector: fl.sector }) : null), [datos, u, fl.sector])
+  const r = t?.responsables.find((x) => x.id === id)
+  const clientes = u ? datos.clientes.filter((c) => c.responsable === u.id && (!fl.sector || c.sector === fl.sector)) : []
+  const actividad = u ? datos.auditoria.filter((x) => x.usuario === u.id).slice(0, 5) : []
+  const incid = datos.incidencias.filter((i) => clientes.some((c) => c.id === i.cliente) && (i.estado === "ABIERTA" || i.estado === "EN_REVISION")).length
+  const solicitudes = u ? datos.aprobaciones.filter((x) => x.solicitante === u.id && x.estado === "PENDIENTE").length : 0
+  const ultimos3 = t ? t.meses.slice(-3).reduce((s, m) => s + m.facturado, 0) : 0
+  const previos3 = t ? t.meses.slice(-6, -3).reduce((s, m) => s + m.facturado, 0) : 0
+  const tendencia = previos3 ? Math.round(((ultimos3 - previos3) / previos3) * 100) : null
+  return (
+    <Sheet open={!!u} onOpenChange={(o) => !o && cerrar()}>
+      <SheetContent className="w-full overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-2xl">
+        {u && t && r && <>
+          <SheetHeader className="border-b pb-4">
+            <SheetTitle className="text-xl">{u.nombre}</SheetTitle>
+            <SheetDescription>{u.rol} · {u.email} · <Estado texto={u.activo === false ? "Inactivo" : "Activo"} tono={u.activo === false ? "neutro" : "bien"} /></SheetDescription>
+          </SheetHeader>
+          <div className="space-y-6 p-4">
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3">
+              {([
+                ["Clientes", `${clientes.length}`, `${clientes.filter((c) => c.estado === "ACTIVO").length} activos`],
+                ["Facturado (12 meses)", dinero(r.facturado), tendencia === null ? "—" : `${tendencia >= 0 ? "+" : ""}${tendencia} % último trimestre`],
+                ["Cobrado", `${Math.round(r.ratio * 100)} %`, dinero(r.cobrado)],
+                ["Saldo vencido", dinero(r.vencido), `${t.antiguedad.slice(1).reduce((s, x) => s + x.n, 0)} facturas`],
+                ["Periodo medio de cobro", t.dso ? `${t.dso} días` : "—", `plazo medio ${t.plazoMedio} días`],
+                ["Pendiente de gestionar", `${incid + solicitudes}`, `${incid} ${incid === 1 ? "incidencia" : "incidencias"} · ${solicitudes} ${solicitudes === 1 ? "aprobación" : "aprobaciones"}`],
+              ] as const).map(([k, v, sub]) => (
+                <div key={k} className="bg-card px-3 py-2.5">
+                  <dt className="text-xs text-muted-foreground">{k}</dt>
+                  <dd className={cn("num mt-0.5 text-lg font-semibold tracking-tight", k === "Saldo vencido" && r.vencido > 0 && "text-mal")}>{v}</dd>
+                  <dd className="num text-xs text-muted-foreground">{sub}</dd>
+                </div>
+              ))}
+            </dl>
+            <section>
+              <h3 className="mb-2 font-semibold">Facturación y cobros de su cartera</h3>
+              <Evolucion a={t} alto="h-56" objetivo={false} />
+            </section>
+            <section>
+              <h3 className="mb-2 font-semibold">Clientes</h3>
+              <ul className="divide-y rounded-lg border">
+                {clientes.map((c) => {
+                  const pc = t.porCliente.find((x) => x.id === c.id)
+                  return (
+                    <li key={c.id}>
+                      <Link to={`/clientes/${c.id}`} className="grid grid-cols-[1fr_auto_6.5rem] items-center gap-3 px-3 py-2 text-sm hover:bg-muted/50">
+                        <span className="truncate">{c.nombre}<span className="block text-xs text-muted-foreground">{c.sector || "Sin sector"}{pc?.dias ? ` · paga en ${pc.dias} días` : ""}</span></span>
+                        <Estado {...ESTADO_CLIENTE[c.estado]} />
+                        <span className={cn("num text-right", pc?.vencido ? "text-mal" : "text-muted-foreground")}>{pc?.vencido ? dinero(pc.vencido) : "Al día"}</span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+            <section>
+              <h3 className="mb-2 font-semibold">Actividad reciente</h3>
+              {actividad.length === 0 ? <p className="text-sm text-muted-foreground">Sin registros de auditoría recientes.</p> : (
+                <ol className="space-y-1.5 text-sm">{actividad.map((x) => <li key={x.id} className="grid grid-cols-[7.5rem_1fr] gap-3"><span className="num text-xs text-muted-foreground">{x.fecha}</span><span className="truncate">{x.accion} · <span className="text-muted-foreground">{x.entidad}</span></span></li>)}</ol>
+              )}
+            </section>
+          </div>
+        </>}
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -317,7 +380,7 @@ function Embudo({ a }: { a: Analitica }) {
           <li key={e.fase} className="grid grid-cols-[6.5rem_1fr_11rem] items-center gap-3 text-sm">
             <span className="text-muted-foreground">{e.fase}</span>
             <span className="h-6 rounded bg-muted">
-              <span className="flex h-full items-center rounded bg-primary/80 px-2 text-xs font-medium text-primary-foreground transition-[width] duration-500" style={{ width: `${Math.max((e.n / max) * 100, 8)}%` }}>{e.n}</span>
+              <span className="barra-luz flex h-full items-center rounded bg-[var(--graf-acento)] px-2 text-xs font-medium text-white transition-[width,filter] duration-500" style={{ width: `${Math.max((e.n / max) * 100, 8)}%` }}>{e.n}</span>
             </span>
             <span className="text-right text-xs">
               {e.aqui > 0 && e.fase !== "Cobrada" ? <span className={e.atascadas ? "text-mal" : "text-muted-foreground"}>{e.aqui} en curso{e.atascadas ? ` · ${e.atascadas} con incidencia` : ""}</span> : null}
@@ -326,35 +389,6 @@ function Embudo({ a }: { a: Analitica }) {
         ))}
       </ol>
       <p className="mt-3 text-xs text-muted-foreground">Cada barra indica las facturas que han alcanzado la fase; a la derecha, las que permanecen en ella.</p>
-    </div>
-  )
-}
-
-const cfgMrr = { valor: { label: "Cuotas" } } satisfies ChartConfig
-function Recurrentes({ a, alto = "h-48" }: { a: Analitica; alto?: string }) {
-  const color = (t: string) => (t === "sube" ? "var(--bien)" : t === "baja" ? "var(--mal)" : "var(--graf-facturado)")
-  return (
-    <div>
-      <div className="mb-2 flex items-baseline gap-2">
-        <span className="num text-2xl font-semibold tracking-tight">{dinero(a.mrrFin)}</span>
-        <span className="text-sm text-muted-foreground">mensuales · variación {a.mrrFin >= a.mrrInicio ? "+" : ""}{dinero(a.mrrFin - a.mrrInicio)}</span>
-      </div>
-      <p className="mb-1 text-xs text-muted-foreground">Escala no iniciada en cero.</p>
-      <ChartContainer config={cfgMrr} className={cn("aspect-auto w-full", alto)}>
-        <BarChart data={a.cascada} margin={{ top: 16, right: 4, left: 0, bottom: 0 }}>
-          <XAxis dataKey="t" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
-          <YAxis hide allowDataOverflow domain={[Math.floor(Math.min(...a.cascada.filter((c) => c.tipo === "total").map((c) => c.valor)) * 0.85 / 100) * 100, "auto"]} />
-          <ChartTooltip cursor={false} content={({ active, payload }) => {
-            const p = payload?.[0]?.payload as Analitica["cascada"][number] | undefined
-            return active && p ? <Tip titulo={p.t} filas={[[p.tipo === "total" ? "Cuotas" : p.tipo === "sube" ? "Suma" : "Resta", dinero(p.valor)]]} /> : null
-          }} />
-          <Bar dataKey="base" stackId="c" fill="transparent" isAnimationActive={false} />
-          <Bar dataKey="valor" stackId="c" radius={3} animationDuration={500}>
-            {a.cascada.map((c) => <Cell key={c.t} fill={color(c.tipo)} fillOpacity={c.tipo === "total" ? 0.85 : 0.9} />)}
-            <LabelList dataKey="valor" position="top" className="num fill-foreground text-xs" formatter={(v: unknown) => dinero(Number(v))} />
-          </Bar>
-        </BarChart>
-      </ChartContainer>
     </div>
   )
 }
@@ -452,7 +486,7 @@ function BarraFiltros({ a, fl, poner }: { a: Analitica; fl: Filtros; poner: (k: 
         <option value="">Todos los sectores</option>
         {sectores.map((s) => <option key={s}>{s}</option>)}
       </select>
-      <Button size="sm" variant="outline" onClick={exportar}><Download /> Exportar CSV</Button>
+      <BotonDescarga size="sm" variant="outline" onClick={exportar}>Exportar CSV</BotonDescarga>
     </div>
   )
 }
@@ -466,7 +500,7 @@ function Panel_({ a }: { a: Analitica }) {
     ["Cobros del mes", dinero(a.actual.cobrado), `${a.objetivoCobro ? Math.round((a.actual.cobrado / a.objetivoCobro) * 100) : 0} % del objetivo (${dinero(a.objetivoCobro)})`],
     ["Saldo pendiente", dinero(a.deuda), `de ello, ${dinero(a.vencida)} vencido`, a.vencida > 0 ? "mal" : undefined],
     ["Periodo medio de cobro", `${a.dso} días`, `plazo medio pactado: ${a.plazoMedio} días`, a.dso > a.plazoMedio ? "aviso" : undefined],
-    ["Ingresos recurrentes (MRR)", dinero(a.mrrFin), `variación mensual: ${a.mrrFin - a.mrrInicio >= 0 ? "+" : ""}${dinero(a.mrrFin - a.mrrInicio)}`],
+    ["Cartera", `${a.clientesActivos} clientes activos`, `${a.responsables.length} responsables`],
   ]
   return (
     <div className="space-y-4">
@@ -482,11 +516,9 @@ function Panel_({ a }: { a: Analitica }) {
       <div className="grid gap-4 xl:grid-cols-12">
         <Panel className="xl:col-span-8" titulo="Facturación y cobros" sub="Últimos 12 meses frente al objetivo y al ejercicio anterior."><Evolucion a={a} alto="h-64" /></Panel>
         <Panel className="xl:col-span-4" titulo="Tareas pendientes"><Actuar a={a} /></Panel>
-        <Panel className="xl:col-span-4" titulo="Antigüedad del saldo pendiente"><Antiguedad a={a} /></Panel>
-        <Panel className="xl:col-span-4" titulo="Previsión de cobros" sub="Según el periodo medio de pago de cada cliente."><Prevision a={a} /></Panel>
-        <Panel className="xl:col-span-4" titulo="Ingresos recurrentes"><Recurrentes a={a} alto="h-36" /></Panel>
-        <Panel className="xl:col-span-7" titulo="Rendimiento por responsable"><Responsables a={a} compacto /></Panel>
-        <Panel className="xl:col-span-5" titulo="Periodo medio de cobro por cliente" sub="Los cinco clientes con mayor plazo real de pago."><Lentos a={a} /></Panel>
+        <Panel className="xl:col-span-12" titulo="Equipo" sub="Pulsa un trabajador para ver su evolución y su cartera."><Responsables a={a} /></Panel>
+        <Panel className="xl:col-span-6" titulo="Antigüedad del saldo pendiente"><Antiguedad a={a} /></Panel>
+        <Panel className="xl:col-span-6" titulo="Periodo medio de cobro por cliente" sub="Los cinco clientes con mayor plazo real de pago."><Lentos a={a} /></Panel>
         <Panel className="xl:col-span-7" titulo="Ciclo de facturación" sub="Facturas de los últimos 90 días."><Embudo a={a} /></Panel>
         <Panel className="xl:col-span-5" titulo="Objetivos mensuales"><Objetivos /></Panel>
         {esSuper && <Panel className="xl:col-span-12" titulo="Sistema"><Sistema /></Panel>}
@@ -503,6 +535,7 @@ export function Dashboard() {
   const a = React.useMemo(() => analizar(datos, fl), [datos, fl.responsable, fl.sector]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div>
+      <FichaTrabajador fl={fl} />
       <Cabecera titulo="Dashboard" sub={a.otraDivisa > 0 ? <span className="text-aviso-texto">{a.otraDivisa} facturas en divisa distinta del euro excluidas de los totales</span> : undefined}>
         <BarraFiltros a={a} fl={fl} poner={poner} />
       </Cabecera>
