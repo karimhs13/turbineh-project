@@ -2,6 +2,7 @@ import * as React from "react"
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router"
 import { ListTodo, Bell, CheckSquare, FileText, Home, LogOut, Menu, Search, TriangleAlert, Users, Wallet } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { Marca } from "@/components/logo"
 import { useCartera, useStore } from "@/data/store"
 import { Button } from "@/components/ui/button"
 import {
@@ -172,8 +173,7 @@ export function Marco() {
     <SidebarProvider className={recien ? "recien" : undefined}>
       <Sidebar collapsible="offcanvas">
         <SidebarHeader className="px-4 pt-5 pb-3">
-          <span className="text-lg font-semibold tracking-tight">Turbine</span>
-          <span className="text-xs text-muted-foreground">{esAdmin ? "Todos los clientes" : "Tu cartera"}</span>
+          <Marca subtitulo={esAdmin ? "Todos los clientes" : "Tu cartera"} />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup><Navegacion /></SidebarGroup>
