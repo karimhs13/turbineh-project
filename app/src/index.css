@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/instrument-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+    --color-bien: var(--bien);
+    --color-aviso: var(--aviso);
+    --color-aviso-texto: var(--aviso-texto);
+    --color-mal: var(--mal);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Tema cálido: el calor viene de los neutros (papel, piedra, tinta); el acento es petróleo. */
+    --background: #FAF9F7;
+    --foreground: #2A2622;
+    --card: #FFFFFF;
+    --card-foreground: #2A2622;
+    --popover: #FFFFFF;
+    --popover-foreground: #2A2622;
+    --primary: #1E5A57;
+    --primary-foreground: #F7FBFA;
+    --secondary: #ECE8E1;
+    --secondary-foreground: #2A2622;
+    --muted: #F1EEE9;
+    --muted-foreground: #6E655C;
+    --accent: #E6EFEE;
+    --accent-foreground: #1E5A57;
+    --destructive: #A8432F;
+    --border: #E3DED6;
+    --input: #D9D3C9;
+    --ring: #1E5A57;
+    --bien: #4F7A3A;
+    --aviso: #B7791F;
+    --aviso-texto: #8A5A12;
+    --graf-cobrado: #0B7A6F;
+    --graf-facturado: #9A8F82;
+    --graf-relleno: 0.28;
+    --serie-facturado: #8B6BD1;
+    --serie-cobrado: #108F82;
+    --mal: #A8432F;
+    --chart-1: #1E5A57;
+    --chart-2: #4F7A3A;
+    --chart-3: #B7791F;
+    --chart-4: #A8432F;
+    --chart-5: #6E655C;
+    --radius: 0.5rem;
+    --sidebar: #ECE8E1;
+    --sidebar-foreground: #2A2622;
+    --sidebar-primary: #1E5A57;
+    --sidebar-primary-foreground: #F7FBFA;
+    --sidebar-accent: #E0DAD0;
+    --sidebar-accent-foreground: #2A2622;
+    --sidebar-border: #DDD7CD;
+    --sidebar-ring: #1E5A57;
+}
+
+.dark {
+    /* Tema oscuro cálido: los mismos papeles que el claro, sin negro puro. */
+    --background: #1B1916;
+    --foreground: #ECE6DD;
+    --card: #23201C;
+    --card-foreground: #ECE6DD;
+    --popover: #26231F;
+    --popover-foreground: #ECE6DD;
+    --primary: #6BBDB5;
+    --primary-foreground: #0E2422;
+    --secondary: #2D2A25;
+    --secondary-foreground: #ECE6DD;
+    --muted: #2A2723;
+    --muted-foreground: #A69D92;
+    --accent: #1F3432;
+    --accent-foreground: #94D4CD;
+    --destructive: #E07A63;
+    --border: #36322C;
+    --input: #403B34;
+    --ring: #6BBDB5;
+    --bien: #8DBF75;
+    --aviso: #E0A84A;
+    --aviso-texto: #E8B865;
+    --graf-cobrado: #6BBDB5;
+    --graf-facturado: #A69D92;
+    --graf-relleno: 0.22;
+    --serie-facturado: #9A7FE0;
+    --serie-cobrado: #2AAE9C;
+    --mal: #E58A74;
+    --chart-1: #6BBDB5;
+    --chart-2: #8DBF75;
+    --chart-3: #E0A84A;
+    --chart-4: #E58A74;
+    --chart-5: #A69D92;
+    --sidebar: #201E1A;
+    --sidebar-foreground: #ECE6DD;
+    --sidebar-primary: #6BBDB5;
+    --sidebar-primary-foreground: #0E2422;
+    --sidebar-accent: #2C2925;
+    --sidebar-accent-foreground: #ECE6DD;
+    --sidebar-border: #312D28;
+    --sidebar-ring: #6BBDB5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+@layer base {
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}
+
+@layer components {
+  [data-slot="toggle-group-item"][data-state="on"] { background: var(--accent); color: var(--primary); font-weight: 600; border-color: color-mix(in oklab, var(--primary) 35%, transparent); }
+}
+@media print {
+  [data-slot="sidebar"], header, nav, button { display: none !important; }
+}
+
+/* Movimiento: solo como respuesta a una acción o para la línea de vida. Curva ease-out marcada, duraciones cortas. */
+:root { --ease-salida: cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+@keyframes llenar { from { transform: scaleX(0); } }
+@layer utilities {
+  .entrar { animation: entrar 240ms var(--ease-salida) both; }
+  .entrar-rapido { animation: entrar 160ms var(--ease-salida) both; }
+  .llenar { transform-origin: left center; animation: llenar 700ms var(--ease-salida) both; }
+}
+@layer base {
+  a, button, [data-slot="table-row"] { transition-property: color, background-color, border-color, box-shadow, opacity; transition-duration: 120ms; transition-timing-function: ease-out; }
+}
+
+/* Transición del login al panel: el formulario se desvanece y el marco entra en dos tiempos (menú, luego contenido). */
+@keyframes salir-login { to { opacity: 0; transform: scale(0.985); } }
+@keyframes menu-entra { from { opacity: 0; transform: translateX(-12px); } }
+@layer utilities {
+  .salir-login { animation: salir-login 220ms ease-in both; }
+  .recien [data-slot="sidebar-container"] { animation: menu-entra 380ms var(--ease-salida) both; }
+  .recien [data-slot="sidebar-inset"] > header { animation: entrar 320ms var(--ease-salida) 80ms both; }
+  .recien #contenido > .entrar { animation: entrar 420ms var(--ease-salida) 160ms both; }
+}

@@ -15,12 +15,14 @@ En la pantalla de inicio de sesión hay un botón por usuario. Vale cualquier co
 
 | Usuario | Rol | Qué puede probar |
 |---|---|---|
-| Ana Ruiz (`ana@turbineh.com`) | Lector | Trabajo diario, clientes de su cartera, emitir facturas, resolver un fallo de entrega, conciliar cobros, registrar bajas |
-| Pablo Serrano (`pablo@turbineh.com`) | Administrador | Lo anterior en su cartera, más resolver aprobaciones, la bandeja de administración y anonimizar datos personales |
+| Ana Ruiz (`ana@turbineh.com`) | Lector (personal operativo) | Solo los clientes de su cartera: trabajo diario, emitir facturas, resolver un fallo de entrega, conciliar cobros, registrar bajas, incidencias |
+| Pablo Serrano (`pablo@turbineh.com`) | Administrador | Lo anterior sobre **todos** los clientes, más resolver aprobaciones, la bandeja de administración, anonimizar datos personales y validar clientes nuevos |
 
 También se puede entrar directamente con `index.html?usuario=ana` o `index.html?usuario=pablo`.
 
 «Restablecer datos de ejemplo», en el menú, devuelve todo al punto de partida.
+
+Para ver la **sesión caducada por inactividad** sin esperar 15 minutos: `index.html?usuario=ana&caducar=10` (segundos). Para ver el **bloqueo temporal**, pulsa «Iniciar sesión» cinco veces con un correo válido y la contraseña vacía.
 
 ## Recorridos que se pueden probar
 
@@ -35,14 +37,22 @@ También se puede entrar directamente con `index.html?usuario=ana` o `index.html
 | Pedir aprobación por importe (Ana) y aprobarla o rechazarla (Pablo) | Nueva factura, Aprobaciones | CU-26, CU-27 |
 | Resolver el fallo de entrega de la F-2026-0141 corrigiendo el correo de Luis | Trabajo diario | CU-23, CU-24 |
 | Conciliar a mano un cobro retenido y revertir una conciliación | Cobros | CU-35, CU-36 |
+| Dar de alta un cliente con aviso de CIF repetido (prueba con B26000001) | Clientes, «Nuevo cliente» | CU-05, CU-06 |
+| Alta, cambio y pausa de la suscripción, con el prorrateo | Ficha, pestaña Suscripción | CU-14, CU-15, CU-16 |
+| Corregir el correo desde la factura y reenviar; enviar a otro contacto | Detalle de factura | CU-23, CU-24 |
+| Seguir, resolver y cerrar incidencias (no se cierran sin resolución) | Incidencias | CU-40 |
+| Recuperar la contraseña (enlace válido y caducado) y bloqueo por intentos | Inicio de sesión | CU-01, CU-02 |
 | Registrar una baja manteniendo el recobro | Ficha del cliente | CU-17 |
 | Anonimizar los datos personales de un contacto (Pablo) | Ficha de Transportes Ebro Norte | CU-54 |
 
 ## Qué no es
 
-- No tiene reglas de negocio reales ni control de acceso: el filtro de cartera y los permisos se simulan en el navegador.
+- Es solo frontend: no hay servidor, base de datos ni envío real de correos. Las reglas de negocio y los permisos (cartera, roles) se simulan en el navegador.
 - El umbral de aprobación (3.000 €) y el aviso de importe atípico son valores de ejemplo; en el diseño son parámetros configurables (FR-49, CU-21 FA-1).
-- Las pantallas sin boceto en la Entrega 3 (alta de cliente, suscripción, incidencias) no están, salvo la bandeja de aprobaciones, que se incluye en versión sencilla para cerrar el circuito de aprobación.
+- Un administrador que pide aprobar una factura suya por encima del umbral deja la solicitud sin resolver (no hay segundo administrador); es un punto pendiente de decidir.
+- El plazo de pago por defecto (30 días) es un valor de ejemplo, pendiente de fijar con el cliente; cada ficha puede tener su plazo pactado.
+- Faltan, por ser de otras entregas: panel global del administrador, calendario, ajustes del superadministrador y búsqueda por ubicación o favoritos.
+- El menú incluye «Facturas» (listado y filtro por estado), que el catálogo de pantallas de la Entrega 3 no recoge; conviene añadirlo al diseño.
 
 ## Estructura
 

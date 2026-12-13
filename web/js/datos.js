@@ -15,7 +15,9 @@ window.DATOS_INICIALES = {
     umbralAprobacion: 3000,
     // CU-21 FA-1: importe fuera del patrón habitual del cliente.
     desviacionAviso: 0.5,
-    hoy: '2026-12-10'
+    hoy: '2026-12-10',
+    // CU-22: plazo por defecto si el cliente no tiene uno pactado. Valor de ejemplo, pendiente de fijar con el cliente.
+    plazoPorDefecto: 30
   },
 
   usuarios: [
@@ -76,7 +78,9 @@ window.DATOS_INICIALES = {
     { id: 'p4', cliente: 'c2', nombre: 'Irene Valdemar', rol: 'Facturación', email: 'irene@clinicavaldemar.example', telefono: '600 200 201', idioma: 'es', consentimientoWhatsapp: true, activo: true },
     { id: 'p5', cliente: 'c3', nombre: 'Íñigo Lazcano', rol: 'Facturación', email: 'contabilidad@bodegaslazcano.example', telefono: '600 300 301', idioma: 'es', consentimientoWhatsapp: false, activo: true },
     { id: 'p6', cliente: 'c4', nombre: 'Nerea Oria', rol: 'Facturación', email: 'nerea@oria.example', telefono: '600 400 401', idioma: 'es', consentimientoWhatsapp: true, activo: true },
-    { id: 'p7', cliente: 'c5', nombre: 'Raúl Pascual', rol: 'Facturación', email: 'facturas@ebronorte.example', telefono: '600 500 501', idioma: 'es', consentimientoWhatsapp: false, activo: true },
+    { id: 'p7', cliente: 'c5', nombre: 'Raúl Pascual', rol: 'Facturación', email: 'facturas@ebronorte.example', telefono: '600 500 501', idioma: 'es', consentimientoWhatsapp: false, activo: true, persona: 'per-raul' },
+    // La misma persona figura en dos empresas (A-10): sirve para probar el alcance PERSONA de CU-54.
+    { id: 'p9', cliente: 'c1', nombre: 'Raúl Pascual', rol: 'Gerencia', email: 'raul.pascual@talleresarnedo.example', telefono: '600 500 501', idioma: 'es', consentimientoWhatsapp: false, activo: true, persona: 'per-raul' },
     { id: 'p8', cliente: 'c6', nombre: 'Sara Murrieta', rol: 'Facturación', email: 'sara@hotelmurrieta.example', telefono: '600 600 601', idioma: 'es', consentimientoWhatsapp: false, activo: true }
   ],
 
@@ -162,6 +166,14 @@ window.DATOS_INICIALES = {
     }
   ],
 
+  // Correos que rebotan en la simulación del servicio de mensajería (CU-23).
+  correosInvalidos: ['luis@talleresarnedo.example'],
+
+  incidencias: [
+    { id: 'i1', tipo: 'Fallo de entrega', cliente: 'c1', factura: 'f1', prioridad: 'ALTA', estado: 'ABIERTA', fecha: '2026-12-01', descripcion: 'El correo de Luis Arnedo rebotó (el buzón no existe). Los recordatorios de esta factura están en pausa.', resolucion: '' },
+    { id: 'i2', tipo: 'Revisión', cliente: 'c3', factura: null, prioridad: 'MEDIA', estado: 'ABIERTA', fecha: '2026-10-02', descripcion: 'Falta la dirección fiscal nueva tras el traslado. Sin ella no se pueden emitir facturas.', resolucion: '' }
+  ],
+
   eventosCobro: [
     { fecha: '2026-12-03 10:12', texto: 'Cobro F-2026-0139 de 423,50 € conciliado automáticamente' },
     { fecha: '2026-12-03 10:14', texto: 'Cobro con la referencia F-2026-0139 recibido otra vez: evento duplicado ignorado' },
@@ -177,7 +189,7 @@ window.DATOS_INICIALES = {
   ],
 
   notificaciones: [
-    { id: 'n1', para: 'ana', tipo: 'ALERTA', titulo: 'Factura F-2026-0141 entregada solo en parte', detalle: 'El correo de Luis Arnedo rebotó. Los recordatorios están en pausa.', enlace: '#/facturas/f1', textoEnlace: 'Abrir incidencia', estado: 'NUEVA', fecha: '2026-12-01' },
+    { id: 'n1', para: 'ana', tipo: 'ALERTA', titulo: 'Factura F-2026-0141 entregada solo en parte', detalle: 'El correo de Luis Arnedo rebotó. Los recordatorios están en pausa.', enlace: '#/incidencias/i1', textoEnlace: 'Abrir incidencia', estado: 'NUEVA', fecha: '2026-12-01' },
     { id: 'n2', para: 'ana', tipo: 'ALERTA', titulo: 'Cobro de 653,40 € retenido', detalle: 'Dos facturas de Clínica Valdemar encajan con el importe.', enlace: '#/cobros/m1', textoEnlace: 'Abrir movimiento', estado: 'NUEVA', fecha: '2026-12-09' },
     { id: 'n3', para: 'ana', tipo: 'INFORMATIVA', titulo: 'Factura F-2026-0139 pagada', detalle: 'El cobro se concilió automáticamente.', enlace: '#/facturas/f4', textoEnlace: 'Ver factura', estado: 'NUEVA', fecha: '2026-12-03' },
     { id: 'n4', para: 'ADMINISTRACION', tipo: 'ALERTA', titulo: 'Cobro de 3.500,00 € sin referencia', detalle: 'No hay un responsable único para el cobro. Necesita revisión manual.', enlace: '#/cobros/m2', textoEnlace: 'Abrir movimiento', estado: 'NUEVA', fecha: '2026-12-10' },
