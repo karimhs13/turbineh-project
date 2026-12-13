@@ -39,7 +39,10 @@ const ENTITY_OPTIONS = ['Usuario', 'Sesion', 'RegistroAuditoria', 'Sistema'] as 
 function ActionBadge({ accion }: { accion: string }) {
   const meta = ACTION_META[accion] ?? { label: accion, tone: 'neutral' as const };
   return (
-    <span title={accion} className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${TONE_CLASSES[meta.tone]}`}>
+    <span
+      title={accion}
+      className={`inline-block max-w-full truncate rounded-full px-2 py-0.5 align-middle text-xs font-semibold ring-1 ${TONE_CLASSES[meta.tone]}`}
+    >
       {meta.label}
     </span>
   );
@@ -274,37 +277,51 @@ export default function AuditLogPage() {
       {state.kind === 'loaded' && state.data.items.length > 0 && (
         <div aria-busy={refreshing} className={refreshing ? 'opacity-70 transition-opacity' : 'transition-opacity'}>
           <div className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm xl:block">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
+            <table className="w-full table-fixed divide-y divide-slate-200 text-sm">
               <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th scope="col" className="px-4 py-3">Fecha y hora</th>
-                  <th scope="col" className="px-4 py-3">Actor</th>
-                  <th scope="col" className="px-4 py-3">Acción</th>
-                  <th scope="col" className="px-4 py-3">Entidad</th>
-                  <th scope="col" className="px-4 py-3">Motivo</th>
-                  <th scope="col" className="px-4 py-3 text-right">Detalle</th>
+                  <th scope="col" className="w-[170px] px-3 py-3">Fecha y hora</th>
+                  <th scope="col" className="w-[195px] px-3 py-3">Actor</th>
+                  <th scope="col" className="w-[195px] px-3 py-3">Acción</th>
+                  <th scope="col" className="w-[160px] px-3 py-3">Entidad</th>
+                  <th scope="col" className="px-3 py-3">Motivo</th>
+                  <th scope="col" className="w-[116px] whitespace-nowrap px-3 py-3 text-right">Detalle</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {state.data.items.map((entry) => (
                   <tr key={entry.id} className="align-top">
-                    <td className="whitespace-nowrap px-4 py-3">
+                    <td className="whitespace-nowrap px-3 py-3">
                       <Timestamp iso={entry.fechaHora} />
                     </td>
-                    <td className="px-4 py-3">
-                      <p className="whitespace-nowrap text-slate-900">{entry.actorEmail ?? 'Sistema'}</p>
+                    <td className="px-3 py-3">
+                      <p className="truncate text-slate-900" title={entry.actorEmail ?? 'Sistema'}>
+                        {entry.actorEmail ?? 'Sistema'}
+                      </p>
                       <p className="text-xs text-slate-500">{roleLabel(entry.actorRol)}</p>
                     </td>
-                    <td className="px-4 py-3">
-                      <ActionBadge accion={entry.accion} />
+                    <td className="px-3 py-3">
+                      <div className="max-w-full overflow-hidden">
+                        <ActionBadge accion={entry.accion} />
+                      </div>
                     </td>
-                    <td className="px-4 py-3">
-                      <p className="text-slate-900">{entry.entidadAfectada}</p>
-                      {entry.entidadId !== null && <p className="max-w-[12rem] truncate font-mono text-xs text-slate-500">{entry.entidadId}</p>}
+                    <td className="px-3 py-3">
+                      <p className="truncate text-slate-900" title={entry.entidadAfectada}>
+                        {entry.entidadAfectada}
+                      </p>
+                      {entry.entidadId !== null && (
+                        <p className="truncate font-mono text-xs text-slate-500" title={entry.entidadId}>
+                          {entry.entidadId}
+                        </p>
+                      )}
                     </td>
-                    <td className="max-w-xs px-4 py-3 text-slate-600">{entry.motivo ?? '—'}</td>
-                    <td className="px-4 py-3 text-right">
-                      <Button variant="secondary" onClick={() => setSelected(entry)} className="px-3 py-1.5 text-xs">
+                    <td className="px-3 py-3 text-slate-600">
+                      <p className="line-clamp-2 break-words" title={entry.motivo ?? undefined}>
+                        {entry.motivo ?? '—'}
+                      </p>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right">
+                      <Button variant="secondary" onClick={() => setSelected(entry)} className="whitespace-nowrap px-3 py-1.5 text-xs">
                         Ver detalle
                       </Button>
                     </td>
