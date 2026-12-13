@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-17 Acciones sobre una factura emitida</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / facturas / detalle / acciones</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a>Clientes</a>
+        <a class="activo">Facturas</a>
+        <a>Presupuestos</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <a>Informes</a>
+        <div class="grupo-menu">Administración</div>
+        <a>Dashboard</a>
+        <a>Usuarios</a>
+        <a>Tramos y tarifas</a>
+        <a>Catálogo</a>
+        <a>Importaciones</a>
+        <a>Periodos</a>
+        <a>Configuración</a>
+        <a>Plantillas</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Administrador<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Ves todos los clientes</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+
+<p class="sub" style="margin-bottom:6px"><span class="enlace">Facturas</span> / <span class="enlace">Factura <span class="ph w60"></span></span> / Más acciones</p>
+<div class="fila" style="justify-content:space-between"><h1>Factura <span class="ph w120"></span></h1><div class="fila">Estado <span class="estado aviso">Vencida</span></div></div>
+<div class="fila" style="margin:12px 0"><span class="btn">Rectificar</span><span class="btn">Anular</span><span class="btn">Declarar incobrable</span><span class="btn">Pausar recordatorios</span> <span class="m">1</span></div>
+<div class="col2">
+  <div class="caja marcada">
+    <h3>Rectificar factura <span class="m">2</span></h3>
+    <div class="campo"><label>Motivo</label><div class="input area"><span class="ph w160"></span></div></div>
+    <div class="campo"><label>Cambios o importe a rectificar</label><div class="input"><span class="ph w120"></span></div></div>
+    <p>Vista previa: <strong>Rectificativa</strong> vinculada a la factura original, con número propio al emitirse. La original pasará a Rectificada y se recalculará el saldo del cliente. <span class="m">3</span></p>
+    <span class="btn primario">Solicitar autorización</span> <span class="m">4</span>
+    <p class="ayuda">Anular sigue el mismo camino: motivo, autorización y documento de anulación vinculado; la original pasa a Anulada.</p>
+    <div class="mensaje aviso" style="margin-top:8px"><strong>No se puede rectificar: el periodo está cerrado</strong>Solo un superadministrador puede reabrirlo (UI-22). <span class="m">5</span></div>
+  </div>
+  <div>
+    <div class="caja">
+      <h3>Declarar incobrable <span class="m">6</span></h3>
+      <div class="campo"><label>Motivo</label><div class="input area"></div></div>
+      <p class="ayuda">Requiere aprobación. Incobrable no es Pagada; puede requerirse además una rectificativa.</p>
+      <span class="btn">Solicitar aprobación</span>
+    </div>
+    <div class="caja">
+      <h3>Pausar recordatorios <span class="m">7</span></h3>
+      <div class="check radio"><i class="si"></i>En disputa</div><div class="check radio" style="margin:4px 0 8px"><i></i>Seguimiento pausado</div>
+      <div class="campo"><label>Motivo y fecha de revisión</label><div class="input"><span class="ph w120"></span> · <span class="ph w60"></span></div></div>
+      <p class="ayuda">El saldo sigue pendiente y visible en Trabajo diario.</p>
+      <span class="btn">Pausar</span> <span class="btn peq">Reanudar seguimiento</span>
+    </div>
+    <div class="mensaje aviso"><strong>No tienes permiso para pausar recordatorios</strong>Pídeselo a un administrador. <span class="m">8</span></div>
+    <div class="mensaje">Esta factura ya está pagada: la acción no procede. <span class="m">9</span></div>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Acciones sobre una factura emitida desde su detalle (UI-10). Una factura emitida nunca se edita. <span class="ref">RB-15</span></li>
+      <li>Rectificar con motivo y cambios; la propuesta parte de la original. <span class="ref">CU-28 pasos 1–3, FR-87</span></li>
+      <li>La rectificativa se vincula a la original, que pasa a Rectificada; se recalcula el saldo. Anular: FA-1. <span class="ref">CU-28 pasos 5–6, FA-1</span></li>
+      <li>Requiere autorización (UI-09); si se rechaza, la factura queda igual. <span class="ref">CU-28 paso 4, FE-2, CU-26</span></li>
+      <li>Periodo cerrado: se deniega. <span class="ref">CU-28 FE-1, RB-08</span></li>
+      <li>Incobrable solo para facturas vencidas, con motivo y aprobación; detiene los recordatorios y no equivale a Pagada. <span class="ref">CU-37, FR-62, RB-22</span></li>
+      <li>Pausar recordatorios: En disputa o Seguimiento pausado, motivo y fecha de revisión; reanudar retoma la cadencia. <span class="ref">CU-34 pasos 1–7, FA-1, FR-61</span></li>
+      <li>Sin permiso explícito no se pausa. <span class="ref">CU-34 FE-1, RB-02</span></li>
+      <li>Factura pagada: no procede pausar ni declarar incobrable. <span class="ref">CU-34 FE-2, CU-37 FE-1</span></li>
+    </ol>
+    <p>Rectificar, anular e incobrable solo aparecen a administradores; pausar recordatorios, al personal con permiso explícito.</p>
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-17</dd></div>
+      <div><dt>Pantalla</dt><dd>Acciones sobre una factura emitida</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-28, CU-37, CU-34</dd></div>
+      <div><dt>Actor</dt><dd>Rectificar, anular, incobrable: Administrador. Pausar: Personal operativo con permiso</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

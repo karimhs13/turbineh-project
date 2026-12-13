@@ -1,6 +1,6 @@
 @startuml navegacion
 !pragma layout smetana
-title Turbine: modelo de navegación de la interfaz web (Entrega 3)
+title Turbine: modelo de navegación de la interfaz web, trabajo operativo (Entrega 3)
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Arial
@@ -22,6 +22,11 @@ state "UI-09 Bandeja de aprobaciones" as UI09
 state "UI-10 Detalle de factura y entrega" as UI10
 state "UI-11 Cobros y conciliación" as UI11
 state "UI-12 Incidencias" as UI12
+state "UI-14 Fusionar o reactivar ficha" as UI14
+state "UI-15 Importaciones" as UI15
+state "UI-17 Acciones sobre factura emitida" as UI17
+state "UI-19 Presupuestos" as UI19
+state "UI-21 Informes" as UI21
 
 [*] --> UI01
 UI01 --> UI01 : Iniciar sesión [correo fuera del dominio,\ncredenciales erróneas o cuenta inactiva] / error;\nRecuperar contraseña / mensaje neutro;\n[enlace caducado] / pedir otro
@@ -40,10 +45,21 @@ UI03 --> UI05 : Nuevo cliente
 UI05 --> UI05 : Guardar [datos no válidos] / campo y motivo;\n[posible duplicado] / aviso sin bloquear
 UI05 --> UI04 : Guardar [datos válidos]
 UI05 --> UI03 : Cancelar
+UI05 --> UI14 : Pedir fusión o reactivación\n[duplicado; Administrador]
+UI14 --> UI14 : Fusionar o reactivar [sin permiso] /\noperación denegada
+UI14 --> UI06 : Reactivar [confirmada] /\nconfigurar suscripción
+UI14 --> UI04 : Confirmar fusión o Cancelar
+UI04 --> UI06 : Configurar suscripción\n[cliente recién creado]
+UI03 --> UI15 : Importar CSV
+UI15 --> UI15 : Subir [fichero no legible] / error;\nRevisar [filas con error] / se rechazan;\n[fila duplicada] / omitir
+UI15 --> UI14 : Enviar a revisión\n[fila duplicada]
+UI15 --> UI03 : Importar las filas válidas o Cancelar
 
 UI04 --> UI04 : Guardar ficha [conflicto] / diferencias;\nDesactivar contacto [único de\nfacturación] / aviso
 UI04 --> UI06 : Pestaña Suscripción
-UI06 --> UI04 : Guardar o Cancelar
+UI06 --> UI04 : Confirmar suscripción [datos válidos]\no Cancelar
+UI06 --> UI06 : Confirmar [falta contacto o dato fiscal] /\nbloqueo; Pausar / Reanudar
+UI06 --> UI09 : Ajustar importe\n[supera el umbral]
 UI04 --> UI07 : Registrar baja /\nAnonimizar [Administrador]
 UI07 --> UI07 : Anonimizar [sin solicitud o sin confirmar] /\nbotón desactivado
 UI07 --> UI04 : Confirmar o Cancelar
@@ -53,18 +69,32 @@ UI08 --> UI08 : Emitir [faltan datos fiscales,\nperiodo cerrado o fallo del PDF]
 UI08 --> UI04 : Ir a datos fiscales /\nGuardar borrador / Cancelar
 UI08 --> UI09 : Solicitar aprobación\n[requiere aprobación]
 UI09 --> UI08 : Abrir factura [aprobada:\nLista para emitir]
+UI09 --> UI09 : Aprobar [solicitud propia sobre el umbral\no ya resuelta] / aviso; Rechazar; Reasignar
 UI08 --> UI10 : Emitir factura [confirmada]
 
 UI04 --> UI10 : Abrir factura
 UI10 --> UI04 : Corregir contacto
 UI10 --> UI10 : Reenviar solo al destinatario fallido /\nnuevo intento
+UI10 --> UI17 : Más acciones
+UI17 --> UI09 : Rectificar, anular o declarar incobrable\n[requiere aprobación]
+UI17 --> UI17 : [periodo cerrado, sin permiso\no factura pagada] / aviso
+UI17 --> UI10 : Pausar o reanudar recordatorios / Cancelar
+UI12 --> UI10 : Abrir factura asociada
+UI12 --> UI12 : Cerrar [sin resolución] / no se permite
+UI02 --> UI19 : Menú Presupuestos
+UI19 --> UI08 : Convertir en factura [aceptado]
+UI19 --> UI19 : Convertir [no aceptado] / aviso
+UI02 --> UI21 : Menú Informes
+UI21 --> UI21 : Generar / estado en segundo plano;\n[completado con errores] / qué falló
 
 UI11 --> UI11 : Conciliar [factura ya saldada] / aviso;\nRevertir [con motivo]
 
 note bottom of UI02
-  El menú lateral (Trabajo diario, Clientes, Cobros,
-  Aprobaciones, Incidencias) y «Cerrar sesión» están
-  en todas las pantallas; por claridad solo se dibujan
-  desde UI-02. «Volver» regresa a la pantalla anterior.
+  El menú lateral (Trabajo diario, Clientes, Facturas,
+  Presupuestos, Cobros, Aprobaciones, Incidencias, Informes)
+  y «Cerrar sesión» están en todas las pantallas; por claridad
+  solo se dibujan desde UI-02. «Volver» regresa a la pantalla
+  anterior. Las pantallas de administración están en
+  navegacion_admin.puml.
 end note
 @enduml

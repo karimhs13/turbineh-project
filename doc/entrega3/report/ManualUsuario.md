@@ -1,5 +1,5 @@
 # Manual de usuario
-**Aplicación:** Turbine · **Equipo:** Grupo Perritos · **Versión:** 1.0 (10/12/2026)
+**Aplicación:** Turbine · **Equipo:** Grupo Perritos · **Versión:** 1.1 (13/12/2026)
 
 ## 1. Introducción
 Turbine es la aplicación web de facturación de TurbineH. Sirve para llevar los clientes y sus contactos, preparar y emitir facturas, seguir su entrega, revisar los cobros y atender cada día lo que está pendiente.
@@ -40,7 +40,7 @@ Al iniciar sesión se abre la **pantalla de trabajo diario**, que reúne lo que 
 ![Pantalla de trabajo diario](../prototipos/UI-02.png)
 
 **Qué hay en la pantalla:**
-- **Menú lateral, siempre visible:** Trabajo diario, Clientes, Cobros, Aprobaciones e Incidencias.
+- **Menú lateral, siempre visible:** Trabajo diario, Clientes, Facturas, Presupuestos, Cobros, Aprobaciones, Incidencias e Informes. Los administradores ven además el grupo «Administración» (Dashboard, Usuarios, Tramos y tarifas, Catálogo, Importaciones, Periodos, Configuración y Plantillas); el superadministrador, también Auditoría y Salud y copias.
 - **Buscador, en la parte superior:** busca clientes y facturas de tu cartera.
 - **«Solo ves los clientes de tu cartera»:** este indicador aparece en todas las pantallas. Si intentas abrir un cliente que no está en tu cartera, la aplicación te deniega el acceso y lo registra.
 - **Grupos de pendientes:** fallos de entrega, conciliaciones pendientes, aprobaciones, vencimientos próximos e impagos, y alertas operativas. Cada grupo muestra cuántos elementos tiene. Cada elemento lleva un botón que te lleva directamente a donde se resuelve: por ejemplo, un fallo de entrega abre el detalle de la factura y un cobro retenido abre la pantalla de cobros. Si un grupo está vacío, verás «No tienes nada pendiente en este grupo».
@@ -125,7 +125,7 @@ La aplicación guarda el borrador automáticamente («Borrador guardado automát
    - Si se aprueba, la factura queda Lista para emitir. Vuelve a abrirla y confirma la emisión (paso 5).
    - Si se rechaza, la factura vuelve a Borrador con el motivo del rechazo. Corrígela y vuelve a empezar.
 
-La bandeja de aprobaciones no tiene boceto en esta entrega; su papel está descrito en el [modelo de navegación](DisenoInterfaz.md#3-modelo-de-navegación).
+Cómo resuelve el administrador la solicitud: apartado 4.12.
 
 **Si algo sale mal:**
 - «Faltan datos fiscales del cliente»: la emisión queda bloqueada y el panel indica qué dato falta. Pulsa «Ir a datos fiscales», complétalo en la ficha y vuelve. La factura sigue en Borrador.
@@ -221,6 +221,261 @@ La bandeja de aprobaciones no tiene boceto en esta entrega; su papel está descr
 - Si el contacto es el único de facturación de un cliente activo, verás un aviso antes de continuar: revisa los contactos del cliente.
 - Si cancelas, no se cambia nada.
 
+#### Operaciones del personal operativo
+
+### 4.7. Buscar y dar de alta un cliente
+**Quién puede realizarla:** personal operativo.
+
+**Antes de empezar:** comprueba con el buscador que el cliente no existe ya.
+
+**Pasos:**
+1. En «Clientes», escribe en el buscador el nombre, el identificador fiscal, un contacto o un número de factura. Acota con los filtros (ubicación, sector, estado, favoritos, recientes) y, si repites la consulta a menudo, pulsa «Guardar vista».
+2. Si no existe, pulsa «Nuevo cliente».
+3. Rellena los datos comerciales y fiscales (elige país y divisa si es extranjero) y añade al menos un contacto marcado como contacto de facturación.
+4. Pulsa «Guardar cliente».
+
+![Buscar y dar de alta un cliente](../prototipos/UI-05.png)
+
+**Resultado esperado:** el cliente queda en «Pendiente de validación», asignado a ti, y se te ofrece configurar su suscripción (apartado 4.8). El borrador se guarda solo mientras escribes.
+
+**Si algo sale mal:**
+- «Ya existe un cliente con este identificador fiscal»: abre la ficha existente, pide a un administrador que la fusione o reactive, o continúa si es otra entidad. Nunca se fusiona nada sin un administrador.
+- Un campo no es válido: se marca el campo y el motivo sin borrar lo demás.
+- Faltan datos fiscales: puedes guardar, pero no activar la suscripción ni facturar hasta completarlos.
+- «No hay clientes con estos filtros»: quita algún filtro.
+
+### 4.8. Configurar, pausar o reanudar la suscripción
+**Quién puede realizarla:** personal operativo, sobre los clientes de su cartera.
+
+**Antes de empezar:** el cliente debe tener datos fiscales y un contacto de facturación.
+
+**Pasos:**
+1. En la ficha del cliente, abre la pestaña «Suscripción».
+2. Indica el plan, la fecha de inicio, las condiciones de pago y el responsable. La tarifa se sugiere según el tramo anual del cliente.
+3. Revisa la vista previa de la primera cuota: muestra los días facturados y la fórmula.
+4. Pulsa «Confirmar suscripción».
+5. Para pausarla, rellena el motivo y las fechas en «Pausar suscripción» y pulsa «Pausar». Para reanudarla, indica la fecha efectiva y pulsa «Reanudar».
+
+![Configurar, pausar o reanudar la suscripción](../prototipos/UI-06.png)
+
+**Resultado esperado:** la suscripción queda activa y la factura mensual se genera sola el día 1. Durante una pausa no se generan mensualidades; las facturas ya emitidas siguen su cobro.
+
+**Si algo sale mal:**
+- «No se puede activar la suscripción»: falta el contacto de facturación o un dato fiscal; complétalo.
+- Si cambias la tarifa o aplicas un descuento por encima del umbral, la suscripción queda pendiente de aprobación.
+- Si la fecha de inicio es futura, el cliente sigue en «Pendiente de validación» hasta esa fecha.
+- Al llegar la fecha prevista de una pausa recibirás un aviso; los cobros no se reanudan solos.
+
+### 4.9. Registrar un presupuesto y convertirlo en factura
+**Quién puede realizarla:** personal operativo.
+
+**Antes de empezar:** el cliente debe estar en tu cartera.
+
+**Pasos:**
+1. En «Presupuestos», pulsa «Nuevo presupuesto» y añade las líneas.
+2. Cuando el cliente responda, pulsa «Registrar aceptación» o «Registrar rechazo» y adjunta la evidencia.
+3. Si está aceptado, pulsa «Convertir en factura puntual» y sigue el apartado 4.3.
+
+![Registrar un presupuesto y convertirlo en factura](../prototipos/UI-19.png)
+
+**Resultado esperado:** se crea un borrador de factura vinculado al presupuesto, que no cambia.
+
+**Si algo sale mal:**
+- «Solo se convierten presupuestos aceptados»: registra antes la aceptación.
+
+### 4.10. Gestionar una incidencia o pausar los recordatorios de una factura
+**Quién puede realizarla:** personal operativo; pausar recordatorios requiere permiso explícito.
+
+**Antes de empezar:** la incidencia debe ser de un cliente de tu cartera.
+
+**Pasos:**
+1. En «Incidencias», abre la incidencia o pulsa «Nueva incidencia» e indica tipo, prioridad y responsable.
+2. Añade comentarios o adjuntos. Si afecta al cobro, marca «Pausar los recordatorios de la factura» con una fecha de revisión.
+3. Para pausar desde la factura, en su detalle pulsa «Más acciones» › «Pausar recordatorios», elige «En disputa» o «Seguimiento pausado» e indica el motivo y la fecha.
+4. Cuando esté resuelta, escribe la resolución y pulsa «Cerrar incidencia».
+
+![Gestionar una incidencia o pausar los recordatorios de una factura](../prototipos/UI-12.png)
+
+**Resultado esperado:** la incidencia queda cerrada y se reanudan los recordatorios que tuviera pausados. La factura sigue con su saldo pendiente mientras está pausada.
+
+**Si algo sale mal:**
+- No se puede cerrar sin resolución: escríbela.
+- «No tienes permiso para pausar recordatorios»: pídeselo a un administrador.
+- Si la factura ya está pagada, la pausa no procede.
+
+### 4.11. Exportar un informe o importar clientes
+**Quién puede realizarla:** personal operativo.
+
+**Antes de empezar:** solo se exportan los datos de tu cartera.
+
+**Pasos:**
+1. En «Informes», elige el informe, los filtros y el formato (CSV o PDF) y pulsa «Generar».
+2. Sigue el estado en «Mis exportaciones» y pulsa «Descargar» cuando esté «Completado». Puedes cerrar la sesión mientras se genera.
+3. Para importar clientes, en «Clientes» pulsa «Importar CSV», sube el fichero, asocia las columnas y revisa las filas.
+4. Pulsa «Importar solo las válidas».
+
+![Exportar un informe o importar clientes](../prototipos/UI-21.png)
+
+**Resultado esperado:** el informe queda disponible para descargar y la exportación queda registrada. En la importación, se crean los clientes válidos y se te muestra un resumen con las filas rechazadas y su motivo.
+
+**Si algo sale mal:**
+- «Completado con errores»: pulsa «Qué falló» y vuelve a generar con filtros más acotados.
+- «No se puede leer el fichero»: debe ser un CSV en UTF-8.
+- Filas duplicadas: omítelas o envíalas a revisión de un administrador.
+
+#### Operaciones del administrador
+
+### 4.12. Aprobar o rechazar una solicitud
+**Quién puede realizarla:** administrador (también el solicitante, para consultar sus solicitudes).
+
+**Antes de empezar:** hay solicitudes pendientes en «Aprobaciones».
+
+**Pasos:**
+1. En «Aprobaciones», pestaña «Pendientes de resolver», selecciona la solicitud.
+2. Revisa el motivo, los valores y el comentario del solicitante.
+3. Escribe tu comentario y pulsa «Aprobar» o «Rechazar». Si el aprobador está ausente, usa «Reasignar o designar suplente».
+
+![Aprobar o rechazar una solicitud](../prototipos/UI-09.png)
+
+**Resultado esperado:** la operación original continúa (o vuelve al solicitante) y el solicitante recibe un aviso. La decisión queda auditada.
+
+**Si algo sale mal:**
+- «No puedes aprobar tu propia solicitud»: debe resolverla otro administrador.
+- Si otra persona ya la resolvió, verás un aviso y no se hace nada más.
+- El solicitante puede seguir el estado en «Mis solicitudes» y cancelarla mientras esté pendiente.
+
+### 4.13. Gestionar usuarios y asignar clientes
+**Quién puede realizarla:** administrador.
+
+**Antes de empezar:** la persona debe tener correo @turbineh.com.
+
+**Pasos:**
+1. En «Administración › Usuarios», pulsa «Nuevo usuario», indica el correo y el rol, y pulsa «Crear y enviar enlace».
+2. Para dar de baja a alguien, pulsa «Desactivar» y confirma; después, «Reasignar sus clientes».
+3. En «Clientes», selecciona clientes y elige «Asignar a…», «Delegar temporalmente» (con fechas) o «Desasignar». Revisa el alcance y confirma.
+
+![Gestionar usuarios y asignar clientes](../prototipos/UI-13.png)
+
+**Resultado esperado:** la persona recibe un enlace para fijar su contraseña. Al desactivar, no puede entrar pero su historial se conserva. Tras una asignación masiva ves un resumen de correctos y fallidos.
+
+**Si algo sale mal:**
+- «Solo se admiten cuentas @turbineh.com» o correo ya registrado: corrígelo.
+- El rol Superadministrador solo lo concede otro superadministrador.
+- Una asignación a un usuario inactivo se rechaza; el resto se aplica.
+
+### 4.14. Resolver un cliente duplicado
+**Quién puede realizarla:** administrador.
+
+**Antes de empezar:** se ha detectado un identificador fiscal repetido.
+
+**Pasos:**
+1. Abre «Resolver duplicado» desde el aviso.
+2. Para recuperar una ficha antigua, pulsa «Reactivar»; para unir dos fichas, elige la ficha principal y, campo a campo, qué dato se conserva.
+3. Revisa qué se moverá y pulsa «Confirmar fusión».
+
+![Resolver un cliente duplicado](../prototipos/UI-14.png)
+
+**Resultado esperado:** queda una sola ficha con todo su historial. Las facturas emitidas no cambian.
+
+**Si algo sale mal:**
+- Si no eres administrador, la opción no está disponible: pídeselo a uno.
+
+### 4.15. Rectificar, anular o declarar incobrable una factura
+**Quién puede realizarla:** administrador.
+
+**Antes de empezar:** la factura está emitida o vencida y su periodo no está cerrado.
+
+**Pasos:**
+1. En el detalle de la factura, pulsa «Más acciones».
+2. Elige «Rectificar», «Anular» o «Declarar incobrable» e indica el motivo y, si procede, los cambios.
+3. Pulsa «Solicitar autorización»; la resuelve otro administrador en «Aprobaciones».
+
+![Rectificar, anular o declarar incobrable una factura](../prototipos/UI-17.png)
+
+**Resultado esperado:** tras la aprobación se emite la rectificativa o el documento de anulación, vinculado a la original, y se recalcula el saldo del cliente; o la factura pasa a Incobrable, que no es lo mismo que Pagada.
+
+**Si algo sale mal:**
+- «El periodo está cerrado»: solo un superadministrador puede reabrirlo.
+- Si se rechaza la autorización, la factura no cambia.
+- Si la factura ya está pagada, la acción no procede.
+
+### 4.16. Mantener tramos, tarifas, catálogo y la revisión anual
+**Quién puede realizarla:** tabla de tramos: superadministrador; revisión anual y catálogo: administrador.
+
+**Antes de empezar:** —
+
+**Pasos:**
+1. En «Tramos y tarifas», edita los límites y tarifas, indica la fecha de efecto y pulsa «Guardar tabla».
+2. En «Revisiones anuales», abre la revisión de un cliente, introduce la facturación verificada y su fuente, revisa la propuesta y pulsa «Aprobar actualización» o «Rechazar».
+3. En «Catálogo», crea o desactiva conceptos y gestiona las categorías.
+
+![Mantener tramos, tarifas, catálogo y la revisión anual](../prototipos/UI-16.png)
+
+**Resultado esperado:** los cambios solo afectan a operaciones futuras; las facturas emitidas conservan sus importes y categorías.
+
+**Si algo sale mal:**
+- «El tramo C se solapa con el B»: ajusta los límites.
+- Un ajuste por encima del umbral necesita aprobación.
+- Una corrección de un periodo anterior requiere abrir un expediente de regularización; no se generan cobros retroactivos.
+
+### 4.17. Consultar el dashboard, informes de gestoría y cerrar periodos
+**Quién puede realizarla:** administrador; la reapertura de un periodo la autoriza el superadministrador.
+
+**Antes de empezar:** —
+
+**Pasos:**
+1. En «Dashboard», elige semana, mes o año y los filtros. Pulsa una cifra para ver las facturas que la componen. Define los objetivos en el bloque «Objetivos».
+2. En «Informes › Paquete para la gestoría», elige el periodo y pulsa «Generar paquete»; descárgalo y envíalo a la gestoría por el cauce acordado.
+3. En «Periodos», pulsa «Cerrar», revisa el alcance y las incidencias pendientes y confirma. Para corregir un periodo cerrado, pulsa «Solicitar reapertura» con el motivo.
+
+![Consultar el dashboard, informes de gestoría y cerrar periodos](../prototipos/UI-20.png)
+
+**Resultado esperado:** ves lo facturado, cobrado y pendiente en euros frente a los objetivos; el paquete queda versionado; el periodo cerrado no admite cambios.
+
+**Si algo sale mal:**
+- Importes en otra divisa sin tipo de cambio: se avisa y se excluyen del total convertido.
+- Si ya hay un objetivo del mismo tipo y periodo, modifica el existente.
+- No se puede cerrar con operaciones en curso; espera a que terminen.
+- Un periodo sin facturas no genera paquete.
+
+### 4.18. Configurar parámetros, alertas, calendario y plantillas
+**Quién puede realizarla:** parámetros y datos del emisor: superadministrador; alertas, calendario y plantillas: administrador.
+
+**Antes de empezar:** —
+
+**Pasos:**
+1. En «Configuración», cambia el parámetro (plazo de pago, recordatorios, umbral) o los datos del emisor y pulsa «Revisar y confirmar».
+2. En la pestaña «Alertas», ajusta el parámetro de una regla y usa «Previsualizar efecto» antes de activarla; en «Calendario laboral», marca los festivos.
+3. En «Plantillas», edita el texto con las variables disponibles, pulsa «Enviar prueba a mi correo» y, si es correcto, «Activar».
+
+![Configurar parámetros, alertas, calendario y plantillas](../prototipos/UI-23.png)
+
+**Resultado esperado:** los cambios se aplican a partir de ahora y quedan registrados. Los envíos que caen en festivo pasan al siguiente día laborable. Cada plantilla activada crea una versión nueva.
+
+**Si algo sale mal:**
+- Un valor no válido se rechaza con el motivo y se mantiene el anterior.
+- «Variable no reconocida»: corrígela para poder activar la plantilla; puedes «Restaurar» una versión anterior.
+
+#### Operaciones del superadministrador
+
+### 4.19. Consultar la auditoría y supervisar el sistema
+**Quién puede realizarla:** superadministrador.
+
+**Antes de empezar:** —
+
+**Pasos:**
+1. En «Auditoría», filtra por usuario, acción, entidad o fechas y abre un registro para ver el antes y el después; «Ver cronología» muestra toda la historia de una factura o cliente.
+2. En «Salud y copias», revisa las ejecuciones automáticas, la cola de envíos, los conectores y la última copia. «Ver excepciones» abre las incidencias generadas.
+3. Para restaurar una copia, pulsa «Restaurar», elige producción o pruebas y confirma.
+
+![Consultar la auditoría y supervisar el sistema](../prototipos/UI-26.png)
+
+**Resultado esperado:** la auditoría solo se consulta, nunca se modifica. La restauración se resume y queda auditada.
+
+**Si algo sale mal:**
+- «La copia no supera la verificación de integridad»: no se ha tocado nada; elige otra copia.
+- Un conector degradado deja envíos pendientes o fallidos que se reintentan al recuperarse.
+
 ## 5. Problemas frecuentes y ayuda
 | Problema | Qué puede hacer el usuario |
 |---|---|
@@ -234,6 +489,10 @@ La bandeja de aprobaciones no tiene boceto en esta entrega; su papel está descr
 | No puedo cerrar una alerta. | Las alertas operativas se cierran con «Atendida» o «Resuelta», no con «Marcar como leída». |
 | No puedo desactivar un contacto. | Es el único contacto de facturación de un cliente activo. Añade otro antes. |
 | Se ha cerrado mi sesión. | La sesión se cierra tras un tiempo sin uso. Vuelve a iniciar sesión; los borradores se guardan automáticamente. |
+| No puedo activar una suscripción. | Falta el contacto de facturación o un dato fiscal. Complétalo en la ficha del cliente. |
+| No puedo convertir un presupuesto. | Registra antes la aceptación del cliente. |
+| Mi exportación terminó «Completado con errores». | Pulsa «Qué falló» y genera de nuevo con filtros más acotados. |
+| No veo el grupo «Administración» del menú. | Solo aparece a administradores; Auditoría y Salud y copias, solo al superadministrador. |
 | He olvidado la contraseña o el enlace ha caducado. | Usa «¿Has olvidado tu contraseña?» en la pantalla de inicio de sesión y, si el enlace caduca, «Pedir un enlace nuevo». |
 
 ## 6. Cobertura (anexo técnico breve)
@@ -247,7 +506,21 @@ La bandeja de aprobaciones no tiene boceto en esta entrega; su papel está descr
 | 4.4 | CU-23, CU-24, CU-29 | UI-02, UI-10, UI-04 |
 | 4.5 | CU-35, CU-36 | UI-02, UI-11 |
 | 4.6 | CU-17, CU-54 | UI-04, UI-07 |
+| 4.7 | CU-11, CU-05, CU-06 | UI-03, UI-05 |
+| 4.8 | CU-14, CU-15, CU-16 | UI-04, UI-06 |
+| 4.9 | CU-31 | UI-19, UI-08 |
+| 4.10 | CU-40, CU-34 | UI-12, UI-17 |
+| 4.11 | CU-43, CU-10 | UI-21, UI-03, UI-15 |
+| 4.12 | CU-26, CU-27 | UI-09 |
+| 4.13 | CU-03, CU-04 | UI-13, UI-03 |
+| 4.14 | CU-07 | UI-14 |
+| 4.15 | CU-28, CU-37 | UI-10, UI-17, UI-09 |
+| 4.16 | CU-18, CU-19, CU-30 | UI-16, UI-18 |
+| 4.17 | CU-41, CU-42, CU-45, CU-44 | UI-20, UI-21, UI-22 |
+| 4.18 | CU-46, CU-47, CU-48 | UI-23, UI-24 |
+| 4.19 | CU-49, CU-50, CU-51 | UI-25, UI-26 |
 
 Notas:
-- Todos los apartados se basan en las pantallas con boceto, salvo dos. UI-09 (bandeja de aprobaciones) está en el catálogo y en el modelo de navegación, pero no tiene boceto en esta entrega. La gestión de usuarios del administrador (CU-03) no tiene pantalla en el catálogo: el manual solo usa su paso 4, el enlace que recibe el usuario, que se completa en UI-01.
+- Todos los apartados se basan en pantallas con boceto. El manual no describe CU-25, CU-33, CU-52 ni CU-53 porque no tienen usuario: los ejecuta la propia aplicación o un sistema externo; su efecto se ve en la pantalla de trabajo diario y en el detalle de la factura.
+- Importar facturas históricas (CU-32, UI-15) es una tarea puntual de administración y se explica en la ficha de UI-15 del diseño de la interfaz.
 - Las pantallas y mensajes citados corresponden a las fichas de [DisenoInterfaz.md](DisenoInterfaz.md). Si el diseño cambia, este manual debe actualizarse con él.

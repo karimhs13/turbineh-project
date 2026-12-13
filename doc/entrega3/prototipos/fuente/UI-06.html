@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-06 Suscripción del cliente (alta, prorrateo, pausa)</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / clientes / empresa-a / suscripcion</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a class="activo">Clientes</a>
+        <a>Facturas</a>
+        <a>Presupuestos</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <a>Informes</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Personal operativo<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Solo ves los clientes de tu cartera</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+
+<p class="sub" style="margin-bottom:6px"><span class="enlace">Clientes</span> / <span class="enlace">Empresa A</span> / Suscripción</p>
+<div class="fila" style="justify-content:space-between"><h1>Suscripción de Empresa A</h1><span class="estado hueco">Pendiente de validación</span></div>
+<div class="col-main" style="margin-top:14px">
+  <div>
+    <div class="caja">
+      <h3>Condiciones <span class="m">1</span></h3>
+      <div class="col2" style="gap:12px">
+        <div class="campo"><label>Plan o servicio</label><div class="input">Selecciona ▾</div></div>
+        <div class="campo"><label>Fecha de inicio</label><div class="input">18/03/2027</div></div>
+        <div class="campo"><label>Condiciones de pago</label><div class="input">30 días ▾</div></div>
+        <div class="campo"><label>Responsable</label><div class="input"><span class="ph w120"></span> ▾</div></div>
+      </div>
+      <div class="campo"><label>Enlaces a documentos externos</label><div class="input"><span class="ph w220"></span></div></div>
+      <div class="check"><i class="si"></i>Facturación recurrente el día 1 de cada mes</div>
+    </div>
+    <div class="caja">
+      <h3>Tarifa <span class="m">2</span></h3>
+      <p>Tramo de facturación anual del cliente: <strong>B</strong> · Tarifa sugerida: <strong><span class="ph w60"></span> €/mes</strong></p>
+      <div class="fila"><span class="btn peq">Ajustar importe o aplicar descuento</span> <span class="m">3</span></div>
+      <div class="mensaje aviso" style="margin-top:10px"><strong>El ajuste supera el umbral</strong>Se enviará a aprobación y la suscripción quedará pendiente hasta que se resuelva.</div>
+    </div>
+    <div class="caja marcada">
+      <h3>Primera cuota: vista previa del prorrateo <span class="m">4</span></h3>
+      <p>Alta el 18/03: se facturan <strong>14 de 31 días</strong> (del 18 al 31, ambos incluidos).</p>
+      <p style="font-family:monospace">cuota mensual × 14 / 31 = <span class="ph w60"></span> €</p>
+      <p class="ayuda">Alta el día 1: cuota completa sin prorrateo. Alta el último día del mes: se factura ese único día.</p>
+    </div>
+    <div class="mensaje aviso"><strong>No se puede activar la suscripción</strong>Falta el contacto de facturación. <span class="enlace">Ir a contactos</span> <span class="m">5</span></div>
+    <div class="fila"><span class="btn primario">Confirmar suscripción</span> <span class="m">6</span> <span class="btn">Cancelar</span></div>
+  </div>
+  <div>
+    <div class="caja">
+      <h3>Pausar suscripción <span class="m">7</span></h3>
+      <div class="campo"><label>Motivo</label><div class="input area"><span class="ph w160"></span></div></div>
+      <div class="campo"><label>Desde</label><div class="input"><span class="ph w60"></span></div></div>
+      <div class="campo"><label>Reactivación prevista</label><div class="input"><span class="ph w60"></span></div></div>
+      <p class="ayuda">No se generarán mensualidades durante la pausa. Las facturas ya emitidas siguen su cobro.</p>
+      <span class="btn">Pausar</span>
+    </div>
+    <div class="caja">
+      <h3>Cliente pausado <span class="m">8</span></h3>
+      <p class="ayuda">La fecha prevista ha llegado: se ha avisado al responsable. Los cobros no se reanudan solos.</p>
+      <div class="campo"><label>Fecha efectiva de reanudación</label><div class="input"><span class="ph w60"></span></div></div>
+      <div class="fila"><span class="btn primario">Reanudar</span><span class="btn">Ampliar la pausa</span></div>
+    </div>
+    <div class="mensaje">Inicio futuro: el cliente queda en Pendiente de validación y no se emiten cobros ni alertas hasta esa fecha. <span class="m">9</span></div>
+    <div class="mensaje aviso">Este cliente está dado de baja; no admite suscripciones. Para recuperarlo, un administrador debe reactivar la ficha. <span class="m">10</span></div>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Plan, fecha de inicio, condiciones de pago, responsable y enlaces a documentos. <span class="ref">CU-14 paso 2, FR-44</span></li>
+      <li>Tarifa sugerida según el tramo anual del cliente (UI-16). <span class="ref">CU-14 paso 3, FR-47</span></li>
+      <li>Ajuste manual o descuento: si supera el umbral, pasa por aprobación (UI-09). <span class="ref">CU-14 FA-2, FR-07, FR-49, RB-16</span></li>
+      <li>Vista previa del prorrateo con fórmula y días antes de confirmar; precisión decimal fija. <span class="ref">CU-15, FR-06, FR-52, NFR-36, RB-17</span></li>
+      <li>Sin datos fiscales o contacto de facturación no se activa; se indica qué falta. <span class="ref">CU-14 FE-1, FR-32, RB-04</span></li>
+      <li>Al confirmar: suscripción guardada, cliente activo y facturación mensual programada. No altera facturas emitidas. <span class="ref">CU-14 pasos 7–8, RB-12</span></li>
+      <li>Pausa con motivo, fecha de inicio y reactivación prevista; se muestran las consecuencias. <span class="ref">CU-16 pasos 1–5, FR-54, RB-06</span></li>
+      <li>Al llegar la fecha se avisa al responsable; reanudar es explícito (con prorrateo si procede) y se puede ampliar la pausa. <span class="ref">CU-16 pasos 6–8, FA-1</span></li>
+      <li>Activación con fecha futura o carencia. <span class="ref">CU-14 FA-1, FR-53</span></li>
+      <li>Estado del cliente no válido para facturar. <span class="ref">CU-14 FE-2, FR-31, CU-07</span></li>
+    </ol>
+
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-06</dd></div>
+      <div><dt>Pantalla</dt><dd>Suscripción del cliente (alta, prorrateo, pausa)</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-14, CU-15, CU-16</dd></div>
+      <div><dt>Actor</dt><dd>Personal operativo (Lector)</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import * as React from "react"
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router"
-import { ListTodo, Bell, CheckSquare, FileText, Home, LogOut, Menu, Search, TriangleAlert, Users, Wallet } from "lucide-react"
+import { ListTodo, Bell, CheckSquare, FileText, Home, LogOut, Menu, Search, TriangleAlert, Users, Wallet, FileSignature, BarChart3, LayoutDashboard, UserCog, Layers, Package, Upload, CalendarCheck, Settings, Mail, ScrollText, HeartPulse } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Marca } from "@/components/logo"
 import { useCartera, useStore } from "@/data/store"
@@ -27,8 +27,18 @@ function useContadores() {
   }
 }
 
+/** El logo lleva a Inicio; en móvil, además, cierra el menú. */
+function MarcaInicio({ subtitulo }: { subtitulo: string }) {
+  const { setOpenMobile } = useSidebar()
+  return (
+    <NavLink to="/" onClick={() => setOpenMobile(false)} aria-label="TurbineH, ir a Inicio" className="-m-1 rounded-md p-1 transition-opacity hover:opacity-80">
+      <Marca subtitulo={subtitulo} />
+    </NavLink>
+  )
+}
+
 function Navegacion() {
-  const { esAdmin } = useStore()
+  const { esAdmin, esSuper } = useStore()
   const n = useContadores()
   const { setOpenMobile } = useSidebar()
   const items = [
@@ -36,18 +46,29 @@ function Navegacion() {
     { a: "/hoy", t: "Hoy", i: ListTodo, n: n.tareas },
     { a: "/clientes", t: "Clientes", i: Users },
     { a: "/facturas", t: "Facturas", i: FileText },
+    { a: "/presupuestos", t: "Presupuestos", i: FileSignature },
     { a: "/cobros", t: "Cobros", i: Wallet, n: n.cobros },
-    ...(esAdmin ? [{ a: "/aprobaciones", t: "Aprobaciones", i: CheckSquare, n: n.aprobaciones }] : []),
+    { a: "/aprobaciones", t: "Aprobaciones", i: CheckSquare, n: n.aprobaciones },
     { a: "/incidencias", t: "Incidencias", i: TriangleAlert, n: n.incidencias },
+    { a: "/informes", t: "Informes", i: BarChart3 },
     { a: "/avisos", t: "Avisos", i: Bell, n: n.avisos },
   ]
+  // Menú unificado de UI-02: el grupo Administración solo lo ve el administrador (y el superadministrador, que hereda).
+  const admin = esAdmin ? [
+    { a: "/dashboard", t: "Dashboard", i: LayoutDashboard }, { a: "/usuarios", t: "Usuarios", i: UserCog },
+    { a: "/tramos", t: "Tramos y tarifas", i: Layers }, { a: "/catalogo", t: "Catálogo", i: Package },
+    { a: "/importaciones", t: "Importaciones", i: Upload }, { a: "/periodos", t: "Periodos", i: CalendarCheck },
+    { a: "/configuracion", t: "Configuración", i: Settings }, { a: "/plantillas", t: "Plantillas", i: Mail },
+    ...(esSuper ? [{ a: "/auditoria", t: "Auditoría", i: ScrollText }, { a: "/salud", t: "Salud y copias", i: HeartPulse }] : []),
+  ] : []
   const { pathname } = useLocation()
   return (
     <SidebarMenu>
-      {items.map((x) => {
+      {[...items, ...admin].map((x: { a: string; t: string; i: typeof Home; n?: number }, k) => {
         const activo = x.a === "/" ? pathname === "/" : pathname.startsWith(x.a)
         return (
           <SidebarMenuItem key={x.a}>
+            {k === items.length && <div className="mt-4 mb-1 px-2 text-xs font-medium text-muted-foreground">Administración</div>}
             <SidebarMenuButton asChild isActive={activo} className="h-9 data-[active=true]:bg-background data-[active=true]:font-semibold data-[active=true]:text-primary">
               <NavLink to={x.a} onClick={() => setOpenMobile(false)}><x.i /> <span>{x.t}</span></NavLink>
             </SidebarMenuButton>
@@ -173,7 +194,7 @@ export function Marco() {
     <SidebarProvider className={recien ? "recien" : undefined}>
       <Sidebar collapsible="offcanvas">
         <SidebarHeader className="px-4 pt-5 pb-3">
-          <Marca subtitulo={esAdmin ? "Todos los clientes" : "Tu cartera"} />
+          <MarcaInicio subtitulo={esAdmin ? "Todos los clientes" : "Tu cartera"} />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup><Navegacion /></SidebarGroup>

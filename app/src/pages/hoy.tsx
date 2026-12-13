@@ -62,7 +62,7 @@ export function Hoy() {
       </div>
 
       {tareas.length === 0 ? (
-        <Vacio titulo="No hay nada esperando por ti">Las facturas nuevas y los cobros que necesiten revisión aparecerán aquí.</Vacio>
+        <Vacio logro titulo="No hay nada esperando por ti">Las facturas nuevas y los cobros que necesiten revisión aparecerán aquí.</Vacio>
       ) : (
         <ul className="divide-y rounded-lg border bg-card">
           {tareas.map((t, i) => (

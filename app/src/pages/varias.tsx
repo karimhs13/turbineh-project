@@ -3,8 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router"
 import { ArrowLeft, Plus } from "lucide-react"
 import { toast } from "sonner"
 import { useCartera, useStore } from "@/data/store"
-import { dinero, fecha, total } from "@/lib/negocio"
-import { emitir } from "@/lib/acciones"
+import { dinero, fecha, redondear, total } from "@/lib/negocio"
+import { auditar, emitir } from "@/lib/acciones"
 import { Cabecera, Estado, Faceta, Vacio } from "@/components/comun"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -12,62 +12,118 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import type { Incidencia } from "@/data/types"
+import type { Aprobacion, Datos, Incidencia } from "@/data/types"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-/* ───────── Aprobaciones (solo administradores) ───────── */
+/* ───────── Aprobaciones (UI-09: CU-26 resolver, CU-27 seguir mis solicitudes) ───────── */
+const TIPO_AP = { EMISION: "Emisión", RECTIFICACION: "Rectificación", ANULACION: "Anulación", INCOBRABLE: "Incobrable", CAMBIO_TARIFA: "Cambio de tarifa" } as const
+const EST_AP = { PENDIENTE: { texto: "Pendiente", tono: "aviso" }, APROBADA: { texto: "Aprobada", tono: "bien" }, RECHAZADA: { texto: "Rechazada", tono: "mal" }, CANCELADA: { texto: "Cancelada", tono: "neutro" } } as const
+
+/** Aplica la operación aprobada según su tipo. La factura original nunca se edita: se cambia su estado y, si procede, se crea otra. */
+function aplicar(d: Datos, a: Aprobacion) {
+  const f = d.facturas.find((x) => x.id === a.factura)
+  switch (a.tipo ?? "EMISION") {
+    case "EMISION": emitir(d, f!.id); break
+    case "ANULACION": f!.estado = "ANULADA"; break
+    case "INCOBRABLE": f!.estado = "INCOBRABLE"; break
+    case "RECTIFICACION": {
+      f!.estado = "RECTIFICADA"
+      const id = "f" + Date.now()
+      d.facturas.push({ ...structuredClone(f!), id, numero: null, estado: "BORRADOR", lineas: [{ concepto: `Rectificación de ${f!.numero}`, cantidad: 1, precio: redondear((a.importe ?? 0) / 1.21), iva: 21 }], cobrado: 0, origen: f!.id, creadaPor: a.solicitante })
+      emitir(d, id); d.facturas.find((x) => x.id === id)!.numero = d.facturas.find((x) => x.id === id)!.numero!.replace("F-", "R-")
+      break
+    }
+    case "CAMBIO_TARIFA": { const c = d.clientes.find((x) => x.id === a.cliente)!; if (c.suscripcion) c.suscripcion.cuota = a.importe!; else c.importeHabitual = a.importe!; break }
+  }
+}
+
 export function Aprobaciones() {
-  const { datos, usuario, actualizar } = useStore()
+  const { datos, usuario, esAdmin, actualizar } = useStore()
   const [rechazo, setRechazo] = React.useState<string | null>(null)
   const [motivo, setMotivo] = React.useState("")
   const pendientes = datos.aprobaciones.filter((a) => a.estado === "PENDIENTE")
+  const mias = datos.aprobaciones.filter((a) => a.solicitante === usuario!.id)
+  const [saliendo, setSaliendo] = React.useState<string | null>(null)
+  // La fila se desvanece y cierra su hueco (≈380 ms) y entonces se resuelve; así no salta la lista.
+  const resolverConSalida = (id: string, ok: boolean, comentario = "") => { setSaliendo(id); window.setTimeout(() => { resolver(id, ok, comentario); setSaliendo(null) }, 380) }
   const resolver = (id: string, ok: boolean, comentario = "") => {
+    let otra = false
     actualizar((d) => {
       const a = d.aprobaciones.find((x) => x.id === id)!
-      a.estado = ok ? "APROBADA" : "RECHAZADA"; a.comentario = comentario
-      const f = d.facturas.find((x) => x.id === a.factura)!
-      if (ok) emitir(d, f.id); else f.estado = "BORRADOR"
-      d.avisos.push({ id: "n" + Date.now(), para: a.solicitante, tipo: ok ? "INFO" : "ALERTA", titulo: ok ? "Factura aprobada y emitida" : "Factura rechazada", detalle: comentario || "", enlace: `/facturas/${f.id}`, leido: false, fecha: d.config.hoy })
+      if (a.estado !== "PENDIENTE") { otra = true; return } // FE: ya la resolvió otra persona
+      a.estado = ok ? "APROBADA" : "RECHAZADA"; a.comentario = comentario; a.aprobador = usuario!.id
+      if (ok) aplicar(d, a)
+      else if ((a.tipo ?? "EMISION") === "EMISION") d.facturas.find((x) => x.id === a.factura)!.estado = "BORRADOR"
+      auditar(d, usuario!.id, ok ? "Solicitud aprobada" : "Solicitud rechazada", a.motivo, comentario || "—")
+      d.avisos.push({ id: "n" + Date.now(), para: a.solicitante, tipo: ok ? "INFO" : "ALERTA", titulo: ok ? "Solicitud aprobada" : "Solicitud rechazada", detalle: `${a.motivo}${comentario ? " · " + comentario : ""}`, enlace: a.factura ? `/facturas/${a.factura}` : "/aprobaciones", leido: false, fecha: d.config.hoy })
     })
-    toast.success(ok ? "Aprobada y emitida" : "Rechazada: vuelve a borrador")
+    toast[otra ? "error" : "success"](otra ? "Otra persona ya la ha resuelto" : ok ? "Aprobada" : "Rechazada")
+  }
+  const objeto = (a: Aprobacion) => {
+    const f = datos.facturas.find((x) => x.id === a.factura)
+    const c = datos.clientes.find((x) => x.id === (f?.cliente ?? a.cliente))
+    return { f, c }
   }
   return (
     <div>
-      <Cabecera titulo="Aprobaciones" sub="Facturas que superan el umbral y esperan tu visto bueno" />
-      {pendientes.length === 0 ? <Vacio titulo="No hay nada que aprobar" /> : (
-        <ul className="space-y-3">
-          {pendientes.map((a) => {
-            const f = datos.facturas.find((x) => x.id === a.factura)!
-            const propia = a.solicitante === usuario!.id
-            return (
-              <li key={a.id} className="rounded-lg border bg-card p-5">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <Link to={`/facturas/${f.id}`} className="font-semibold hover:underline">{datos.clientes.find((c) => c.id === f.cliente)?.nombre}</Link>
-                    <p className="text-sm text-muted-foreground">Pedida por {datos.usuarios.find((u) => u.id === a.solicitante)?.nombre} el {fecha(a.fecha)} · {a.motivo}</p>
-                  </div>
-                  <span className="num text-xl font-semibold">{dinero(total(f))}</span>
-                </div>
-                <ul className="mt-3 text-sm text-muted-foreground">{f.lineas.map((l, i) => <li key={i}>{l.cantidad} × {l.concepto}</li>)}</ul>
-                {propia ? (
-                  <p className="mt-4 text-sm text-aviso-texto">La pediste tú: otro administrador tiene que aprobarla.</p>
-                ) : (
-                  <div className="mt-4 flex gap-2">
-                    <Button onClick={() => resolver(a.id, true)}>Aprobar y emitir</Button>
-                    <Button variant="outline" onClick={() => { setRechazo(a.id); setMotivo("") }}>Rechazar</Button>
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      )}
+      <Cabecera titulo="Aprobaciones" sub="Operaciones que necesitan el visto bueno de otro administrador" />
+      <Tabs defaultValue={esAdmin ? "pend" : "mias"}>
+        <TabsList>
+          {esAdmin && <TabsTrigger value="pend">Pendientes de resolver ({pendientes.length})</TabsTrigger>}
+          <TabsTrigger value="mias">Mis solicitudes ({mias.length})</TabsTrigger>
+        </TabsList>
+        {esAdmin && <TabsContent value="pend" className="mt-4">
+          {pendientes.length === 0 ? <Vacio logro titulo="No hay nada que aprobar">Todas las solicitudes están resueltas.</Vacio> : (
+            <ul>
+              {pendientes.map((a) => {
+                const { f, c } = objeto(a)
+                const propia = a.solicitante === usuario!.id
+                return (
+                  <li key={a.id} className={cn("fila-sale", saliendo === a.id && "saliendo")}><div className="pb-3"><div className="rounded-lg border bg-card p-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <span className="mr-2 text-xs font-medium text-muted-foreground uppercase">{TIPO_AP[a.tipo ?? "EMISION"]}</span>
+                        {f ? <Link to={`/facturas/${f.id}`} className="font-semibold hover:underline">{c?.nombre} {f.numero && `· ${f.numero}`}</Link> : <Link to={`/clientes/${c?.id}`} className="font-semibold hover:underline">{c?.nombre}</Link>}
+                        <p className="text-sm text-muted-foreground">Pedida por {datos.usuarios.find((u) => u.id === a.solicitante)?.nombre} el {fecha(a.fecha)} · {a.motivo}</p>
+                      </div>
+                      <span className="num text-xl font-semibold">{dinero(a.importe ?? (f ? total(f) : 0))}</span>
+                    </div>
+                    {propia ? (
+                      <p className="mt-4 text-sm text-aviso-texto">La pediste tú: otro administrador tiene que resolverla.</p>
+                    ) : (
+                      <div className="mt-4 flex gap-2">
+                        <Button disabled={saliendo === a.id} onClick={() => resolverConSalida(a.id, true)}>Aprobar</Button>
+                        <Button variant="outline" onClick={() => { setRechazo(a.id); setMotivo("") }}>Rechazar</Button>
+                      </div>
+                    )}
+                  </div></div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </TabsContent>}
+        <TabsContent value="mias" className="mt-4">
+          {mias.length === 0 ? <Vacio titulo="No has pedido ninguna aprobación" /> : (
+            <ul className="divide-y rounded-lg border bg-card">
+              {mias.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
+                  <span><span className="font-medium">{TIPO_AP[a.tipo ?? "EMISION"]}</span> · {a.motivo} <span className="text-muted-foreground">· {fecha(a.fecha)}{a.comentario && ` · «${a.comentario}»`}</span></span>
+                  <span className="flex items-center gap-2"><Estado {...EST_AP[a.estado]} />
+                    {a.estado === "PENDIENTE" && <Button size="sm" variant="ghost" onClick={() => { actualizar((d) => { const x = d.aprobaciones.find((y) => y.id === a.id)!; x.estado = "CANCELADA"; const f = d.facturas.find((y) => y.id === x.factura); if (f && (x.tipo ?? "EMISION") === "EMISION") f.estado = "BORRADOR" }); toast.success("Solicitud cancelada") }}>Cancelar</Button>}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </TabsContent>
+      </Tabs>
       <Dialog open={!!rechazo} onOpenChange={(o) => !o && setRechazo(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Rechazar la factura</DialogTitle><DialogDescription>Vuelve a borrador y quien la pidió recibe tu motivo.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>Rechazar la solicitud</DialogTitle><DialogDescription>Quien la pidió recibe tu motivo. La factura no cambia.</DialogDescription></DialogHeader>
           <div className="space-y-1.5"><Label htmlFor="rmotivo">Motivo</Label><Textarea id="rmotivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} /></div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setRechazo(null)}>Cancelar</Button>
-            <Button disabled={!motivo.trim()} onClick={() => { resolver(rechazo!, false, motivo.trim()); setRechazo(null) }}>Rechazar</Button>
+            <Button disabled={!motivo.trim()} onClick={() => { resolverConSalida(rechazo!, false, motivo.trim()); setRechazo(null) }}>Rechazar</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -209,7 +265,7 @@ export function Avisos() {
         <Button variant="outline" onClick={() => marcar(mios.map((a) => a.id))}>Marcar todos como leídos</Button>
       </Cabecera>
       <div className="mb-4 flex items-center gap-2 text-sm"><Switch id="sl" checked={soloSinLeer} onCheckedChange={setSoloSinLeer} /><Label htmlFor="sl">Solo sin leer</Label></div>
-      {mios.length === 0 ? <Vacio titulo="No tienes avisos" /> : (
+      {mios.length === 0 ? <Vacio logro titulo="No tienes avisos pendientes" /> : (
         <ul className="divide-y rounded-lg border bg-card">
           {mios.map((a) => (
             <li key={a.id}>

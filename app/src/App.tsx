@@ -1,3 +1,4 @@
+import type * as React from "react"
 import { HashRouter, Navigate, Route, Routes } from "react-router"
 import { StoreProvider, useStore } from "@/data/store"
 import { Toaster } from "@/components/ui/sonner"
@@ -13,9 +14,13 @@ import { FacturaVista } from "@/pages/factura"
 import { NuevaFactura } from "@/pages/nueva-factura"
 import { Cobros } from "@/pages/cobros"
 import { Aprobaciones, Avisos, Incidencias } from "@/pages/varias"
+import { Informes, Presupuestos } from "@/pages/operativa"
+import { Dashboard } from "@/pages/dashboard"
+import { AuditoriaVista, Catalogo, Configuracion, Importaciones, Periodos, Plantillas, Salud, Tramos, Usuarios } from "@/pages/admin"
 
 function Rutas() {
-  const { usuario, esAdmin } = useStore()
+  const { usuario, esAdmin, esSuper } = useStore()
+  const admin = (e: React.ReactElement) => esAdmin ? e : <Navigate to="/" replace />
   if (!usuario) return <Login />
   return (
     <Routes>
@@ -28,7 +33,19 @@ function Rutas() {
         <Route path="facturas/nueva" element={<NuevaFactura />} />
         <Route path="facturas/:id" element={<FacturaVista />} />
         <Route path="cobros/:id?" element={<Cobros />} />
-        <Route path="aprobaciones" element={esAdmin ? <Aprobaciones /> : <Navigate to="/" replace />} />
+        <Route path="aprobaciones" element={<Aprobaciones />} />
+        <Route path="presupuestos" element={<Presupuestos />} />
+        <Route path="informes" element={<Informes />} />
+        <Route path="importaciones" element={<Importaciones />} />
+        <Route path="dashboard" element={admin(<Dashboard />)} />
+        <Route path="usuarios" element={admin(<Usuarios />)} />
+        <Route path="tramos" element={admin(<Tramos />)} />
+        <Route path="catalogo" element={admin(<Catalogo />)} />
+        <Route path="periodos" element={admin(<Periodos />)} />
+        <Route path="configuracion" element={admin(<Configuracion />)} />
+        <Route path="plantillas" element={admin(<Plantillas />)} />
+        <Route path="auditoria" element={esSuper ? <AuditoriaVista /> : <Navigate to="/" replace />} />
+        <Route path="salud" element={esSuper ? <Salud /> : <Navigate to="/" replace />} />
         <Route path="incidencias/:id?" element={<Incidencias />} />
         <Route path="avisos" element={<Avisos />} />
         <Route path="*" element={<Navigate to="/" replace />} />

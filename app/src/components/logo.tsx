@@ -14,7 +14,7 @@ export function Marca({ subtitulo, grande }: { subtitulo?: string; grande?: bool
     <span className="flex items-center gap-2.5">
       <Logo className={grande ? "size-10" : "size-7"} />
       <span className="flex flex-col leading-tight">
-        <span className={grande ? "text-xl font-semibold tracking-tight" : "text-lg font-semibold tracking-tight"}>Turbine</span>
+        <span className={grande ? "text-xl font-semibold tracking-tight" : "text-lg font-semibold tracking-tight"}>TurbineH</span>
         {subtitulo && <span className="text-xs text-muted-foreground">{subtitulo}</span>}
       </span>
     </span>

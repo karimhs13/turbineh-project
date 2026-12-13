@@ -1,33 +1,24 @@
-import * as React from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import { ArrowLeft, Printer } from "lucide-react"
 import { toast } from "sonner"
 import { useCartera, useStore } from "@/data/store"
 import { ESTADO_ENTREGA, ESTADO_FACTURA, base, dinero, fecha, impuestos, pendiente, total } from "@/lib/negocio"
 import { emitirOAprobar } from "@/lib/acciones"
+import { MasAcciones } from "@/pages/operativa"
 import { Cabecera, Estado, LineaDeVida, Vacio } from "@/components/comun"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
 
 export function FacturaVista() {
   const { id } = useParams()
   const { datos, usuario, actualizar } = useStore()
   const c = useCartera()
   const ir = useNavigate()
-  const [anular, setAnular] = React.useState(false)
-  const [motivo, setMotivo] = React.useState("")
   const f = c.facturas.find((x) => x.id === id)
   if (!f) return <Vacio titulo="Esta factura no existe o no está en tu cartera"><Link className="text-primary underline" to="/facturas">Volver a facturas</Link></Vacio>
   const cli = datos.clientes.find((x) => x.id === f.cliente)!
   const inc = datos.incidencias.find((i) => i.factura === f.id && i.estado !== "CERRADA" && i.estado !== "RESUELTA")
   const cobro = datos.cobros.find((m) => m.factura === f.id)
-  const editar = (fn: (x: NonNullable<typeof f>) => void, msg: string) => {
-    actualizar((d) => { fn(d.facturas.find((x) => x.id === f.id)!); d.historial.push({ cliente: f.cliente, fecha: d.config.hoy, texto: `${f.numero ?? "Borrador"}: ${msg}` }) })
-    toast.success(msg)
-  }
 
   return (
     <div>
@@ -43,8 +34,7 @@ export function FacturaVista() {
         </>}
         {f.estado === "LISTA_PARA_EMITIR" && <Button onClick={() => { actualizar((d) => { d.facturas.find((x) => x.id === f.id)!.estado = "BORRADOR"; emitirOAprobar(d, f.id, usuario!.id) }); toast.success("Factura emitida") }}>Emitir</Button>}
         {f.numero && <Button variant="outline" onClick={() => window.print()}><Printer /> PDF</Button>}
-        {f.estado === "VENCIDA" && <Button variant="outline" onClick={() => editar((x) => { x.estado = "INCOBRABLE" }, "Marcada como incobrable")}>Marcar incobrable</Button>}
-        {(f.estado === "EMITIDA" || f.estado === "VENCIDA") && <Button variant="outline" className="text-mal" onClick={() => setAnular(true)}>Anular</Button>}
+        <MasAcciones f={f} />
       </Cabecera>
 
       <section className="mb-8 rounded-lg border bg-card p-5">
@@ -59,6 +49,13 @@ export function FacturaVista() {
         </p>
       </section>
 
+      {f.recordatorios && (
+        <Alert className="mb-6 border-aviso/30 bg-aviso/5">
+          <AlertTitle>Recordatorios pausados · {f.recordatorios.estado === "EN_DISPUTA" ? "En disputa" : "Seguimiento pausado"}</AlertTitle>
+          <AlertDescription>{f.recordatorios.motivo}. Revisión el {fecha(f.recordatorios.revision)}.</AlertDescription>
+        </Alert>
+      )}
+      {f.origen && <p className="mb-4 text-sm text-muted-foreground">Rectifica a la factura <Link className="text-primary underline" to={`/facturas/${f.origen}`}>{datos.facturas.find((x) => x.id === f.origen)?.numero}</Link>.</p>}
       {inc && (
         <Alert className="mb-6 border-mal/30 bg-mal/5">
           <AlertTitle>{inc.tipo}</AlertTitle>
@@ -93,19 +90,6 @@ export function FacturaVista() {
         </aside>
       </div>
 
-      <Dialog open={anular} onOpenChange={setAnular}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Anular {f.numero}</DialogTitle>
-            <DialogDescription>La factura queda anulada y deja de contar como pendiente. No se puede deshacer.</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-1.5"><Label htmlFor="motivo">Motivo (obligatorio)</Label><Textarea id="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} /></div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setAnular(false)}>Cancelar</Button>
-            <Button variant="destructive" disabled={!motivo.trim()} onClick={() => { editar((x) => { x.estado = "ANULADA" }, `Anulada: ${motivo.trim()}`); setAnular(false) }}>Anular factura</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

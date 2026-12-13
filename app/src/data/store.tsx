@@ -3,7 +3,7 @@ import { SEED } from "./seed"
 import type { Datos } from "./types"
 
 // shortcut: todo vive en localStorage (no hay backend); cambiar por llamadas a la API cuando exista.
-const CLAVE = "turbine-app-v2" // subir al cambiar la semilla
+const CLAVE = "turbine-app-v4" // subir al cambiar la semilla
 const SESION = "turbine-sesion"
 
 function cargar(): Datos {
@@ -18,6 +18,7 @@ interface Store {
   datos: Datos
   usuario: Datos["usuarios"][number] | null
   esAdmin: boolean
+  esSuper: boolean
   actualizar: (fn: (d: Datos) => void) => void
   entrar: (id: string) => void
   salir: () => void
@@ -36,7 +37,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const store: Store = {
     datos,
     usuario,
-    esAdmin: usuario?.rol === "Administrador",
+    esAdmin: usuario?.rol === "Administrador" || usuario?.rol === "Superadministrador", // RB-01: el rol superior hereda
+    esSuper: usuario?.rol === "Superadministrador",
     actualizar: (fn) => setDatos((prev) => { const d = structuredClone(prev); fn(d); return d }),
     entrar: (id) => { sessionStorage.setItem(SESION, id); setUid(id) },
     salir: () => { sessionStorage.removeItem(SESION); setUid(null) },
