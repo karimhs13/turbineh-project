@@ -7,6 +7,7 @@ import { Cabecera, Estado, LineaDeVida, Vacio } from "@/components/comun"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Duplicados, Suscripcion } from "@/pages/operativa"
 
 function Dato({ k, v }: { k: string; v: React.ReactNode }) {
   return (
@@ -77,7 +78,9 @@ export function Cliente() {
           <TabsTrigger value="facturas">Facturas</TabsTrigger>
           <TabsTrigger value="datos">Datos fiscales</TabsTrigger>
           <TabsTrigger value="contactos">Contactos</TabsTrigger>
+          <TabsTrigger value="suscripcion">Suscripción</TabsTrigger>
           <TabsTrigger value="historial">Historial</TabsTrigger>
+          {esAdmin && <TabsTrigger value="duplicados">Duplicados</TabsTrigger>}
         </TabsList>
         <TabsContent value="facturas" className="mt-4">
           {facturas.length === 0 ? <Vacio titulo="Todavía no hay facturas">Crea la primera con «Nueva factura».</Vacio> : (
@@ -122,6 +125,8 @@ export function Cliente() {
             </ul>
           )}
         </TabsContent>
+        <TabsContent value="suscripcion" className="mt-4"><Suscripcion x={x} /></TabsContent>
+        {esAdmin && <TabsContent value="duplicados" className="mt-4"><Duplicados x={x} /></TabsContent>}
         <TabsContent value="historial" className="mt-4">
           <ol className="space-y-3 border-l pl-4">
             {historial.map((h, i) => (

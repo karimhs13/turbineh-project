@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-26 Salud del sistema y copias de seguridad</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / administracion / salud</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a>Clientes</a>
+        <a>Facturas</a>
+        <a>Presupuestos</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <a>Informes</a>
+        <div class="grupo-menu">Administración</div>
+        <a>Dashboard</a>
+        <a>Usuarios</a>
+        <a>Tramos y tarifas</a>
+        <a>Catálogo</a>
+        <a>Importaciones</a>
+        <a>Periodos</a>
+        <a>Configuración</a>
+        <a>Plantillas</a>
+        <a>Auditoría</a>
+        <a class="activo">Salud y copias</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Superadministrador<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Ves todos los clientes</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+
+<h1>Salud del sistema</h1>
+<div class="fila" style="gap:14px;align-items:stretch;margin-top:10px">
+  <div class="caja" style="flex:1"><p class="ayuda">Generación mensual</p><p><span class="estado aviso">Completada con 2 excepciones</span></p><span class="enlace">Ver excepciones</span> <span class="m">1</span></div>
+  <div class="caja" style="flex:1;margin-top:0"><p class="ayuda">Cola de envíos</p><p>12 pendientes</p></div>
+  <div class="caja" style="flex:1;margin-top:0"><p class="ayuda">Conectores</p><p>Cobros <span class="estado">OK</span> Mensajería <span class="estado aviso">Degradado</span></p></div> <span class="m">2</span>
+  <div class="caja" style="flex:1;margin-top:0"><p class="ayuda">Última copia</p><p><span class="ph w80"></span> <span class="estado">Verificada</span></p></div>
+</div> <span class="m">3</span>
+<div class="col2" style="margin-top:14px">
+  <div>
+    <h3>Registro diario de ejecuciones <span class="m">4</span></h3>
+    <table><tr><th>Tarea</th><th>Resultado</th><th>Motivo</th></tr>
+    <tr><td>Recordatorios</td><td><span class="estado">Correcta</span></td><td>—</td></tr>
+    <tr><td>Generación mensual</td><td><span class="estado aviso">Con errores</span></td><td>2 clientes sin datos fiscales</td></tr>
+    <tr><td>Limpieza de temporales</td><td><span class="estado">Correcta</span></td><td>—</td></tr></table>
+    <p class="ayuda">Estado de entrega de las comunicaciones: solo estados confirmados. <span class="m">5</span></p>
+  </div>
+  <div class="caja marcada">
+    <h3>Copias de seguridad <span class="m">6</span></h3>
+    <table><tr><th>Fecha</th><th>Contenido</th><th>Estado</th><th></th></tr>
+    <tr><td><span class="ph w60"></span></td><td>Datos y documentos</td><td><span class="estado">Verificada</span></td><td><span class="btn peq">Restaurar</span> <span class="btn peq">Descargar</span></td></tr>
+    <tr><td><span class="ph w60"></span></td><td>Datos y documentos</td><td><span class="estado aviso">Dañada</span></td><td></td></tr></table>
+    <div class="modal" style="width:auto;margin-top:10px">
+      <h3>Restaurar la copia del <span class="ph w60"></span> <span class="m">7</span></h3>
+      <div class="check radio"><i></i>Producción</div><div class="check radio" style="margin:4px 0 8px"><i class="si"></i>Entorno de pruebas</div>
+      <p class="ayuda">Se sustituirán los datos y documentos del destino por los de la copia.</p>
+      <span class="btn primario">Confirmar restauración</span>
+    </div>
+    <div class="mensaje aviso" style="margin-top:8px"><strong>La copia no supera la verificación de integridad</strong>No se ha tocado ningún dato. Elige otra copia. <span class="m">8</span></div>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Ejecuciones automáticas; las excepciones aisladas van a la cola de incidencias (UI-12). <span class="ref">CU-50 FA-1, FR-43, NFR-32, NFR-47</span></li>
+      <li>Conector degradado: envíos pendientes o fallidos sin frenar la creación de documentos. <span class="ref">CU-50 FE-1, A-17</span></li>
+      <li>Panel de salud: ejecuciones, cola de envíos, conectores y última copia. <span class="ref">CU-50 paso 2, FR-91, NFR-29</span></li>
+      <li>Registro diario con éxitos, fallos y motivos. <span class="ref">CU-50 pasos 3–4, FR-78</span></li>
+      <li>Estado real de las comunicaciones, sin simular estados no confirmados. <span class="ref">CU-50 pasos 5–6, FR-38</span></li>
+      <li>Copias con fecha, contenido y estado; consultar o descargar con acceso autenticado. <span class="ref">CU-51 pasos 1–2, FA-1, FR-15</span></li>
+      <li>Restaurar con alcance y confirmación explícita, en producción o en pruebas; resultado auditado. <span class="ref">CU-51 pasos 3–7, FA-2, FR-76, FR-81</span></li>
+      <li>Copia dañada: se aborta sin tocar los datos. <span class="ref">CU-51 FE-1</span></li>
+    </ol>
+
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-26</dd></div>
+      <div><dt>Pantalla</dt><dd>Salud del sistema y copias de seguridad</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-50, CU-51</dd></div>
+      <div><dt>Actor</dt><dd>Superadministrador</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

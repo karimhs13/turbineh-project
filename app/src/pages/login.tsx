@@ -20,6 +20,7 @@ export function Login() {
     e.preventDefault()
     if (Date.now() < bloqueo) return setError("Demasiados intentos. Espera dos minutos y vuelve a probar.")
     const u = datos.usuarios.find((x) => x.email === email.trim().toLowerCase())
+    if (u && u.activo === false) return setError("Tu cuenta está desactivada. Habla con un administrador.")
     if (u && clave.length >= 4) {
       setSaliendo(true)
       sessionStorage.setItem("turbine-recien", "1")
@@ -61,7 +62,8 @@ export function Login() {
             <Button type="submit" className="w-full" disabled={saliendo}>{saliendo ? "Entrando…" : "Entrar"}</Button>
             <div className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
               Para probar: <button type="button" className="font-medium text-foreground underline" onClick={() => { setEmail("ana@turbineh.com"); setClave("demo") }}>ana@turbineh.com</button> (responsable) o{" "}
-              <button type="button" className="font-medium text-foreground underline" onClick={() => { setEmail("pablo@turbineh.com"); setClave("demo") }}>pablo@turbineh.com</button> (administrador), con cualquier contraseña.
+              <button type="button" className="font-medium text-foreground underline" onClick={() => { setEmail("pablo@turbineh.com"); setClave("demo") }}>pablo@turbineh.com</button> (administrador),{" "}
+              <button type="button" className="font-medium text-foreground underline" onClick={() => { setEmail("sara@turbineh.com"); setClave("demo") }}>sara@turbineh.com</button> (superadministradora), con cualquier contraseña.
             </div>
           </form>
         )}

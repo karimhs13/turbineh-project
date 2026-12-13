@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UI-15 Importaciones: clientes desde CSV y facturas históricas</title>
+<link rel="stylesheet" href="bocetos.css">
+</head>
+<body>
+<div class="lamina">
+  <div class="pantalla">
+    <div class="barra-nav"><i></i><i></i><i></i><span>turbine / administracion / importaciones</span></div>
+    <div class="app">
+      <nav class="lateral">
+        <div class="marca">Turbine</div>
+        <a>Trabajo diario</a>
+        <a>Clientes</a>
+        <a>Facturas</a>
+        <a>Presupuestos</a>
+        <a>Cobros</a>
+        <a>Aprobaciones</a>
+        <a>Incidencias</a>
+        <a>Informes</a>
+        <div class="grupo-menu">Administración</div>
+        <a>Dashboard</a>
+        <a>Usuarios</a>
+        <a>Tramos y tarifas</a>
+        <a>Catálogo</a>
+        <a class="activo">Importaciones</a>
+        <a>Periodos</a>
+        <a>Configuración</a>
+        <a>Plantillas</a>
+        <div class="cuenta"><span class="ph w120"></span><br>Administrador<br><span class="enlace">Cerrar sesión</span></div>
+      </nav>
+      <div>
+        <div class="superior">
+          <div class="buscador">Buscar cliente o factura</div>
+          <span class="cartera">Ves todos los clientes</span>
+          <span class="campana btn peq">Notificaciones <span class="cuenta-n">5</span></span>
+        </div>
+        <div class="contenido">
+
+<h1>Importaciones</h1>
+<div class="pestanas"><span class="activa">Clientes desde CSV</span><span>Facturas históricas</span></div> <span class="m">1</span>
+<div class="pasos"><span class="hecho">Subir fichero</span><span class="hecho">Asociar columnas</span><span class="actual">Revisar filas</span><span>Importar</span></div> <span class="m">2</span>
+<div class="col2">
+  <div class="caja"><h3>Asociación de columnas <span class="m">3</span></h3>
+    <table><tr><th>Columna del fichero</th><th>Campo del cliente</th></tr>
+    <tr><td>nombre</td><td>Nombre comercial ▾</td></tr><tr><td>cif</td><td>Identificador fiscal ▾</td></tr><tr><td>email_fact</td><td>Correo de facturación ▾</td></tr></table></div>
+  <div class="caja"><h3>Resultado de la validación <span class="m">4</span></h3>
+    <p>50 filas · <strong>46 válidas</strong> · 3 con errores · 1 duplicada</p>
+    <p class="ayuda">Aún no se ha insertado nada.</p></div>
+</div>
+<table style="margin-top:14px">
+  <tr><th>Fila</th><th>Cliente</th><th>Resultado</th><th>Acción</th></tr>
+  <tr><td>7</td><td><span class="ph w120"></span></td><td><span class="estado aviso">Error</span> Identificador fiscal vacío</td><td>Se rechazará</td></tr>
+  <tr><td>19</td><td><span class="ph w120"></span></td><td><span class="estado aviso">Duplicada</span> Coincide con Empresa X</td><td><span class="btn peq">Omitir</span> <span class="btn peq">Enviar a revisión</span> <span class="m">5</span></td></tr>
+  <tr><td>20</td><td><span class="ph w120"></span></td><td><span class="estado">Válida</span></td><td>Se importará</td></tr>
+</table>
+<div class="fila" style="margin-top:12px"><span class="btn primario">Importar solo las 46 válidas</span> <span class="m">6</span> <span class="btn">Cancelar y subir otro fichero</span> <span class="m">7</span></div>
+<div class="col2" style="margin-top:16px">
+  <div>
+    <div class="mensaje">Importación en curso · Procesando 30 de 46. Puedes seguir trabajando. <span class="m">8</span></div>
+    <div class="mensaje">Completada: 46 creadas, 4 rechazadas. <span class="enlace">Ver motivos</span></div>
+    <div class="mensaje aviso"><strong>No se puede leer el fichero</strong>Debe ser un CSV en UTF-8. No se ha importado nada. <span class="m">9</span></div>
+  </div>
+  <div class="caja">
+    <p class="variante">Pestaña «Facturas históricas» (solo administradores)</p>
+    <p>Las facturas se importarán como <span class="estado hueco">Migrada</span> con su documento original. No consumen numeración de las series activas y <strong>no se envía nada al cliente</strong>. <span class="m">10</span></p>
+    <p class="ayuda">Registros rechazados: cliente inexistente o número de factura ya registrado. El resto se importa. <span class="m">11</span></p>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notas">
+    <h2>Notas</h2>
+    <ol>
+      <li>Dos importaciones: clientes (personal operativo) y facturas históricas (administrador). <span class="ref">CU-10, CU-32</span></li>
+      <li>Asistente por pasos. <span class="ref">FR-70</span></li>
+      <li>Asociar las columnas del fichero a los campos del cliente. <span class="ref">CU-10 paso 2</span></li>
+      <li>Validación de todas las filas antes de insertar nada, con previsualización. <span class="ref">CU-10 paso 3, NFR-43</span></li>
+      <li>Fila duplicada: omitirla o mandarla a revisión de un administrador (UI-14). <span class="ref">CU-10 FA-2, CU-06</span></li>
+      <li>Se muestra el alcance y se importa solo lo válido tras confirmar. <span class="ref">CU-10 pasos 4–6, FE-2, FR-81</span></li>
+      <li>Cancelar para corregir el fichero. <span class="ref">CU-10 FA-1</span></li>
+      <li>Importación en segundo plano con su estado; resumen final auditado. <span class="ref">CU-10 pasos 7–8, FR-35</span></li>
+      <li>Fichero ilegible o con otra codificación: no se importa nada. <span class="ref">CU-10 FE-1, NFR-15</span></li>
+      <li>Históricas: estado Migrada, sin consumir numeración ni notificar. <span class="ref">CU-32 paso 5, FR-71, RB-26</span></li>
+      <li>Se rechaza solo el registro con error. <span class="ref">CU-32 FE-1, FA-1</span></li>
+    </ol>
+
+    <dl class="cajetin">
+      <div><dt>Boceto</dt><dd class="id">UI-15</dd></div>
+      <div><dt>Pantalla</dt><dd>Importaciones: clientes desde CSV y facturas históricas</dd></div>
+      <div><dt>Casos de uso</dt><dd>CU-10, CU-32</dd></div>
+      <div><dt>Actor</dt><dd>Clientes: Personal operativo (Lector). Históricas: Administrador</dd></div>
+      <div><dt>Versión</dt><dd>Boceto v1, baja fidelidad</dd></div>
+    </dl>
+  </aside>
+</div>
+</body>
+</html>

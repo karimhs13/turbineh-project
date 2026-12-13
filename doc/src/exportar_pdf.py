@@ -46,6 +46,11 @@ def chrome():
     for c in CHROME_CANDIDATOS:
         if os.path.exists(c):
             return c
+    # alternativa: el Chromium que instala Playwright (npm install en app/)
+    import glob
+    for c in sorted(glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium-*/chrome-mac*/*.app/Contents/MacOS/*')), reverse=True):
+        if os.access(c, os.X_OK):
+            return c
     sys.exit('No se encuentra Google Chrome.')
 
 

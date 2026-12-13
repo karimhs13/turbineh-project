@@ -136,3 +136,6 @@ tr.sel td { background: var(--relleno); }
 .cuenta-n { font-weight: 700; font-size: 13px; border: 1.5px solid var(--tinta); border-radius: 10px; padding: 0 8px; }
 .item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--alambre); font-size: 14px; }
 .item .txt { flex: 1; }
+
+/* Encabezado de grupo en el menú lateral (entradas solo para administradores) */
+.lateral .grupo-menu { margin: 14px 18px 4px; padding-top: 10px; border-top: 1px solid var(--alambre); font-size: 12px; font-weight: 700; color: #5b6670; text-transform: uppercase; letter-spacing: .5px; }
