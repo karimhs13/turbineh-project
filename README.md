@@ -111,5 +111,6 @@ npx wrangler types           # Regenerar tipos Env tras editar wrangler.jsonc
 - [`IDEA.md`](./IDEA.md) — Visión de producto, perfiles, pilares y alcance.
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Arquitectura, módulos UML, patrones GoF, persistencia y seguridad.
 - [`docs/SLICES.md`](./docs/SLICES.md) — Mapa general de los 12 vertical slices y enlaces a `docs/slices/SLICE-01.md`..`SLICE-12.md`.
+- [`docs/MANUAL_USUARIO.md`](./docs/MANUAL_USUARIO.md) — Manual de usuario completo por secciones, roles y flujos de la interfaz web.
 - [`docs/OPERATIONS.md`](./docs/OPERATIONS.md) — Despliegue en Cloudflare Workers, procedimiento de backups/restauración y referencia cURL de la API externa `/api/v1/external/*`.
 - [`AGENTS.md`](./AGENTS.md) — Invariantes no negociables del dominio y flujo de trabajo del repositorio.
