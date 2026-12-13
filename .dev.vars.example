@@ -1,0 +1,7 @@
+# Plantilla de variables locales para `npm run dev`.
+# Copia este archivo a `.dev.vars` (ignorado por Git) y ajusta los valores.
+# NUNCA incluyas secretos ni datos personales reales en el repositorio.
+#
+# SLICE-01 no requiere ninguna variable secreta. Los slices posteriores
+# añadirán aquí sus claves (p. ej. secretos de sesión) con valores sintéticos.
+APP_ENV=local-demo

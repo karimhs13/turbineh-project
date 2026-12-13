@@ -1,3 +1,24 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+coverage/
+*.tsbuildinfo
+
+# Estado local de Wrangler/Miniflare (D1, R2 locales)
+.wrangler/
+
+# Secretos locales (nunca se suben al repositorio)
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+
+# Sistema / editor
 .DS_Store
-__MACOSX/
-.gemini/
+*.log
+
+# Salida de build y tipos generados por @cloudflare/vite-plugin v2 / cf
+.cloudflare/

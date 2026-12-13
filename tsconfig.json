@@ -1,0 +1,11 @@
+{
+  // Raíz de la solución TypeScript: `npm run typecheck` (tsc -b) comprueba cada subproyecto
+  // con su propio entorno (DOM para la SPA, runtime de Workers para el backend, Node para configs).
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.worker.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.tests.json" }
+  ]
+}

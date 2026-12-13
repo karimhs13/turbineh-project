@@ -1,0 +1,37 @@
+{
+  // Configuración del Worker único de InvoiceH (API Hono + SPA React vía Workers Static Assets).
+  // Única fuente de verdad: cloudflare.config.ts (plugin de Vite v2) deriva sus valores de este archivo.
+  // Tras modificar bindings ejecutar: npx wrangler types
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "invoiceh",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist/assets",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "invoiceh-db",
+      "database_id": "8ca21b51-257a-4713-ba10-f01c8e0d01f0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STORAGE",
+      "bucket_name": "invoiceh-storage"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 2 * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
