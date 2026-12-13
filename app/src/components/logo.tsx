@@ -1,14 +1,10 @@
-// Marca de Turbine: rotor de tres palas. Mismo dibujo que public/turbine.svg (icono de la pestaña).
+// Marca: logo de YES AI (mismo dibujo que public/yesai.svg, en el color de la app).
 export function Logo({ className = "size-7" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <rect width="64" height="64" rx="14" className="fill-primary" />
-      <g className="fill-primary-foreground" transform="translate(32 32)">
-        <path id="pala-logo" d="M0 0 C-4 -6 -5 -15 0 -24 C5 -15 4 -6 0 0 Z" />
-        <use href="#pala-logo" transform="rotate(120)" />
-        <use href="#pala-logo" transform="rotate(240)" />
-      </g>
-      <circle cx="32" cy="32" r="4" fill="#E0A84A" />
+    <svg viewBox="0 0 48 48" className={className} aria-hidden fill="currentColor" style={{ color: "var(--primary)" }}>
+      <path d="M26.5668 27.6328C29.8871 25.3864 34.2172 24.4368 37.9684 25.4419L44.5259 14.084C38.9288 12.5842 32.0427 15.4365 29.1454 20.4548L27.8339 22.7264L25.2109 27.2695L26.5668 27.6328Z" />
+      <path d="M27.332 16.5685C23.7292 14.8162 20.7436 11.541 19.7384 7.78982H6.63507C8.13481 13.387 14.0439 17.9243 19.8333 17.9243H22.454H27.6953L27.332 16.5685Z" />
+      <path d="M17.3864 21.4359C17.6702 25.4322 16.3267 29.6554 13.5806 32.4015L20.1323 43.7493C24.2297 39.6519 25.2046 32.2659 22.3099 27.2521L20.9996 24.9825L18.3789 20.4434L17.3864 21.4359Z" />
     </svg>
   )
 }
