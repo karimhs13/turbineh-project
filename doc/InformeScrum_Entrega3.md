@@ -25,7 +25,7 @@
 
 ## Estado del product backlog y Sprint backlog
 
-**Tablero de Trello:** [Consultar el tablero](https://trello.com/b/cOaoGa0y)
+**Tablero de Trello:** [Consultar el tablero](https://trello.com/b/W36sujE8/invoiceh3)
  
 ## 3. Sprints realizados 
  
@@ -74,10 +74,6 @@ En este sprint el equipo pretende finalizar lo restante del proyecto InvoiceH, r
 - **Soluciones aplicadas:**
 
 -> División del trabajo eficiente. El equipo decidió continuar con la web todo lo posible usando solo los aspectos que sabían que no iban a ser modificados, dejando a completar los aspectos relacionados a los cambios que se debían realizar en la entrega 2 mientras que otros miembros se centraban en realizar dichos cambios a la mayor velocidad posible.
-
-#### Enlace de Trello
-
-[Tablero de la Entrega 3](https://trello.com/b/W36sujE8/invoiceh3)
 
 #### Estado del tablero en el Sprint Planning 
 
