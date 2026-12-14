@@ -30,6 +30,7 @@ export function Clientes() {
   const ir = useNavigate()
   const [sel, setSel] = React.useState<string[]>([])
   const [nuevo, setNuevo] = React.useState(false)
+  const [deleg, setDeleg] = React.useState<{ usuario: string; hasta: string } | null>(null)
 
   // El filtro vive en la URL: se puede guardar como vista y compartir el enlace.
   const lista = (k: string) => sp.get(k)?.split(",").filter(Boolean) ?? []
@@ -129,6 +130,7 @@ export function Clientes() {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+          {esAdmin && <Button size="sm" variant="ghost" onClick={() => setDeleg({ usuario: "", hasta: "" })}>Delegar temporalmente</Button>}
           <Button size="sm" variant="ghost" className="ml-auto" onClick={() => setSel([])}>Cancelar</Button>
         </div>
       )}
@@ -196,6 +198,24 @@ export function Clientes() {
             <Input autoFocus aria-label="Nombre de la vista" placeholder="Por ejemplo: Salud en La Rioja" value={nombreVista ?? ""} onChange={(e) => setNombreVista(e.target.value)} />
           </form>
           <DialogFooter><Button variant="outline" onClick={() => setNombreVista(null)}>Cancelar</Button><Button type="submit" form="vista" disabled={!nombreVista?.trim()}>Guardar vista</Button></DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={!!deleg} onOpenChange={(o) => !o && setDeleg(null)}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader><DialogTitle>Delegar {sel.length} clientes</DialogTitle><DialogDescription>El responsable no cambia; la otra persona los ve hasta la fecha de fin.</DialogDescription></DialogHeader>
+          {deleg && <div className="space-y-3">
+            <select aria-label="Delegar en" className="h-9 w-full rounded-md border bg-background px-2 text-sm" value={deleg.usuario} onChange={(e) => setDeleg({ ...deleg, usuario: e.target.value })}>
+              <option value="">Delegar en…</option>
+              {datos.usuarios.filter((u) => u.activo !== false).map((u) => <option key={u.id} value={u.id}>{u.nombre}</option>)}
+            </select>
+            <Input type="date" aria-label="Hasta" min={hoy} value={deleg.hasta} onChange={(e) => setDeleg({ ...deleg, hasta: e.target.value })} />
+          </div>}
+          <DialogFooter><Button variant="outline" onClick={() => setDeleg(null)}>Cancelar</Button>
+            <Button disabled={!deleg?.usuario || !deleg.hasta} onClick={() => {
+              const u = nombreUsuario(deleg!.usuario)
+              actualizar((d) => d.clientes.forEach((x) => { if (sel.includes(x.id)) { x.delegado = { ...deleg! }; d.historial.push({ cliente: x.id, fecha: hoy, texto: `Delegado a ${u} hasta ${deleg!.hasta}` }) } }))
+              toast.success(`${sel.length} clientes delegados a ${u}`); setSel([]); setDeleg(null)
+            }}>Delegar</Button></DialogFooter>
         </DialogContent>
       </Dialog>
       <NuevoCliente abierto={nuevo} onCerrar={() => setNuevo(false)} />

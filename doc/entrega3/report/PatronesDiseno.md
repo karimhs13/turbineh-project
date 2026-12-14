@@ -1,11 +1,11 @@
 # Patrones de diseño
-**Equipo:** Grupo Perritos · **Versión:** 1.0 (10/12/2026)
+**Equipo:** Grupo Perritos · **Versión:** 1.2 (14/12/2026)
 
-Este documento aplica cuatro patrones al diseño de la Entrega 2. Cada uno resuelve un problema que ya está en nuestros requisitos y en nuestro diagrama de clases; ninguno añade funcionalidad nueva. Se mantiene la numeración de candidatos de la guía de la entrega: PD-03 (Strategy en tarifas) y PD-06 (Proxy de protección) no se aplican en esta versión.
+Al repasar el diseño de la Entrega 2 encontramos varios puntos donde las reglas acababan repartidas o duplicadas. Aquí aplicamos cuatro patrones para resolverlos. Todos responden a un problema que ya estaba en los requisitos o en el diagrama de clases, y ninguno añade funcionalidad. Mantenemos la numeración de candidatos de la guía, así que faltan PD-03 (Strategy en tarifas) y PD-06 (Proxy de protección), que no hemos aplicado en esta versión.
 
-**Límites que se respetan en todo el documento**
+**Límites que mantenemos en todo el documento**
 - No se introduce un bus de eventos ni el patrón Observer: el grupo decidió que los módulos se comuniquen por llamadas directas, así que todas las colaboraciones de los diagramas son llamadas directas, igual que en las secuencias de la Entrega 2.
-- Los patrones no cambian el modelo de datos (E-R). Son refinamientos del diseño de clases; lo que se persiste sigue siendo lo mismo.
+- Los patrones no cambian el modelo de datos (E-R): refinan el diseño de clases, pero lo que se guarda en la base de datos es lo mismo.
 - Las decisiones D1–D6 se citan como decisiones validadas por el cliente.
 
 ## 1. Resumen
@@ -82,9 +82,7 @@ Transiciones que admite cada estado, según FR-50, CU-22, CU-27, CU-28, CU-33, C
 - Cambio futuro que facilita: si el cliente pidiera que una factura Emitida pudiera quedar «Retenida» mientras se revisa, bastaría con añadir la clase `Retenida` y redefinir en `Emitida` la operación que lleva a ella. Ninguno de los otros ocho estados cambiaría, y las operaciones que `Retenida` no redefina quedarían prohibidas automáticamente. Ese estado no existe hoy en los requisitos; es solo un ejemplo del tipo de cambio.
 
 **Integración:**
-- En el diagrama de clases (unificado y módulo 4), `Factura` añade `estadoActual` y las operaciones del ciclo de vida, y aparece la jerarquía `EstadoCicloFactura`. El enumerado `EstadoFactura` se mantiene como código persistido.
-- El modelo de datos no cambia: la columna `estado` de `FACTURA` y sus nueve valores siguen igual.
-- Ver la sección 3 y [entrega2_updated](../entrega2_updated/README.md).
+- En el diagrama de clases (unificado y módulo 4), `Factura` añade `estadoActual` y las operaciones del ciclo de vida, y aparece la jerarquía `EstadoCicloFactura`. El enumerado `EstadoFactura` se queda como código persistido, así que la columna `estado` de `FACTURA` no cambia.
 
 ### PD-02a — Adapter en el conector de cobros
 **Contexto y trazabilidad:**
@@ -94,7 +92,7 @@ Transiciones que admite cada estado, según FR-50, CU-22, CU-27, CU-28, CU-33, C
 
 **Problema de diseño:** A-14 fija que la integración con fuentes de cobro se haga con conectores estandarizados que transforman cualquier entrada a un esquema unificado, para no depender de una pasarela concreta y poder añadir métodos de cobro. En la Entrega 2 ese conector aparece como un componente de la arquitectura, pero sin estructura de clases. Si M5 leyera directamente el formato de cada origen, cada banco o pasarela nueva obligaría a modificar el registro y la conciliación de cobros, que son las partes más delicadas del sistema, y cada formato traería su propia forma de expresar la fecha, la divisa o la referencia.
 
-**Intención y justificación:** Adapter define una única interfaz, `FuenteCobros`, que devuelve `EventoCobro` ya en el esquema unificado (referencia, importe, divisa, fecha en UTC según NFR-50, y origen). Cada origen tiene su adaptador, que traduce su formato a esa interfaz. M5 solo conoce `EventoCobro`, de modo que la conciliación (CU-35, CU-36) y la detección de duplicados (CU-35 FA-1, por `referenciaTransaccion`) no cambian al añadir un origen. Favorece la independencia del proveedor que pide A-14 y el principio abierto-cerrado. La alternativa sencilla, un `if` por origen dentro de M5, mezclaría la traducción de formatos con las reglas de conciliación.
+**Intención y justificación:** Adapter define una única interfaz, `FuenteCobros`, que devuelve `EventoCobro` ya en el esquema unificado (referencia, importe, divisa, fecha en UTC según NFR-50, y origen). Cada origen tiene su adaptador, que traduce su formato a esa interfaz. M5 solo conoce `EventoCobro`, de modo que la conciliación (CU-35, CU-36) y la detección de duplicados (CU-35 FA-1, por `referenciaTransaccion`) no cambian al añadir un origen. Favorece la independencia del proveedor que pide A-14 y el principio abierto-cerrado. Un `if` por origen dentro de M5 sería más rápido de escribir, pero mezclaría la traducción de formatos con las reglas de conciliación.
 
 **Participantes:**
 | Rol del patrón | Clase/interfaz concreta | Responsabilidad |
@@ -122,7 +120,6 @@ El repo no fija qué bancos o pasarelas concretos se integrarán. Por eso los ad
 **Integración:**
 - El diagrama de clases (unificado y módulo 5) añade `ConectorCobros`, `FuenteCobros` y los adaptadores en un paquete de integración aparte de M5. `EventoCobro` no cambia: su atributo `origenPago` ya recogía el origen.
 - La arquitectura no cambia de componentes: el «Conector de cobros» ya existía; su descripción se completa con la interfaz del patrón.
-- Ver la sección 3 y [entrega2_updated](../entrega2_updated/README.md).
 
 ### PD-02b — Adapter en el adaptador de mensajería
 **Contexto y trazabilidad:**
@@ -151,14 +148,13 @@ El repo no fija qué bancos o pasarelas concretos se integrarán. Por eso los ad
 ![PD-02b Adapter: rebote de correo y aviso por WhatsApp](../diagrams/PD-02_mensajeria_secuencia.png)
 
 **Consecuencias:**
-- Beneficios: M7 no depende de ningún proveedor, y los dos canales se simulan en el proyecto con el mismo contrato que tendrían los reales. Lo que ve la interfaz UI-10 (resultado por destinatario y canal) sale de un único vocabulario de estados.
+- Beneficios: M7 no depende de ningún proveedor, y los dos canales se simulan en el proyecto con el mismo contrato que tendrían los reales. Lo que muestra la tabla de envíos de UI-10 (el resultado de cada destinatario) sale de un único vocabulario de estados.
 - Costes: traducir a cuatro estados pierde detalle de cada proveedor. Por eso el código original se guarda en `IntentoEnvio.resultado`, que ya existía en la Entrega 2.
 - Cambio futuro que facilita: contratar un proveedor real de WhatsApp. Se sustituiría `AdaptadorWhatsAppSimulado` por un adaptador del proveedor, con la misma interfaz, sin tocar `RegistroEnvio`, `IntentoEnvio` ni la lógica de CU-23 y CU-33. Las credenciales irían en la configuración, separadas del código (NFR-12).
 
 **Integración:**
 - El diagrama de clases (unificado y módulo 7) añade `CanalMensajeria` y sus dos adaptadores, y su relación con `RegistroEnvio`.
 - La arquitectura no cambia de componentes: el «Adaptador de mensajería» ya existía; su descripción se completa.
-- Ver la sección 3 y [entrega2_updated](../entrega2_updated/README.md).
 
 ### PD-04 — Command en las solicitudes de aprobación
 **Contexto y trazabilidad:**
@@ -173,7 +169,7 @@ El repo no fija qué bancos o pasarelas concretos se integrarán. Por eso los ad
 - Las reglas de cada operación siguen en su módulo.
 - La orden se puede reconstruir desde lo que ya se guarda (`tipo_operacion` y la clave de la factura, propuesta o expediente), así que el E-R no cambia.
 
-La alternativa sencilla, un `switch` en `aprobarSolicitud()`, concentraría en M6 el conocimiento de cuatro módulos.
+Con un `switch` en `aprobarSolicitud()`, M6 acabaría sabiendo cómo funcionan otros cuatro módulos.
 
 **Participantes:**
 | Rol del patrón | Clase/interfaz concreta | Responsabilidad |
@@ -205,8 +201,6 @@ La alternativa sencilla, un `switch` en `aprobarSolicitud()`, concentraría en M
 **Integración:**
 - El diagrama de clases (unificado y módulo 6) añade `OperacionAprobable` y las cuatro órdenes, el atributo `operacion` en `SolicitudAprobacion`, y el parámetro `op` en `solicitarAprobacion()`.
 - La secuencia CU-26/27 cambia «Reanuda la operación original» por la llamada a la orden.
-- El modelo de datos no cambia.
-- Ver la sección 3 y [entrega2_updated](../entrega2_updated/README.md).
 
 ### PD-05 — Template Method en los procesos automáticos
 **Contexto y trazabilidad:**
@@ -254,8 +248,6 @@ Lo que cambia es qué se selecciona y qué se hace con cada elemento. Con una so
 
 **Integración:**
 - El diagrama de clases (unificado y módulo 7) convierte `TareaBatch` en clase abstracta con los pasos protegidos y añade las cuatro subclases. Se mantienen sus atributos, incluido `tipoProceso`, que coincide con la subclase y es lo que se guarda.
-- El modelo de datos no cambia.
-- Ver la sección 3 y [entrega2_updated](../entrega2_updated/README.md).
 
 ## 3. Evolución del diseño
 | Artefacto anterior | Cambio | Motivo / patrón | Versión o enlace actualizado |
@@ -269,4 +261,4 @@ Lo que cambia es qué se selecciona y qué se hace con cada elemento. Con una so
 | Diagrama de clases unificado y módulo 7: `TareaBatch` como clase única con `tipoProceso` | `TareaBatch` pasa a ser abstracta, con `ejecutarTarea()` como método plantilla y los pasos protegidos; se añaden `FacturacionMensual`, `EnvioRecordatorios`, `CopiaSeguridadProgramada` y `LimpiezaTemporales`. | PD-05 | [InvoiceH_Diagrama_Clases_Unificado.puml](../../diagrama-de-clase-UML/InvoiceH_Diagrama_Clases_Unificado.puml), [modulo7_clases.puml](../../diagrama-de-clase-UML/diagramas-de-clase-UML-por-modulo/modulo7_clases.puml), [fragmento](../sources/PD-05_clases.puml) |
 | Modelo de datos (E-R) | Sin cambios. Las tablas `FACTURA` (columna `estado`), `SOLICITUD_APROBACION` (columna `tipo_operacion`) y `TAREA_BATCH` siguen igual; los patrones solo cambian cómo se comportan las clases. | PD-01, PD-04, PD-05 | [modelo_datos.md](../../DIAGRAMAS-ER-SEC-ARQ-entrega2/ENTIDAD-RELACION/modelo_datos.md) |
 
-La lista completa de cambios sobre los artefactos de la Entrega 2, incluidos los que no vienen de los patrones, está en [entrega2_updated](../entrega2_updated/README.md).
+Todos los cambios sobre los artefactos de la Entrega 2, también los que no vienen de los patrones, están en [entrega2_updated](../entrega2_updated/README.md).
