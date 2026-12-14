@@ -3,7 +3,7 @@ import { SEED } from "./seed"
 import type { Datos } from "./types"
 
 // shortcut: todo vive en localStorage (no hay backend); cambiar por llamadas a la API cuando exista.
-const CLAVE = "turbine-app-v4" // subir al cambiar la semilla
+const CLAVE = "turbine-app-v5" // subir al cambiar la semilla
 const SESION = "turbine-sesion"
 
 function cargar(): Datos {
@@ -56,7 +56,8 @@ export function useStore() {
 /** Clientes visibles: el administrador ve todos; el responsable, su cartera. */
 export function useCartera() {
   const { datos, usuario, esAdmin } = useStore()
-  const clientes = esAdmin ? datos.clientes : datos.clientes.filter((c) => c.responsable === usuario?.id)
+  // CU-04: una delegación temporal da acceso hasta su fecha de fin.
+  const clientes = esAdmin ? datos.clientes : datos.clientes.filter((c) => c.responsable === usuario?.id || (!!c.delegado && c.delegado.usuario === usuario?.id && c.delegado.hasta >= datos.config.hoy))
   const ids = new Set(clientes.map((c) => c.id))
   return {
     clientes,

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Duplicados, Suscripcion } from "@/pages/operativa"
+import { AccionesCliente, Comentarios, Contactos, EditarCliente } from "@/pages/ficha"
 
 function Dato({ k, v }: { k: string; v: React.ReactNode }) {
   return (
@@ -28,7 +29,6 @@ export function Cliente() {
 
   const facturas = c.facturas.filter((f) => f.cliente === x.id)
   const deuda = facturas.reduce((s, f) => s + pendiente(f), 0)
-  const contactos = datos.contactos.filter((p) => p.cliente === x.id)
   const historial = datos.historial.filter((h) => h.cliente === x.id).sort((a, b) => b.fecha.localeCompare(a.fecha))
   const cambiar = (fn: (k: NonNullable<typeof x>) => void, msg: string) => {
     actualizar((d) => { const k = d.clientes.find((y) => y.id === x.id)!; fn(k); d.historial.push({ cliente: x.id, fecha: d.config.hoy, texto: `${msg} (${usuario!.nombre})` }) })
@@ -44,8 +44,17 @@ export function Cliente() {
           <Star className={x.favorito ? "fill-aviso text-aviso" : ""} /> {x.favorito ? "Favorito" : "Marcar favorito"}
         </Button>
         {x.estado === "PENDIENTE_VALIDACION" && esAdmin && <Button variant="outline" onClick={() => cambiar((k) => { k.estado = "ACTIVO" }, "Cliente validado")}>Validar cliente</Button>}
+        <EditarCliente x={x} />
         <Button disabled={!puedeFacturar} onClick={() => ir(`/facturas/nueva?cliente=${x.id}`)}><Plus /> Nueva factura</Button>
+        <AccionesCliente x={x} />
       </Cabecera>
+      {(x.etiquetas.length > 0 || x.anonimizado || x.baja) && (
+        <div className="-mt-3 mb-6 flex flex-wrap gap-2 text-xs">
+          {x.etiquetas.map((t) => <span key={t} className="rounded-full border px-2 py-0.5">{t}</span>)}
+          {x.baja && <span className="rounded-full bg-aviso/10 px-2 py-0.5">Baja efectiva el {fecha(x.baja.fecha)} · {x.baja.motivo}</span>}
+          {x.anonimizado && <span className="rounded-full bg-muted px-2 py-0.5">Datos personales anonimizados</span>}
+        </div>
+      )}
 
       {!x.direccion && (
         <Alert className="mb-6 border-mal/30 bg-mal/5">
@@ -79,6 +88,7 @@ export function Cliente() {
           <TabsTrigger value="datos">Datos fiscales</TabsTrigger>
           <TabsTrigger value="contactos">Contactos</TabsTrigger>
           <TabsTrigger value="suscripcion">Suscripción</TabsTrigger>
+          <TabsTrigger value="comentarios">Comentarios</TabsTrigger>
           <TabsTrigger value="historial">Historial</TabsTrigger>
           {esAdmin && <TabsTrigger value="duplicados">Duplicados</TabsTrigger>}
         </TabsList>
@@ -113,18 +123,8 @@ export function Cliente() {
             <Dato k="Responsable" v={datos.usuarios.find((u) => u.id === x.responsable)?.nombre} />
           </dl>
         </TabsContent>
-        <TabsContent value="contactos" className="mt-4">
-          {contactos.length === 0 ? <Vacio titulo="Sin contactos">Añade a quién se envían las facturas.</Vacio> : (
-            <ul className="divide-y rounded-lg border bg-card">
-              {contactos.map((p) => (
-                <li key={p.id} className="flex flex-wrap justify-between gap-2 px-4 py-3 text-sm">
-                  <span><span className="font-medium">{p.nombre}</span> <span className="text-muted-foreground">· {p.rol}</span></span>
-                  <span className="text-muted-foreground">{p.email} {p.telefono && `· ${p.telefono}`}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </TabsContent>
+        <TabsContent value="contactos" className="mt-4"><Contactos x={x} /></TabsContent>
+        <TabsContent value="comentarios" className="mt-4"><Comentarios x={x} /></TabsContent>
         <TabsContent value="suscripcion" className="mt-4"><Suscripcion x={x} /></TabsContent>
         {esAdmin && <TabsContent value="duplicados" className="mt-4"><Duplicados x={x} /></TabsContent>}
         <TabsContent value="historial" className="mt-4">

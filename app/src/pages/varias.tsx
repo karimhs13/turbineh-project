@@ -264,7 +264,11 @@ export function Avisos() {
       <Cabecera titulo="Avisos">
         <Button variant="outline" onClick={() => marcar(mios.map((a) => a.id))}>Marcar todos como leídos</Button>
       </Cabecera>
-      <div className="mb-4 flex items-center gap-2 text-sm"><Switch id="sl" checked={soloSinLeer} onCheckedChange={setSoloSinLeer} /><Label htmlFor="sl">Solo sin leer</Label></div>
+      <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <span className="flex items-center gap-2"><Switch id="sl" checked={soloSinLeer} onCheckedChange={setSoloSinLeer} /><Label htmlFor="sl">Solo sin leer</Label></span>
+        {/* CU-39: preferencia de entrega de los avisos informativos; las alertas operativas llegan siempre al momento. */}
+        <span className="flex items-center gap-2"><Switch id="rd" checked={!!usuario!.resumenDiario} onCheckedChange={(v) => actualizar((d) => { d.usuarios.find((u) => u.id === usuario!.id)!.resumenDiario = v })} /><Label htmlFor="rd">Recibir los avisos informativos en un resumen diario</Label></span>
+      </div>
       {mios.length === 0 ? <Vacio logro titulo="No tienes avisos pendientes" /> : (
         <ul className="divide-y rounded-lg border bg-card">
           {mios.map((a) => (

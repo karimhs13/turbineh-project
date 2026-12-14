@@ -5,6 +5,7 @@ import { useCartera, useStore } from "@/data/store"
 import { ESTADO_ENTREGA, ESTADO_FACTURA, base, dinero, fecha, impuestos, pendiente, total } from "@/lib/negocio"
 import { emitirOAprobar } from "@/lib/acciones"
 import { MasAcciones } from "@/pages/operativa"
+import { Envios } from "@/pages/envios"
 import { Cabecera, Estado, LineaDeVida, Vacio } from "@/components/comun"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -89,7 +90,7 @@ export function FacturaVista() {
           <div className="border-t pt-2 text-muted-foreground">Emitida {fecha(f.emision)} · vence {fecha(f.vencimiento)}</div>
         </aside>
       </div>
-
+      {f.numero && <Envios f={f} />}
     </div>
   )
 }

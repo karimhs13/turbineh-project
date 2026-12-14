@@ -12,14 +12,17 @@ export interface Cliente {
   divisa: string; plazo: number; razonSocial: string; direccion: string; importeHabitual: number
   suscripcion: { plan: string; cuota: number; estado: "ACTIVA" | "PAUSADA"; desde: string; pausa?: { motivo: string; desde: string; hasta: string } } | null
   tramo?: string; anonimizado?: boolean; baja?: { fecha: string; motivo: string }
+  delegado?: { usuario: string; hasta: string }
+  comentarios?: { fecha: string; usuario: string; texto: string; adjunto?: string }[]
   creado: string
 }
-export interface Contacto { id: string; cliente: string; nombre: string; rol: string; email: string; telefono: string }
+export interface Contacto { id: string; cliente: string; nombre: string; rol: string; email: string; telefono: string; activo?: boolean }
 export interface Factura {
   id: string; numero: string | null; cliente: string; estado: EstadoFactura; entrega: EstadoEntrega | null
   emision: string | null; vencimiento: string | null; lineas: Linea[]; cobrado: number; creadaPor: string
   recordatorios?: { estado: "EN_DISPUTA" | "SEGUIMIENTO_PAUSADO"; motivo: string; revision: string }
   origen?: string; presupuesto?: string; migrada?: boolean; pagadaEl?: string
+  envios?: { fecha: string; destino: string; tipo: "Envío" | "Reintento"; resultado: "Entregado" | "Rebotado" }[]
 }
 export interface Cobro {
   id: string; fecha: string; importe: number; referencia: string; ordenante: string
@@ -38,7 +41,7 @@ export interface Aviso { id: string; para: string; tipo: "ALERTA" | "INFO"; titu
 export interface Vista { id: string; usuario: string; nombre: string; pantalla: string; query: string }
 
 export type Rol = "Responsable" | "Administrador" | "Superadministrador"
-export interface Usuario { id: string; nombre: string; email: string; rol: Rol; activo?: boolean; pausarRecordatorios?: boolean }
+export interface Usuario { id: string; nombre: string; email: string; rol: Rol; activo?: boolean; pausarRecordatorios?: boolean; resumenDiario?: boolean }
 export interface Presupuesto { id: string; cliente: string; fecha: string; lineas: Linea[]; estado: "PENDIENTE" | "ACEPTADO" | "RECHAZADO"; evidencia?: string; factura?: string }
 export interface Concepto { id: string; descripcion: string; precio: number; iva: number; activo: boolean }
 export interface Categoria { id: string; nombre: string; activa: boolean }
