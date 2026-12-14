@@ -12,11 +12,17 @@ import os
 import re
 import subprocess
 import sys
+from html import escape, unescape
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 import markdown
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPORT = os.path.normpath(os.path.join(AQUI, '..', 'entrega3', 'report'))
+REPO = Path(AQUI).parents[1]
+GITHUB = 'https://github.com/karimhs13/turbineh-project'
 CHROME_CANDIDATOS = [
     r'C:\Program Files\Google\Chrome\Application\chrome.exe',
     r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
@@ -76,20 +82,38 @@ def adaptar(texto):
     return '\n'.join(salida)
 
 
+def enlazar_repositorio(coincidencia):
+    """Convierte enlaces del informe a archivos del repositorio en enlaces web."""
+    url = urlsplit(unescape(coincidencia[2]))
+    if url.scheme or url.netloc or not url.path:
+        return coincidencia[0]
+    destino = (Path(REPORT) / unquote(url.path)).resolve()
+    ruta = destino.relative_to(REPO)
+    if not destino.exists():
+        raise FileNotFoundError(f'El enlace del informe no existe: {ruta}')
+    vista = 'tree' if destino.is_dir() else 'blob'
+    github = urlsplit(GITHUB)
+    enlace = urlunsplit(github._replace(path=f'{github.path}/{vista}/main/{quote(ruta.as_posix())}',
+                                       query=url.query, fragment=url.fragment))
+    return coincidencia[1] + escape(enlace, quote=True) + '"'
+
+
 def exportar(nombre):
     md_path = os.path.join(REPORT, nombre + '.md')
     texto = adaptar(open(md_path, encoding='utf-8').read())
     cuerpo = markdown.markdown(texto, extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
+    cuerpo = re.sub(r'(<a\b[^>]*?\bhref=")([^"]*)"', enlazar_repositorio, cuerpo)
     html = ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
             f'<title>{nombre}</title><style>{CSS}</style></head><body>{cuerpo}</body></html>')
     tmp = os.path.join(REPORT, f'.{nombre}.tmp.html')
     pdf = os.path.join(REPORT, nombre + '.pdf')
     open(tmp, 'w', encoding='utf-8').write(html)
     try:
-        subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
-                        '--allow-file-access-from-files', f'--print-to-pdf={pdf}',
-                        'file:///' + tmp.replace('\\', '/')],
-                       check=True, capture_output=True, timeout=180)
+        with TemporaryDirectory() as perfil:
+            subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+                            f'--user-data-dir={perfil}', f'--print-to-pdf={pdf}',
+                            Path(tmp).as_uri()],
+                           check=True, capture_output=True, timeout=180)
     finally:
         os.remove(tmp)
     print('PDF generado:', os.path.relpath(pdf, AQUI))

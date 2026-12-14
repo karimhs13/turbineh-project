@@ -21,7 +21,7 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 ## Índice de entregables finales (rutas exactas)
 | Entregable | Ruta |
 |---|---|
-| Informe Scrum (fuente / PDF) | [report/InformeScrum.md](report/InformeScrum.md) / [report/InformeScrum.pdf](report/InformeScrum.pdf) |
+| Informe Scrum (pendiente de completar) | [report/InformeScrum.md](report/InformeScrum.md) / [report/InformeScrum.pdf](report/InformeScrum.pdf) |
 | Diseño de la interfaz (fuente / PDF) | [report/DisenoInterfaz.md](report/DisenoInterfaz.md) / [report/DisenoInterfaz.pdf](report/DisenoInterfaz.pdf) |
 | Patrones de diseño (fuente / PDF) | [report/PatronesDiseno.md](report/PatronesDiseno.md) / [report/PatronesDiseno.pdf](report/PatronesDiseno.pdf) |
 | Manual de usuario (fuente / PDF) | [report/ManualUsuario.md](report/ManualUsuario.md) / [report/ManualUsuario.pdf](report/ManualUsuario.pdf) |
@@ -31,7 +31,11 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 | Casos de uso y requisitos (Entrega 1 actualizada) | [../casos-de-uso/casos-uso-especificacion.md](../casos-de-uso/casos-uso-especificacion.md), [../requisitos/Requisitos V4 ACTUAL.md](../requisitos/Requisitos%20V4%20ACTUAL.md) |
 | Cambios respecto a la Entrega 2 | [entrega2_updated/README.md](entrega2_updated/README.md) |
 
-Implementación opcional: prototipo funcional en [`app/`](../../app/) (React + Vite, datos de ejemplo en el navegador, sin servidor). Cubre las pantallas UI-01 a UI-26; para probarlo, entra como ana@turbineh.com (responsable), pablo@turbineh.com (administrador) o sara@turbineh.com (superadministradora) con cualquier contraseña. El método de las bolas se gestiona por separado mediante el procedimiento establecido.
+El prototipo opcional en [`app/`](../../app/) usa React y Vite con datos ficticios guardados en el navegador. Consulta las [instrucciones de ejecución y el alcance de la demo](../../app/README.md). Puedes entrar como `ana@turbineh.com` (responsable), `pablo@turbineh.com` (administrador) o `sara@turbineh.com` (superadministradora) con la contraseña `demo`.
+
+Los enlaces de los PDF a otros archivos apuntan a la rama `main` del repositorio de GitHub. Las fuentes Markdown conservan sus enlaces relativos.
+
+La coevaluación mediante el método de las bolas se tramita por el canal indicado por el profesorado.
 
 ## Comprobación antes de entregar
 - [ ] Las pantallas principales y su navegación cubren los casos de uso relevantes, incluidos errores y alternativas.
