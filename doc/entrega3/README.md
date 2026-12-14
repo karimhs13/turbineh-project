@@ -21,7 +21,7 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 ## Índice de entregables finales (rutas exactas)
 | Entregable | Ruta |
 |---|---|
-| Informe Scrum (pendiente de completar) | [report/InformeScrum.md](report/InformeScrum.md) / [report/InformeScrum.pdf](report/InformeScrum.pdf) |
+| Informe Scrum (fuente / PDF) | [report/InformeScrum.md](report/InformeScrum.md) / [report/InformeScrum.pdf](report/InformeScrum.pdf) |
 | Diseño de la interfaz (fuente / PDF) | [report/DisenoInterfaz.md](report/DisenoInterfaz.md) / [report/DisenoInterfaz.pdf](report/DisenoInterfaz.pdf) |
 | Patrones de diseño (fuente / PDF) | [report/PatronesDiseno.md](report/PatronesDiseno.md) / [report/PatronesDiseno.pdf](report/PatronesDiseno.pdf) |
 | Manual de usuario (fuente / PDF) | [report/ManualUsuario.md](report/ManualUsuario.md) / [report/ManualUsuario.pdf](report/ManualUsuario.pdf) |
@@ -43,8 +43,8 @@ La coevaluación mediante el método de las bolas se tramita por el canal indica
 - [ ] El manual corresponde a los bocetos y a las funcionalidades especificadas.
 - [ ] Los documentos enlazan los artefactos y los archivos son legibles y accesibles.
 - [ ] Se han registrado los cambios con respecto a entregas anteriores.
-- [ ] Se incluye el informe Scrum (Markdown y PDF).
-- [ ] No queda ningún campo entre corchetes sin rellenar, ni ejemplos de la plantilla, ni `README` de relleno, ni `__MACOSX`.
+- [x] Se incluye el informe Scrum (Markdown y PDF).
+- [x] No queda ningún campo entre corchetes sin rellenar, ni ejemplos de la plantilla, ni `README` de relleno, ni `__MACOSX`.
 - [ ] Todos los identificadores citados (CU, FR, RB, NFR, UI, PD) existen y coinciden con los de entregas anteriores.
 - [ ] Los PNG y SVG de los diagramas modificados están regenerados.
 - [ ] El repositorio es accesible para el profesorado.
