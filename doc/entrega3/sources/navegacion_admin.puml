@@ -11,50 +11,53 @@ skinparam state {
 hide empty description
 left to right direction
 
-state "UI-02 Trabajo diario" as UI02
-state "UI-03 Cartera de clientes" as UI03
-state "UI-09 Bandeja de aprobaciones" as UI09
-state "UI-12 Incidencias" as UI12
-state "UI-13 Usuarios internos" as UI13
-state "UI-16 Tramos y tarifas;\nrevisión anual" as UI16
-state "UI-18 Catálogo y categorías" as UI18
+state "UI-02 Inicio, Hoy y Avisos" as UI02
+state "UI-03 Clientes" as UI03
+state "UI-09 Aprobaciones" as UI09
+state "UI-10 Facturas y detalle" as UI10
+state "UI-13 Usuarios" as UI13
 state "UI-15 Importaciones" as UI15
-state "UI-20 Dashboard financiero\ny objetivos" as UI20
+state "UI-16 Tramos y tarifas" as UI16
+state "UI-18 Catálogo" as UI18
+state "UI-20 Dashboard financiero" as UI20
 state "UI-21 Informes y paquete\npara la gestoría" as UI21
-state "UI-22 Periodos contables" as UI22
+state "UI-22 Periodos" as UI22
 state "UI-23 Configuración" as UI23
-state "UI-24 Plantillas de notificación" as UI24
+state "UI-24 Plantillas" as UI24
 state "UI-25 Auditoría" as UI25
-state "UI-26 Salud del sistema\ny copias de seguridad" as UI26
+state "UI-26 Salud y copias" as UI26
 
 UI02 --> UI20 : Menú Dashboard [Administrador]
-UI20 --> UI20 : Cambiar periodo o filtros;\n[sin tipo de cambio] / aviso;\nObjetivo [duplicado] / rechazo
-UI20 --> UI21 : Pulsar una cifra / listado;\nExportar listado
+UI20 --> UI20 : Filtrar por responsable o sector;\nVer trabajador; Editar objetivos
+UI20 --> UI10 : Pulsar una cifra / listado filtrado
 UI02 --> UI13 : Menú Usuarios [Administrador]
-UI13 --> UI13 : Crear [correo no válido o ya registrado,\nrol Superadministrador sin serlo] / error;\nDesactivar [confirmado]
-UI13 --> UI03 : Reasignar sus clientes
+UI13 --> UI13 : Crear [correo no corporativo\no ya registrado] / error;\nCambiar rol
+UI13 --> UI03 : Desactivar / reasignar sus clientes
 UI02 --> UI16 : Menú Tramos y tarifas
-UI16 --> UI16 : Guardar tabla [tramos solapados] / error;\nAprobar o Rechazar revisión
-UI16 --> UI09 : Ajustar importe\n[supera el umbral]
+UI16 --> UI16 : Guardar tabla [Superadministrador];\nAprobar o Rechazar revisión anual
+UI16 --> UI09 : Ajuste [fuera de tarifa]
 UI02 --> UI18 : Menú Catálogo
-UI18 --> UI18 : Guardar [concepto duplicado] / aviso
-UI02 --> UI15 : Menú Importaciones\n(facturas históricas)
+UI18 --> UI18 : Añadir, activar o desactivar\nconceptos y categorías
+UI02 --> UI15 : Menú Importaciones
+UI15 --> UI15 : Subir CSV [fichero no legible] / aviso;\nfilas no válidas / no se importan
+UI15 --> UI03 : Importar solo las válidas / «Por validar»
+UI02 --> UI21 : Menú Informes
+UI21 --> UI21 : Generar paquete [periodo sin facturas] / aviso
 UI02 --> UI22 : Menú Periodos
-UI22 --> UI22 : Cerrar [operaciones en curso] / no se permite;\nReabrir / requiere Superadministrador
+UI22 --> UI22 : Cerrar [facturas en curso] / no se permite;\nSolicitar reapertura / la autoriza el Superadministrador
 UI02 --> UI23 : Menú Configuración
-UI23 --> UI23 : Guardar [valor no válido] / error;\nPrevisualizar regla
+UI23 --> UI23 : Revisar y confirmar [valor no válido] / error;\nAlertas; Calendario laboral
 UI02 --> UI24 : Menú Plantillas
-UI24 --> UI24 : Activar [variable no reconocida] / error;\nEnviar prueba; Restaurar versión
+UI24 --> UI24 : Enviar prueba; Activar / versión nueva;\nRestaurar versión
 UI02 --> UI25 : Menú Auditoría [Superadministrador]
-UI25 --> UI25 : Filtrar; Ver cronología de la entidad
+UI25 --> UI25 : Buscar y filtrar (solo lectura)
 UI02 --> UI26 : Menú Salud y copias [Superadministrador]
-UI26 --> UI12 : Ver excepciones de la generación mensual
-UI26 --> UI26 : Restaurar [confirmada] / resumen;\n[copia dañada] / se aborta
+UI26 --> UI26 : Restaurar en pruebas o en producción;\n[copia dañada] / no se restaura
 
 note bottom of UI02
   El grupo «Administración» del menú lateral solo aparece a
   administradores; Auditoría y Salud y copias, solo al
-  Superadministrador (RB-01). Desde cualquier pantalla se
-  puede volver con el menú o con «Volver».
+  superadministrador (RB-01). Si alguien abre la ruta de una
+  pantalla sin permiso, vuelve a Inicio.
 end note
 @enduml

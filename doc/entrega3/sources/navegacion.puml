@@ -10,91 +10,80 @@ skinparam state {
 }
 hide empty description
 
-state "UI-01 Inicio de sesión\ny recuperación de contraseña" as UI01
-state "UI-02 Trabajo diario\n(alertas y notificaciones)" as UI02
-state "UI-03 Cartera de clientes" as UI03
+state "UI-01 Inicio de sesión\ny recuperación" as UI01
+state "UI-02 Inicio, Hoy y Avisos" as UI02
+state "UI-03 Clientes" as UI03
 state "UI-04 Ficha del cliente" as UI04
 state "UI-05 Alta de cliente" as UI05
-state "UI-06 Suscripción del cliente" as UI06
+state "UI-06 Suscripción" as UI06
 state "UI-07 Baja y anonimización" as UI07
 state "UI-08 Nueva factura" as UI08
-state "UI-09 Bandeja de aprobaciones" as UI09
-state "UI-10 Detalle de factura y entrega" as UI10
+state "UI-09 Aprobaciones" as UI09
+state "UI-10 Facturas y detalle" as UI10
 state "UI-11 Cobros y conciliación" as UI11
 state "UI-12 Incidencias" as UI12
 state "UI-14 Fusionar o reactivar ficha" as UI14
-state "UI-15 Importaciones" as UI15
-state "UI-17 Acciones sobre factura emitida" as UI17
+state "UI-17 Más acciones\nde una factura" as UI17
 state "UI-19 Presupuestos" as UI19
 state "UI-21 Informes" as UI21
 
 [*] --> UI01
-UI01 --> UI01 : Iniciar sesión [correo fuera del dominio,\ncredenciales erróneas o cuenta inactiva] / error;\nRecuperar contraseña / mensaje neutro;\n[enlace caducado] / pedir otro
-UI01 --> UI02 : Iniciar sesión [credenciales válidas]
-UI02 --> UI01 : Cerrar sesión o\nsesión caducada por inactividad
+UI01 --> UI01 : Entrar [credenciales erróneas] / mensaje genérico;\n[5 fallos] / bloqueo de dos minutos;\n[cuenta desactivada] / acceso denegado;\nHe olvidado la contraseña / «Revisa tu correo»
+UI01 --> UI02 : Entrar [credenciales válidas]
+UI02 --> UI01 : Cerrar sesión
 
-UI02 --> UI10 : Revisar entrega\n[fallo de entrega]
-UI02 --> UI11 : Conciliar / Abrir movimiento\n[cobro retenido]
-UI02 --> UI09 : Ver solicitud\n[aprobación pendiente]
-UI02 --> UI12 : Abrir incidencia
-UI02 --> UI03 : Menú Clientes o buscador
+UI02 --> UI11 : Tarea o cifra\n[cobro sin asignar]
+UI02 --> UI10 : Tarea [fallo de entrega,\nvencida o borrador]
+UI02 --> UI12 : Tarea o cifra [incidencia]
+UI02 --> UI09 : Tarea [aprobación pendiente]
+UI02 --> UI03 : Menú Clientes, cifra o buscador
+UI02 --> UI02 : Abrir aviso / marcado como leído;\n[nada pendiente] / «No hay nada esperando por ti»
 
-UI03 --> UI04 : Abrir cliente [en la cartera]
-UI03 --> UI03 : Abrir cliente [no asignado] /\nacceso denegado y registrado
+UI03 --> UI04 : Abrir cliente [en la cartera o delegado]
+UI03 --> UI03 : Filtrar [sin resultados] / quitar filtros;\nCambiar responsable o Delegar\ntemporalmente [Administrador]
 UI03 --> UI05 : Nuevo cliente
-UI05 --> UI05 : Guardar [datos no válidos] / campo y motivo;\n[posible duplicado] / aviso sin bloquear
-UI05 --> UI04 : Guardar [datos válidos]
+UI05 --> UI05 : [NIF ya existe] / aviso con enlace,\n«Crear cliente» desactivado
+UI05 --> UI04 : Crear cliente / «Por validar»
 UI05 --> UI03 : Cancelar
-UI05 --> UI14 : Pedir fusión o reactivación\n[duplicado; Administrador]
-UI14 --> UI14 : Fusionar o reactivar [sin permiso] /\noperación denegada
-UI14 --> UI06 : Reactivar [confirmada] /\nconfigurar suscripción
-UI14 --> UI04 : Confirmar fusión o Cancelar
-UI04 --> UI06 : Configurar suscripción\n[cliente recién creado]
-UI03 --> UI15 : Importar CSV
-UI15 --> UI15 : Subir [fichero no legible] / error;\nRevisar [filas con error] / se rechazan;\n[fila duplicada] / omitir
-UI15 --> UI14 : Enviar a revisión\n[fila duplicada]
-UI15 --> UI03 : Importar las filas válidas o Cancelar
 
-UI04 --> UI04 : Guardar ficha [conflicto] / diferencias;\nDesactivar contacto [único de\nfacturación] / aviso
+UI04 --> UI04 : Editar; Contactos;\nComentarios [archivo no válido] / rechazo;\nDesactivar contacto [único de facturación] / aviso
 UI04 --> UI06 : Pestaña Suscripción
-UI06 --> UI04 : Confirmar suscripción [datos válidos]\no Cancelar
-UI06 --> UI06 : Confirmar [falta contacto o dato fiscal] /\nbloqueo; Pausar / Reanudar
-UI06 --> UI09 : Ajustar importe\n[supera el umbral]
-UI04 --> UI07 : Registrar baja /\nAnonimizar [Administrador]
-UI07 --> UI07 : Anonimizar [sin solicitud o sin confirmar] /\nbotón desactivado
+UI06 --> UI06 : Confirmar [falta dirección o contacto] /\nbloqueo; Pausar / Reanudar
+UI06 --> UI09 : Descuento [más del 20 %]
+UI04 --> UI14 : Pestaña Duplicados [Administrador]
+UI14 --> UI04 : Confirmar fusión o Reactivar
+UI04 --> UI07 : ⋯ Registrar baja /\nAnonimizar [Administrador]
+UI07 --> UI07 : Anonimizar [sin referencia o sin confirmar] /\nbotón desactivado
 UI07 --> UI04 : Confirmar o Cancelar
 
-UI04 --> UI08 : Nueva factura puntual
-UI08 --> UI08 : Emitir [faltan datos fiscales,\nperiodo cerrado o fallo del PDF] / error;\nVolver al borrador
-UI08 --> UI04 : Ir a datos fiscales /\nGuardar borrador / Cancelar
-UI08 --> UI09 : Solicitar aprobación\n[requiere aprobación]
-UI09 --> UI08 : Abrir factura [aprobada:\nLista para emitir]
-UI09 --> UI09 : Aprobar [solicitud propia sobre el umbral\no ya resuelta] / aviso; Rechazar; Reasignar
-UI08 --> UI10 : Emitir factura [confirmada]
+UI04 --> UI08 : Nueva factura [activo y con dirección fiscal]
+UI08 --> UI08 : Cliente → Conceptos → Revisar;\nGuardar borrador / sin número
+UI08 --> UI09 : Enviar a aprobación [supera el umbral]
+UI09 --> UI09 : Aprobar [solicitud propia o ya resuelta] / aviso;\nRechazar [con motivo]
+UI09 --> UI10 : Aprobada / «Lista para emitir»
+UI08 --> UI10 : Emitir y enviar
 
 UI04 --> UI10 : Abrir factura
-UI10 --> UI04 : Corregir contacto
-UI10 --> UI10 : Reenviar solo al destinatario fallido /\nnuevo intento
+UI10 --> UI10 : Reenviar el mismo PDF [entrega parcial o fallida] /\nReintento; [sin contacto válido] / aviso
+UI10 --> UI04 : Abrir cliente
 UI10 --> UI17 : Más acciones
-UI17 --> UI09 : Rectificar, anular o declarar incobrable\n[requiere aprobación]
-UI17 --> UI17 : [periodo cerrado, sin permiso\no factura pagada] / aviso
+UI17 --> UI09 : Rectificar, Anular o Declarar incobrable\n[Administrador]
+UI17 --> UI17 : [periodo cerrado o solicitud pendiente] / aviso
 UI17 --> UI10 : Pausar o reanudar recordatorios / Cancelar
-UI12 --> UI10 : Abrir factura asociada
-UI12 --> UI12 : Cerrar [sin resolución] / no se permite
-UI02 --> UI19 : Menú Presupuestos
-UI19 --> UI08 : Convertir en factura [aceptado]
-UI19 --> UI19 : Convertir [no aceptado] / aviso
-UI02 --> UI21 : Menú Informes
-UI21 --> UI21 : Generar / estado en segundo plano;\n[completado con errores] / qué falló
+UI12 --> UI10 : Abrir factura enlazada
+UI12 --> UI12 : Resolver [sin indicar qué se ha hecho] / no se permite
 
-UI11 --> UI11 : Conciliar [factura ya saldada] / aviso;\nRevertir [con motivo]
+UI11 --> UI11 : Asignar cobro [importe exacto] / Pagada;\n[parcial o de más] / incidencia
+UI02 --> UI19 : Menú Presupuestos
+UI19 --> UI08 : Convertir en factura puntual [aceptado]
+UI02 --> UI21 : Menú Informes
+UI21 --> UI21 : Generar CSV / «Mis exportaciones»
 
 note bottom of UI02
-  El menú lateral (Trabajo diario, Clientes, Facturas,
-  Presupuestos, Cobros, Aprobaciones, Incidencias, Informes)
-  y «Cerrar sesión» están en todas las pantallas; por claridad
-  solo se dibujan desde UI-02. «Volver» regresa a la pantalla
-  anterior. Las pantallas de administración están en
-  navegacion_admin.puml.
+  El menú lateral (Inicio, Hoy, Clientes, Facturas, Presupuestos,
+  Cobros, Aprobaciones, Incidencias, Informes y Avisos), el buscador
+  y «Cerrar sesión» están en todas las pantallas; por claridad solo
+  se dibujan desde UI-02. Las pantallas de administración están
+  en navegacion_admin.puml.
 end note
 @enduml

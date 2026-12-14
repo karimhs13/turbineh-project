@@ -50,8 +50,9 @@ Cada tarjeta del tablero debe corresponder a un único entregable final, con su 
 | Tarea | Responsable | Milestone | Prioridad | Etiqueta de tipo | Descripción si necesaria | Estado |
 |---|---|---|---|---|---|---|
 | Preparar la carpeta de la Entrega 3 | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Organización | `doc/entrega3/` según la sección 3 de la guía | A RELLENAR POR EL EQUIPO |
-| Bocetos de las 8 pantallas principales | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Diseño de interfaz | `doc/entrega3/prototipos/` (PNG) y `prototipos/fuente/` (HTML) | A RELLENAR POR EL EQUIPO |
-| Diseño de la interfaz y modelo de navegación | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Diseño de interfaz | `doc/entrega3/report/DisenoInterfaz.md` y `sources/navegacion.puml` | A RELLENAR POR EL EQUIPO |
+| Bocetos de las 26 pantallas | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Diseño de interfaz | `doc/entrega3/prototipos/` (PNG) | A RELLENAR POR EL EQUIPO |
+| Diseño de la interfaz y modelo de navegación | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Diseño de interfaz | `doc/entrega3/report/DisenoInterfaz.md`, `sources/navegacion.puml` y `sources/navegacion_admin.puml` | A RELLENAR POR EL EQUIPO |
+| Aplicación web funcional (ampliación) | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Desarrollo | `app/`, implementa los bocetos | A RELLENAR POR EL EQUIPO |
 | Patrones de diseño | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Diseño | `doc/entrega3/report/PatronesDiseno.md` y `sources/PD-*.puml` | A RELLENAR POR EL EQUIPO |
 | Actualizar los modelos de la Entrega 2 | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Diseño | Clases, arquitectura y secuencias modificadas en su sitio; registro en `doc/entrega3/entrega2_updated/README.md` | A RELLENAR POR EL EQUIPO |
 | Manual de usuario | A RELLENAR POR EL EQUIPO | Entrega 3 | A RELLENAR POR EL EQUIPO | Documentación | `doc/entrega3/report/ManualUsuario.md` | A RELLENAR POR EL EQUIPO |
@@ -74,7 +75,7 @@ Problemas reales detectados en el repositorio durante esta entrega. El sprint en
 | A RELLENAR POR EL EQUIPO | Las decisiones D1–D6 estaban pendientes de validar por el cliente. | Si el cliente no las aceptaba, cambiaban pantallas y modelos. | El cliente las ha validado y los documentos lo reflejan. | Resuelto. |
 
 ## 6. Revisión y retrospectiva
-- Resultados conseguidos: bocetos de las 8 pantallas principales y la vista móvil; diseño de la interfaz con el catálogo de 12 pantallas, el modelo de navegación y la tabla de coherencia; cuatro patrones documentados en cinco fichas; modelos de la Entrega 2 actualizados en su sitio, con el feedback y los patrones; manual de usuario. A RELLENAR POR EL EQUIPO: completar o corregir según lo que se dé por terminado.
+- Resultados conseguidos: bocetos de las 26 pantallas y la vista móvil; diseño de la interfaz con el catálogo de pantallas, el modelo de navegación y la tabla de coherencia; cuatro patrones documentados en cinco fichas; modelos de la Entrega 2 actualizados en su sitio, con el feedback y los patrones; manual de usuario; aplicación web funcional como ampliación. A RELLENAR POR EL EQUIPO: completar o corregir según lo que se dé por terminado.
 - Problemas encontrados: A RELLENAR POR EL EQUIPO.
 - Qué ha funcionado bien: A RELLENAR POR EL EQUIPO.
 - Qué debería mejorarse: A RELLENAR POR EL EQUIPO.
