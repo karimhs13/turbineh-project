@@ -58,13 +58,11 @@ function analizar(d: Datos, fl: Filtros) {
     }
   })
   const actual = meses[meses.length - 1]
-  const año = { facturado: redondear(meses.reduce((s, m) => s + m.facturado, 0)), cobrado: redondear(meses.reduce((s, m) => s + m.cobrado, 0)), anterior: redondear(meses.reduce((s, m) => s + m.anterior, 0)) }
 
   // Días de cobro: emisión → pago, por cliente (para la previsión) y por mes (tendencia).
   const pagadas = enEur.filter((f) => f.pagadaEl && f.emision! >= meses[0].desde)
   const diasPago = (f: Factura) => diasEntre(f.emision!, f.pagadaEl!)
   const dso = Math.round(media(pagadas.map(diasPago)))
-  const dsoMes = meses.map((m) => ({ etiqueta: m.etiqueta, dias: Math.round(media(pagadas.filter((f) => f.emision! >= m.desde && f.emision! <= m.hasta).map(diasPago))) || null }))
   const plazoMedio = Math.round(media(clientes.map((c) => c.plazo)))
   const porCliente = clientes.map((c) => {
     const ps = pagadas.filter((f) => f.cliente === c.id)
@@ -113,7 +111,7 @@ function analizar(d: Datos, fl: Filtros) {
     { t: "Incidencias abiertas", n: d.incidencias.filter((i) => ids.has(i.cliente) && (i.estado === "ABIERTA" || i.estado === "EN_REVISION")).length, a: "/incidencias" },
   ]
 
-  return { hoy, meses, actual, año, objetivo, objetivoCobro, otraDivisa, dso, dsoMes, plazoMedio, lentos, antiguedad, deuda, vencida, responsables, embudo, acciones, clientes: clientes.length, clientesActivos: clientes.filter((c) => c.estado === "ACTIVO").length, porCliente }
+  return { meses, actual, objetivo, objetivoCobro, otraDivisa, dso, plazoMedio, lentos, antiguedad, deuda, vencida, responsables, embudo, acciones, clientes: clientes.length, clientesActivos: clientes.filter((c) => c.estado === "ACTIVO").length, porCliente }
 }
 type Analitica = ReturnType<typeof analizar>
 
@@ -393,12 +391,12 @@ function Embudo({ a }: { a: Analitica }) {
   )
 }
 
-function Actuar({ a, fila = false }: { a: Analitica; fila?: boolean }) {
+function Actuar({ a }: { a: Analitica }) {
   return (
-    <ul className={cn(fila ? "grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4" : "divide-y")}>
+    <ul className="divide-y">
       {a.acciones.map((x) => (
-        <li key={x.t} className={cn(fila && "bg-card")}>
-          <Link to={x.a} className={cn("group flex items-center gap-3 text-sm hover:text-primary", fila ? "px-4 py-3" : "py-2.5")}>
+        <li key={x.t}>
+          <Link to={x.a} className="group flex items-center gap-3 py-2.5 text-sm hover:text-primary">
             <span className={cn("num min-w-7 text-lg font-semibold", x.n > 0 ? "text-foreground" : "text-muted-foreground")}>{x.n}</span>
             <span className="flex-1 text-muted-foreground group-hover:text-primary">{x.t}</span>
             <ArrowRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
@@ -468,7 +466,7 @@ function useFiltros() {
   const [sp, setSp] = useSearchParams()
   const fl: Filtros = { responsable: sp.get("responsable") ?? "", sector: sp.get("sector") ?? "" }
   const poner = (k: string, v: string) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); setSp(n, { replace: true }) }
-  return { fl, poner, sp, setSp }
+  return { fl, poner }
 }
 
 function BarraFiltros({ a, fl, poner }: { a: Analitica; fl: Filtros; poner: (k: string, v: string) => void }) {
