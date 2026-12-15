@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useStore } from "@/data/store"
-import { Marca } from "@/components/logo"
+import { Logo, Marca } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -35,7 +35,12 @@ export function Login() {
 
   return (
     <div className={`grid min-h-svh md:grid-cols-[1fr_1.1fr] ${saliendo ? "salir-login" : ""}`}>
-      <div className="flex flex-col justify-between bg-sidebar p-8 md:p-12">
+      <div className="relative isolate flex flex-col justify-between overflow-hidden bg-sidebar p-8 md:p-12">
+        <div className="turbina-fondo" aria-hidden>
+          <div className="turbina-arranque">
+            <Logo className="turbina-giro" />
+          </div>
+        </div>
         <Marca grande />
         <div className="max-w-sm">
           <p className="text-[28px] leading-tight font-semibold tracking-tight">Facturas, cobros y clientes de tu cartera, en un solo sitio.</p>
